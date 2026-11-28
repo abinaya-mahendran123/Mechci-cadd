@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local configuration / secrets (templates stay tracked)
+.env
+!.env.example
+
+# Node / build output
+node_modules/
+dist/
+
+# Runtime data: submissions, uploaded CVs, one-time migration dump
+backend/data/uploads/
+backend/data/submissions.jsonl
+backend/backups/*.sql
