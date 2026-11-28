@@ -6,7 +6,14 @@ import CountUp from 'react-countup'
 import { toast } from 'react-hot-toast'
 import { Fade, LoadMore, VideoModal } from './Shared'
 import { SocialLinks } from './Header'
+import { postContact } from '../api'
 import * as D from '../data'
+
+/* Accepts both original template filenames and full /media or http URLs. */
+const imgSrc = (image, folder) => {
+  if (!image) return ''
+  return /^(https?:)?\/\//.test(image) || image.startsWith('/') ? image : `/img/${folder}/${image}`
+}
 
 /* ---------------- Hero ---------------- */
 function SliderNav() {
@@ -33,7 +40,7 @@ export function Hero() {
         >
           {D.banners.map((b) => (
             <SwiperSlide key={b.id}>
-              <div className="single-slide" style={{ backgroundImage: `url(/img/banner/${b.image})` }}>
+              <div className="single-slide" style={{ backgroundImage: `url(${imgSrc(b.image, 'banner')})` }}>
                 <div className="slider-overlay" />
                 <div className="slider-wrapper">
                   <div className="slider-text">
@@ -42,8 +49,8 @@ export function Hero() {
                       <Fade top>
                         <p>{b.text}</p>
                         <ul>
-                          <li><Link to="/about#">{b.btn1} <i className="icofont-long-arrow-right" /></Link></li>
-                          <li><Link to="/contact#">{b.btn2} <i className="icofont-long-arrow-right" /></Link></li>
+                          <li><Link to={b.btn1Link || '/about-us/'}>{b.btn1} <i className="icofont-long-arrow-right" /></Link></li>
+                          <li><Link to={b.btn2Link || '/contact-us/'}>{b.btn2} <i className="icofont-long-arrow-right" /></Link></li>
                         </ul>
                       </Fade>
                     </div>
@@ -65,9 +72,9 @@ function WhatWeDoItem({ item }) {
     <div className="what-we-do-single-inner">
       <div className="what-we-do-inner-icon"><i className={item.icon} /></div>
       <div className="what-we-do-inner-desc">
-        <h2><Link to="/service-details#"><span>{item.title}</span> {item.title2}</Link></h2>
+        <h2><span>{item.title}</span> {item.title2}</h2>
         <p>{item.text}</p>
-        <Link to="/service-details#" className="what-we-do-button">Learn More <i className="icofont-long-arrow-right" /></Link>
+        <Link to="/services/" className="what-we-do-button">Learn More <i className="icofont-long-arrow-right" /></Link>
       </div>
     </div>
   )
@@ -143,10 +150,23 @@ export function AboutTabs() {
 }
 
 function ConsultationForm() {
-  const submit = (e) => {
+  const empty = { name: '', email: '', phone: '', subject: '', message: '' }
+  const [values, setValues] = useState(empty)
+  const [busy, setBusy] = useState(false)
+  const set = (key) => (e) => setValues({ ...values, [key]: e.target.value })
+  const submit = async (e) => {
     e.preventDefault()
-    e.target.reset()
-    toast.success('Thanks for Your Message')
+    setBusy(true)
+    try {
+      await postContact(values)
+      toast.success('Thanks for Your Message')
+      setValues(empty)
+      e.target.reset()
+    } catch (error) {
+      toast.error(error.message)
+    } finally {
+      setBusy(false)
+    }
   }
   return (
     <div className="about-us-contact">
@@ -156,12 +176,12 @@ function ConsultationForm() {
       </div>
       <form onSubmit={submit}>
         <div className="contact-field">
-          <div className="single-input-field"><input type="text" placeholder="Name" name="name" autoComplete="off" required /></div>
-          <div className="single-input-field"><input type="email" placeholder="Email" name="email" autoComplete="off" required /></div>
-          <div className="single-input-field"><input type="number" placeholder="Phone No" name="phone" autoComplete="off" required /></div>
-          <div className="single-input-field"><input type="text" placeholder="Subject" name="subject" autoComplete="off" required /></div>
-          <div className="single-input-field mt-3"><textarea placeholder="Message" name="message" autoComplete="off" required /></div>
-          <div className="single-input-fields-button"><button type="submit" className="submit-btn">submit now</button></div>
+          <div className="single-input-field"><input type="text" placeholder="Name" name="name" autoComplete="off" value={values.name} onChange={set('name')} required /></div>
+          <div className="single-input-field"><input type="email" placeholder="Email" name="email" autoComplete="off" value={values.email} onChange={set('email')} required /></div>
+          <div className="single-input-field"><input type="tel" placeholder="Phone No" name="phone" autoComplete="off" value={values.phone} onChange={set('phone')} required /></div>
+          <div className="single-input-field"><input type="text" placeholder="Subject" name="subject" autoComplete="off" value={values.subject} onChange={set('subject')} required /></div>
+          <div className="single-input-field mt-3"><textarea placeholder="Message" name="message" autoComplete="off" value={values.message} onChange={set('message')} required /></div>
+          <div className="single-input-fields-button"><button type="submit" className="submit-btn" disabled={busy}>{busy ? 'Sending…' : 'submit now'}</button></div>
         </div>
       </form>
     </div>
@@ -188,7 +208,7 @@ export function ServiceCard({ service }) {
       <div className="inner">
         <div className="media">
           <div className="service-thumb">
-            <Link to="/service-details#"><img src={`/img/service/${service.image}`} alt="service" /></Link>
+            <Link to={service.btnLink || '/services/'}><img src={imgSrc(service.image, 'service')} alt="service" /></Link>
           </div>
           <div className="service-inner-text">
             <div className="media-wrap d-flex align-items-center">
@@ -196,7 +216,7 @@ export function ServiceCard({ service }) {
               <div className="media-body"><h2><Link to="/service-details#">{service.title}</Link></h2></div>
             </div>
             <p>{service.text}</p>
-            <Link to="/service-details#" className="service-read-more">Read More</Link>
+            <Link to={service.btnLink || '/services/'} className="service-read-more">Read More</Link>
           </div>
         </div>
       </div>
@@ -391,7 +411,7 @@ export function Gallery() {
               <div className="row">
                 {items.map((g) => (
                   <div className="col-md-6 col-lg-3" key={g.id}>
-                    <div className="gallery-item"><img src={`/img/gallery/${g.image}`} alt="galleryImage" /><div className="gallery-overlay" /></div>
+                    <div className="gallery-item"><img src={imgSrc(g.image, 'gallery')} alt={g.title || 'galleryImage'} /><div className="gallery-overlay" /></div>
                   </div>
                 ))}
               </div>
@@ -408,7 +428,7 @@ export function Gallery() {
 function TeamMemberCard({ member }) {
   return (
     <div className="team-member">
-      <div className="team-member-thumb"><img src={`/img/team/${member.image}`} alt="teamMember" /></div>
+      <div className="team-member-thumb"><img src={imgSrc(member.image, 'team')} alt={member.name || 'teamMember'} /></div>
       <h2>{member.name}</h2>
       <h3>{member.title}</h3>
       <div className="team-social-profile"><SocialLinks /></div>
@@ -506,12 +526,12 @@ export function TestimonialsSection() {
               <Swiper
                 modules={[Autoplay, Pagination, Keyboard]}
                 spaceBetween={50}
-                slidesPerView={3}
+                slidesPerView={Math.min(3, D.testimonialsV1.length)}
                 autoplay={{ delay: 2500, disableOnInteraction: false }}
                 pagination={{ clickable: true, dynamicBullets: true }}
-                loop
+                loop={D.testimonialsV1.length > 3}
                 keyboard={{ enabled: true }}
-                breakpoints={{ 220: { slidesPerView: 1, spaceBetween: 20 }, 768: { slidesPerView: 3, spaceBetween: 40 } }}
+                breakpoints={{ 220: { slidesPerView: 1, spaceBetween: 20 }, 768: { slidesPerView: Math.min(3, D.testimonialsV1.length), spaceBetween: 40 } }}
               >
                 {D.testimonialsV1.map((t) => <SwiperSlide key={t.id}><TestimonialV1Card item={t} /></SwiperSlide>)}
               </Swiper>
@@ -526,7 +546,7 @@ export function TestimonialsSection() {
 function TestimonialV1Card({ item }) {
   return (
     <div className="single-testimonial-v1">
-      <div className="testimonial-v1-img"><img src={`/img/client/${item.image}`} alt="client" /></div>
+      <div className="testimonial-v1-img"><img src={imgSrc(item.image, 'client')} alt={item.name || 'client'} /></div>
       <div className="details"><h2><Link to="#">{item.name}</Link></h2><span>{item.designation}</span></div>
       <div className="rating"><p>{item.text}</p>{[1, 2, 3, 4, 5].map((n) => <i className="icofont-star" key={n} />)}</div>
     </div>
@@ -588,7 +608,7 @@ export function Partners() {
                 breakpoints={{ 220: { slidesPerView: 1, spaceBetween: 20 }, 480: { slidesPerView: 2, spaceBetween: 20 }, 768: { slidesPerView: 3, spaceBetween: 20 }, 992: { slidesPerView: 4, spaceBetween: 20 }, 1200: { slidesPerView: 5, spaceBetween: 20 } }}
               >
                 {D.partners.map((p) => (
-                  <SwiperSlide key={p.id}><div className="single-partner"><img src={`/img/partner/${p.image}`} alt="partner" /></div></SwiperSlide>
+                  <SwiperSlide key={p.id}><div className="single-partner"><img src={imgSrc(p.image, 'partner')} alt="partner" /></div></SwiperSlide>
                 ))}
               </Swiper>
             </div>
@@ -603,7 +623,7 @@ export function Partners() {
 export function BlogCard({ blog }) {
   return (
     <div className="single-blog">
-      <div className="single-blog-img"><img src={`/img/blog/${blog.image}`} alt="blog" /></div>
+      <div className="single-blog-img"><img src={imgSrc(blog.image, 'blog')} alt="blog" /></div>
       <div className="single-blog-dsc">
         <ul>
           <li><i className="icofont-clock-time" />{blog.date}</li>

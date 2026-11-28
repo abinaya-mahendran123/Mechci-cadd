@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-function SocialLinks({ social }) {
+export function SocialLinks({ social }) {
   const items = [
     ['icofont-facebook', social?.facebook || '#'],
     ['icofont-twitter', social?.twitter || '#'],

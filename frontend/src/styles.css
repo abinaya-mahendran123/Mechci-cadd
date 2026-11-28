@@ -182,3 +182,29 @@ body { font-family: 'Poppins', sans-serif; color: var(--finix-ink); }
   .finix-logo-grid { grid-template-columns: repeat(2, 1fr); }
   .finix-hero .slider-text h1 { font-size: 25px; }
 }
+
+/* ---------- Finixpa reference layout fixes (home template) ---------- */
+a, a:hover, a:focus { text-decoration: none; }
+
+/* Hero buttons: equal width and height, no underline. */
+.slider-caption ul { display: flex; gap: 16px; justify-content: center; align-items: stretch; }
+.slider-caption ul li { flex: 1 1 0; max-width: 240px; display: flex; }
+.slider-caption ul li a { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; text-decoration: none; }
+@media (max-width: 480px) { .slider-caption ul li:last-child { display: flex; } }
+
+/* Service cards: uniform columns, images and card heights. */
+.service-sec .row > [class*="col-"] { display: flex; }
+.service-sec .service-item,
+.service-sec .service-item .inner,
+.service-sec .service-item .media { width: 100%; height: 100%; }
+.service-sec .service-item .inner { display: flex; flex-direction: column; }
+.service-sec .service-item .media { display: flex; flex-direction: column; flex: 1 1 auto; }
+.service-sec .service-thumb { flex: 0 0 auto; }
+.service-sec .service-thumb img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.service-sec .service-inner-text { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; }
+.service-sec .service-inner-text .service-read-more { margin-top: auto; }
+
+/* Gallery: uniform tiles with the reference design pictures. */
+.gallery-container .row > [class*="col-"] { display: flex; }
+.gallery-area .gallery-item { width: 100%; height: 100%; }
+.gallery-area .gallery-item img { display: block; width: 100%; height: 220px; object-fit: cover; }

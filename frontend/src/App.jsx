@@ -5,6 +5,7 @@ import { getMenu, getPages, getSite } from './api'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import DynamicPage from './pages/DynamicPage'
+import HomeTemplate from './pages/HomeTemplate'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -42,7 +43,7 @@ export default function App() {
       <ScrollToTop />
       <Header site={site} menu={menu} />
       <Routes>
-        <Route path="/" element={<DynamicPage slug="home" />} />
+        <Route path="/" element={<HomeTemplate />} />
         {pages.filter((p) => p.slug !== 'home').map((p) => (
           <Route key={p.id} path={p.path} element={<DynamicPage slug={p.slug} />} />
         ))}

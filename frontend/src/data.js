@@ -1,45 +1,44 @@
+/* MECHCI home content — matches the Finixpa reference layout. */
 export const banners = [
   {
     id: 1,
-    image: 'slide1.jpg',
-    title: 'We provide all Industrial & Factorial solutions',
-    text: 'Lorem ipsum dolor sit amet, ligula magna at etiam aliquip venenatis. Vitae sit felis donec, suscipit tortor et sapien donec ac nec. Nam vel eu amet',
-    btn1: 'Learn More',
-    btn1Link: '/',
-    btn2: 'Contact Us',
-    btn2Link: '/',
+    image: '/media/2024/10/aerial-view-gas-oil-refinery-oil-industry-scaled.jpg',
+    title: 'Driving Excellence in Energy Solutions Globally',
+    text: 'Mechci offers expert energy solutions across power, Oil & Gas, chemical, petrochemical, and renewables, integrating engineering, process, risk, and delivery.',
+    btn1: 'Know More',
+    btn1Link: '/about-us/',
+    btn2: 'Get in Touch',
+    btn2Link: '/contact-us/',
   },
   {
     id: 2,
-    image: 'slide2.jpg',
-    title: 'We provide all Industrial & Factorial solutions',
-    text: 'Lorem ipsum dolor sit amet, ligula magna at etiam aliquip venenatis. Vitae sit felis donec, suscipit tortor et sapien donec ac nec. Nam vel eu amet',
-    btn1: 'Learn More',
-    btn1Link: '/',
+    image: '/media/2024/10/oil-refinery-twilight-with-reflection-1-scaled.jpg',
+    title: 'Integrated Engineering for Energy Efficiency',
+    text: 'Our team combines engineering, process, risk management, and delivery to create customized, efficient, and sustainable designs for every project.',
+    btn1: 'Our Services',
+    btn1Link: '/services/',
     btn2: 'Contact Us',
-    btn2Link: '/',
+    btn2Link: '/contact-us/',
   },
 ]
 
 export const whatWeDo = [
-  { id: 1, icon: 'icofont-architecture-alt', title: 'Mechanical', title2: 'Industry', text: 'Lorem ipsum dolor sit amet, duo eu dicat elaboraret. Bonorum gubergren ne vis, qui id ponderum gloriatur definitiones.' },
-  { id: 2, icon: 'icofont-laboratory', title: 'Chemical', title2: 'Research', text: 'Lorem ipsum dolor sit amet, duo eu dicat elaboraret. Bonorum gubergren ne vis, qui id ponderum gloriatur definitiones.' },
-  { id: 3, icon: 'icofont-trolley', title: 'Agricultural', title2: 'Process', text: 'Lorem ipsum dolor sit amet, duo eu dicat elaboraret. Bonorum gubergren ne vis, qui id ponderum gloriatur definitiones.' },
-  { id: 4, icon: 'icofont-engineer', title: 'Civil', title2: 'Engineering', text: 'Lorem ipsum dolor sit amet, duo eu dicat elaboraret. Bonorum gubergren ne vis, qui id ponderum gloriatur definitiones.' },
-  { id: 5, icon: 'icofont-energy-oil', title: 'Oil &', title2: 'Gas Power', text: 'Lorem ipsum dolor sit amet, duo eu dicat elaboraret. Bonorum gubergren ne vis, qui id ponderum gloriatur definitiones.' },
-  { id: 6, icon: 'icofont-light-bulb', title: 'Power &', title2: 'Energy', text: 'Lorem ipsum dolor sit amet, duo eu dicat elaboraret. Bonorum gubergren ne vis, qui id ponderum gloriatur definitiones.' },
+  { id: 1, icon: 'icofont-tasks', title: 'Project', title2: 'Scoping', text: 'We work closely with clients to define requirements, objectives and a clear scope of work.' },
+  { id: 2, icon: 'icofont-settings', title: 'Basic', title2: 'Engineering', text: 'Preliminary studies and analyses to determine technical and economic feasibility.' },
+  { id: 3, icon: 'icofont-drawing', title: 'Conceptual', title2: 'Design', text: 'Generates and evaluates design concepts considering feasibility, cost and environmental impact.' },
+  { id: 4, icon: 'icofont-ruler-compass-alt', title: 'Detailed', title2: 'Engineering', text: 'Comprehensive drawings, specifications and technical documentation, compliant with industry standards.' },
+  { id: 5, icon: 'icofont-eye', title: 'Our', title2: 'Vision', text: 'Innovative, sustainable energy solutions across industries, ensuring efficiency and excellence.' },
+  { id: 6, icon: 'icofont-chart-bar-graph', title: 'Our', title2: 'Mission', text: 'Efficient, expert energy solutions by integrating engineering, process, risk and delivery.' },
 ]
 
-const serviceText = 'Lorem ipsum dolor sit amet, lorem nibh lectus urna arcu, lorem erat semper, auctor suspendisse quisque molestie ut.'
+const serviceText = 'Expert engineering solutions integrating process, risk and delivery for diverse industries.'
 export const services = [
-  { id: 1, image: 's1.jpg', icon: 'icofont-light-bulb', title: 'Energy Power', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 2, image: 's2.jpg', icon: 'icofont-business-man', title: 'Expert Mechanical', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 3, image: 's3.jpg', icon: 'icofont-repair', title: 'Repair Technology', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 4, image: 's4.jpg', icon: 'icofont-energy-oil', title: 'Refinery Petroleum', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 5, image: 's5.jpg', icon: 'icofont-worker', title: 'Mechanical Industry', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 6, image: 's6.jpg', icon: 'icofont-fire-extinguisher', title: 'Chemical Research', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 7, image: 's7.jpg', icon: 'icofont-cement-mix', title: 'Mechanical Task', text: serviceText, btn: 'Read More', btnLink: '/' },
-  { id: 8, image: 's8.jpg', icon: 'icofont-vehicle-wrecking', title: 'Civil Engineering', text: serviceText, btn: 'Read More', btnLink: '/' },
+  { id: 1, image: '/media/2024/10/2-1-768x508-1.jpeg', icon: 'icofont-light-bulb', title: 'FEED Engineering', text: 'Front End Engineering Design tailored to your project requirements.', btn: 'Read More', btnLink: '/services/' },
+  { id: 2, image: '/media/2024/10/Proposal-Engineering-Services-460x298-1.jpg', icon: 'icofont-business-man', title: 'Pre-bid Engineering', text: 'Proposal support and technical bids built on sound engineering.', btn: 'Read More', btnLink: '/services/' },
+  { id: 3, image: '/media/2024/10/1520168084758.jpeg', icon: 'icofont-repair', title: 'Basic Engineering', text: 'Core engineering packages and specifications for new projects.', btn: 'Read More', btnLink: '/services/' },
+  { id: 4, image: '/media/2024/10/basic-1.jpg', icon: 'icofont-ruler-compass-alt', title: 'Design & Detailed Engineering', text: 'Detailed drawings and documentation to industry standards.', btn: 'Read More', btnLink: '/services/' },
+  { id: 5, image: '/media/2024/09/engineer-teamwork-meeting-drawing-working-blueprint-meeting-project-working-with-partner-model-building-company-office-asian-industry-professional-teamxa_1090013-1676.jpg', icon: 'icofont-engineer', title: 'Review Engineering', text: 'Independent reviews to keep projects safe, compliant and on track.', btn: 'Read More', btnLink: '/services/' },
+  { id: 6, image: '/media/2024/10/prebid4.jpg', icon: 'icofont-drawing', title: 'As-Built Drawings', text: 'Accurate as-built documentation and drawing updates.', btn: 'Read More', btnLink: '/services/' },
 ]
 
 export const projects = [
@@ -50,10 +49,10 @@ export const projects = [
 ]
 
 export const team = [
-  { id: 1, image: 'team-1.jpg', name: 'Sweety', title: 'Virtual Assistant' },
-  { id: 2, image: 'team-3.jpg', name: 'Shiddik', title: 'Repair Technology' },
-  { id: 3, image: 'team-2.jpg', name: 'Istiak', title: 'Mechanical Engineer' },
-  { id: 4, image: 'team-4.jpg', name: 'Michael', title: 'Refinery Petroleum' },
+  { id: 1, image: '/media/2024/11/Picture3.jpg', name: 'Onshore', title: 'Engineering Capability' },
+  { id: 2, image: '/media/2024/09/offshore-oilfield-oil-gas-platform-after-sunset-bluehour_1048944-10304915-1.jpg', name: 'Offshore', title: 'Engineering Capability' },
+  { id: 3, image: '/media/2024/11/Picture4.jpg', name: 'FPSO', title: 'Engineering Capability' },
+  { id: 4, image: '/media/2024/09/engineer-teamwork-meeting-drawing-working-blueprint-meeting-project-working-with-partner-model-building-company-office-asian-industry-professional-teamxa_1090013-1676.jpg', name: 'Engineering', title: 'Project Delivery' },
 ]
 
 export const testimonials = [
@@ -69,37 +68,39 @@ export const counters = [
   { id: 4, start: 0, end: 275, delay: 1, text: 'Award Winner' },
 ]
 
-const clientText = 'Atomorum principes eu mea, at nec insolens dissentiet, no vis nulla lucilius. Nam veritus pericula id. Utinam fastidii consetetur eam at.'
 export const testimonialsV1 = [
-  { id: 1, image: 'client3.png', name: 'Abigail', designation: 'Engineer', text: clientText },
-  { id: 2, image: 'client2.png', name: 'Elizabeth', designation: 'Architecture', text: clientText },
-  { id: 3, image: 'client1.png', name: 'Anthony', designation: 'Industrial', text: clientText },
-  { id: 4, image: 'client2.png', name: 'Elizabeth', designation: 'Architecture', text: clientText },
-  { id: 5, image: 'client3.png', name: 'Abigail', designation: 'Engineer', text: clientText },
-  { id: 6, image: 'client1.png', name: 'Anthony', designation: 'Industrial', text: clientText },
+  {
+    id: 1, image: 'client1.png', name: 'Jayaraman K', designation: 'Managing Director',
+    text: 'MECHCI CADD Engineering Private Limited delivers top-tier engineering design and manufacturing support services globally, with innovative, cost-effective projects and comprehensive CAD/CAM/CAE training.',
+  },
+  {
+    id: 2, image: 'client2.png', name: 'Ravichandran Kaliyappan', designation: 'Director of Engineering',
+    text: 'At MECHCI we are dedicated to cost-effective, innovative and cutting-edge engineering solutions. Our commitment to excellence and continuous improvement ensures we consistently exceed client expectations.',
+  },
 ]
 
 export const partners = [1, 2, 3, 4, 5, 6].map((id) => ({ id, image: `partner_${id}.jpg` }))
 
-const blogText = 'Eam vide graece suscipiantur ea, cum ad solet apeirian mnesarchum, has soluta forensibus cu. Reque iudico eum ad. At vivendo lucilius est, an has mentitum perpetua'
+const blogText = 'Insights from our engineering, process and risk management teams across power, oil & gas, chemical and renewable energy projects.'
 export const blogs = [
-  { id: 1, image: 'b1.jpg', imageMini: 'r1.jpg', date: '28 Jun 2023', author: 'Admin', comment: '27', title: 'Eam Vide Graece Suscipiantur Ea, Cum apeirian Solet', text: blogText },
-  { id: 2, image: 'b2.jpg', imageMini: 'r2.jpg', date: '21 May 2023', author: 'Admin', comment: '14', title: 'Ne Qui Impetus Gubergren, Soluta Lucilius  Homero Vidisse.', text: blogText },
-  { id: 3, image: 'b3.jpg', imageMini: 'r3.jpg', date: '26 Feb 2023', author: 'Admin', comment: '22', title: 'Mazim Legere Aliquando Integre Consectetuer Forensibus Cu.', text: blogText },
-  { id: 4, image: 'b4.jpg', imageMini: 'r1.jpg', date: '18 Mar 2023', author: 'Admin', comment: '17', title: 'Ne Qui Impetus Gubergren, Duo Ne Homero Vidisse lucilius .', text: blogText },
-  { id: 5, image: 'b5.jpg', imageMini: 'r2.jpg', date: '08 Jan 2023', author: 'Admin', comment: '28', title: 'Mazim Legere Aliquando Integre Consectetuer Forensibus Cu.', text: blogText },
-  { id: 6, image: 'b6.jpg', imageMini: 'r3.jpg', date: '12 May 2023', author: 'Admin', comment: '15', title: 'Mazim Legere Aliquando Integre Consectetuer Forensibus Cu.', text: blogText },
+  { id: 1, image: '/media/2024/10/2-1-768x508-1.jpeg', imageMini: 'r1.jpg', date: 'Our Services', author: 'MECHCI', comment: 'FEED', title: 'Front End Engineering Design', text: 'How early engineering decisions shape safe, efficient and cost-effective project delivery.' },
+  { id: 2, image: '/media/2024/09/offshore-oilfield-oil-gas-platform-after-sunset-bluehour_1048944-10304915-1.jpg', imageMini: 'r2.jpg', date: 'Capabilities', author: 'MECHCI', comment: 'Offshore', title: 'Offshore Engineering Solutions', text: 'Integrating engineering, process and risk for efficient delivery in challenging environments.' },
+  { id: 3, image: '/media/2024/10/aerial-view-gas-oil-refinery-oil-industry-scaled.jpg', imageMini: 'r3.jpg', date: 'Sectors', author: 'MECHCI', comment: 'Refinery', title: 'Refinery & Petrochemical Expertise', text: 'Three decades of experience serving refineries, fertilizer, chemical and power plants.' },
+  { id: 4, image: '/media/2024/10/Proposal-Engineering-Services-460x298-1.jpg', imageMini: 'r1.jpg', date: 'Our Services', author: 'MECHCI', comment: 'Pre-bid', title: 'Pre-bid Engineering Support', text: 'Proposal-ready technical documentation built on sound engineering principles.' },
+  { id: 5, image: '/media/2024/10/1520168084758.jpeg', imageMini: 'r2.jpg', date: 'Our Services', author: 'MECHCI', comment: 'Basic', title: 'Basic Engineering Packages', text: 'Core engineering packages and specifications for new and existing plants.' },
+  { id: 6, image: '/media/2024/10/prebid4.jpg', imageMini: 'r3.jpg', date: 'Our Services', author: 'MECHCI', comment: 'As-built', title: 'As-Built Drawings Updates', text: 'Accurate, up-to-date documentation for safe plant operation and modification.' },
 ]
 
+/* Gallery uses the Finixpa reference design pictures so every tile loads. */
 export const gallery = [
-  { id: 1, image: 'g1.jpg', category: 'mechanical', title: 'Energy Power' },
-  { id: 2, image: 'g2.jpg', category: 'technology', title: 'Expert Mechanical' },
-  { id: 3, image: 'g3.jpg', category: 'petroleum', title: 'Repair Technology' },
-  { id: 4, image: 'g4.jpg', category: 'mechanical', title: 'Refinery Petroleum' },
-  { id: 5, image: 'g5.jpg', category: 'technology', title: 'mechanical' },
-  { id: 6, image: 'g6.jpg', category: 'petroleum', title: 'Expert Mechanical' },
-  { id: 7, image: 'g7.jpg', category: 'mechanical', title: 'Repair Technology' },
-  { id: 8, image: 'g8.jpg', category: 'technology', title: 'Refinery Petroleum' },
+  { id: 1, image: 'g1.jpg', category: 'mechanical', title: 'Engineering Design' },
+  { id: 2, image: 'g2.jpg', category: 'technology', title: 'Technology' },
+  { id: 3, image: 'g3.jpg', category: 'petroleum', title: 'Refinery' },
+  { id: 4, image: 'g4.jpg', category: 'mechanical', title: 'Mechanical' },
+  { id: 5, image: 'g5.jpg', category: 'technology', title: 'Automation' },
+  { id: 6, image: 'g6.jpg', category: 'petroleum', title: 'Offshore' },
+  { id: 7, image: 'g7.jpg', category: 'mechanical', title: 'Project Delivery' },
+  { id: 8, image: 'g8.jpg', category: 'technology', title: 'Engineering' },
 ]
 
 export const serviceCategories = [
@@ -108,9 +109,9 @@ export const serviceCategories = [
 ]
 
 export const whyChoose = [
-  { id: 1, title: 'Great Business Advices', text: 'Atomorum principes eu mea, at nec insolens dissentiet, no vis nulla lucilius. Nam veritus pericula id.', icon: 'icofont-industries-2' },
-  { id: 2, title: 'Secure, Verifying, Fast Solution', text: 'Atomorum principes eu mea, at nec insolens dissentiet, no vis nulla lucilius. Nam veritus pericula id.', icon: 'icofont-rocket-alt-2' },
-  { id: 3, title: 'Life Time Support', text: 'Atomorum principes eu mea, at nec insolens dissentiet, no vis nulla lucilius. Nam veritus pericula id.', icon: 'icofont-live-support' },
+  { id: 1, title: 'End-to-End Engineering', text: 'Comprehensive engineering solutions from concept through detailed design and delivery.', icon: 'icofont-industries-2' },
+  { id: 2, title: 'Proven Expertise', text: 'Extensive expertise in engineering technology, process safety and risk management.', icon: 'icofont-rocket-alt-2' },
+  { id: 3, title: 'On-Time Delivery', text: 'Cost-effective, on-time delivery with quality that exceeds customer expectations.', icon: 'icofont-live-support' },
 ]
 
 export const serviceDetailsInfo = [
@@ -127,24 +128,22 @@ export const relatedService = [
 
 export const aboutTabs = [
   {
-    id: 'pills-home', label: 'History', title: 'About Our Company',
+    id: 'pills-home', label: 'About', title: 'Innovative Power Solutions, Proven Efficiency',
     paragraphs: [
-      'Established in 1950, Acme Industries emerged as a powerhouse in the industrial sector. With a commitment to innovation and quality, the company quickly gained prominence. Through strategic acquisitions and cutting-edge technologies, Acme expanded its operations globally. Over the years, it has pioneered groundbreaking solutions, revolutionizing manufacturing processes. Today, Acme stands as a trusted industry leader, driven by a rich heritage of excellence and a vision for a sustainable future ',
-      'With a rich heritage of 70 years, our company has evolved from humble beginnings to become a global leader, shaping industries through groundbreaking advancements and strategic partnerships',
+      'MEPL Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants etc.',
+      'With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects.',
     ],
   },
   {
-    id: 'pills-profile', label: 'Mission', title: 'About Our Mission',
+    id: 'pills-profile', label: 'Vision', title: 'Our Vision',
     paragraphs: [
-      'At Acme Industries, our mission is to empower industries worldwide through relentless innovation and unwavering commitment to excellence. We strive to deliver cutting-edge solutions that optimize productivity, enhance efficiency, and drive sustainable growth. Our goal is to be a trusted partner, shaping the future of industrial advancement with integrity and passion',
-      'We strive to foster a culture of innovation, collaboration, and sustainability, driving positive change in industries worldwide while upholding the highest ethical standards. Together, we build a better future',
+      'To deliver innovative, sustainable energy solutions across industries, ensuring efficiency and excellence.',
     ],
   },
   {
-    id: 'pills-contact', label: 'Support', title: 'About Our Support',
+    id: 'pills-contact', label: 'Mission', title: 'Our Mission',
     paragraphs: [
-      'We are dedicated to providing unparalleled customer support. Our team of highly skilled professionals is available round the clock to address your needs and ensure smooth operations. We offer comprehensive technical assistance, timely maintenance services, and personalized solutions, aiming to exceed your expectations and foster long-term partnerships.',
-      'Our support team is committed to your success, providing prompt responses, troubleshooting expertise, and continuous training opportunities. Your satisfaction is our priority, and we are here to support you every step of the way.',
+      'To deliver efficient, expert energy solutions by integrating engineering, process, risk, and delivery.',
     ],
   },
 ]
