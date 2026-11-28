@@ -1,6 +1,6 @@
 import {
   Hero, AboutSection, ServicesSection, WhyChooseUs, CallToAction,
-  Gallery, TeamHeader, TeamGrid, TestimonialsSection, BlogSection,
+  CapabilitiesSection, Gallery, TestimonialsSection, BlogSection,
 } from '../components/Sections'
 
 /* Finixpa reference home layout, filled with MECHCI content from data.js.
@@ -14,8 +14,7 @@ export default function HomeTemplate() {
       <WhyChooseUs />
       <CallToAction />
       <Gallery />
-      <TeamHeader expert />
-      <TeamGrid withText />
+      <CapabilitiesSection />
       <TestimonialsSection />
       <BlogSection />
     </main>

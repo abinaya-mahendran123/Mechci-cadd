@@ -208,3 +208,32 @@ a, a:hover, a:focus { text-decoration: none; }
 .gallery-container .row > [class*="col-"] { display: flex; }
 .gallery-area .gallery-item { width: 100%; height: 100%; }
 .gallery-area .gallery-item img { display: block; width: 100%; height: 220px; object-fit: cover; }
+
+/* ---------- Capabilities section (live MECHCI design) ---------- */
+.capabilities-sec { background: #06202d; padding: 80px 0; color: #fff; }
+.capabilities-heading { text-align: center; max-width: 780px; margin: 0 auto 50px; }
+.capabilities-heading span { display: block; color: var(--finix-orange); text-transform: uppercase; font-weight: 600; font-size: 14px; letter-spacing: 1px; margin-bottom: 18px; }
+.capabilities-heading h1 { color: #fff; font-size: 38px; line-height: 1.25; font-weight: 700; margin-bottom: 20px; }
+.capabilities-heading p { color: #c7d2da; font-size: 16px; line-height: 1.6; margin: 0; }
+.capabilities-grid > [class*="col-"] { display: flex; }
+.capability-card {
+  position: relative; flex: 1; min-height: 400px; overflow: hidden;
+  background-size: cover; background-position: center center;
+  display: flex; align-items: flex-end;
+}
+.capability-card::before { content: ''; position: absolute; inset: 0; background: rgba(2, 20, 30, .45); transition: background .4s ease; }
+.capability-card:hover::before { background: rgba(2, 44, 65, .62); }
+.capability-icon {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+  background: #0d3b4c; color: var(--finix-orange); font-size: 26px;
+}
+.capability-content { position: relative; z-index: 2; width: 100%; padding: 30px; text-align: center; }
+.capability-content h2 { color: #fff; font-size: 22px; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+.capability-content p { color: #fff; font-size: 14px; line-height: 1.55; margin: 0; }
+@media (max-width: 991px) {
+  .capabilities-sec { padding: 60px 0; }
+  .capabilities-heading h1 { font-size: 30px; }
+  .capability-card { min-height: 320px; }
+  .capabilities-grid > [class*="col-"] { margin-bottom: 24px; }
+}

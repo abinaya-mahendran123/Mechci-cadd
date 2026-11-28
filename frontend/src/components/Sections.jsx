@@ -342,6 +342,34 @@ export function CallToAction() {
   )
 }
 
+/* ---------------- Capabilities ---------------- */
+export function CapabilitiesSection() {
+  return (
+    <section className="capabilities-sec">
+      <div className="container">
+        <div className="capabilities-heading">
+          <span>Capabilities</span>
+          <h1>When expertise is essential, we've got you covered.</h1>
+          <p>Mechci delivers expert energy solutions across power, oil, gas, chemicals, and renewables by integrating engineering, process, risk, and delivery.</p>
+        </div>
+        <div className="row capabilities-grid">
+          {D.capabilities.map((c) => (
+            <div className="col-md-4" key={c.id}>
+              <article className="capability-card" style={{ backgroundImage: `url(${c.image})` }}>
+                <span className="capability-icon"><i className={c.icon} /></span>
+                <div className="capability-content">
+                  <h2>{c.title}</h2>
+                  <p>{c.description}</p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ---------------- Projects ---------------- */
 export function LatestProjects() {
   return (

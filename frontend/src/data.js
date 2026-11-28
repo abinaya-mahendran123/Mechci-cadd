@@ -114,6 +114,25 @@ export const whyChoose = [
   { id: 3, title: 'On-Time Delivery', text: 'Cost-effective, on-time delivery with quality that exceeds customer expectations.', icon: 'icofont-live-support' },
 ]
 
+/* Capabilities section — same content and images as the live MECHCI site. */
+export const capabilities = [
+  {
+    id: 1, icon: 'icofont-vehicle-crane', title: 'ONSHORE',
+    description: 'ONSHORE services provide expert solutions in power, oil, gas, chemicals, and renewables, ensuring optimal performance.',
+    image: '/media/2024/11/Picture3.jpg',
+  },
+  {
+    id: 2, icon: 'icofont-layers', title: 'OFFSHORE',
+    description: 'Expert offshore energy solutions, integrating engineering, process, and risk for efficient delivery in challenging environments.',
+    image: '/media/2024/09/offshore-oilfield-oil-gas-platform-after-sunset-bluehour_1048944-10304915-1.jpg',
+  },
+  {
+    id: 3, icon: 'icofont-engineer', title: 'FPSO',
+    description: 'Mechci delivers expert FPSO solutions, integrating engineering, process, risk, and delivery for optimal performance.',
+    image: '/media/2024/11/Picture4.jpg',
+  },
+]
+
 export const serviceDetailsInfo = [
   { id: 1, icon: 'icofont-industries-2', title: 'Factory Energy Power', text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun' },
   { id: 2, icon: 'icofont-energy-oil', title: 'Refinery Petroleum', text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun' },
