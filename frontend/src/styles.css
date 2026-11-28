@@ -1,0 +1,184 @@
+/* MECHCI React frontend — Finixpa design layer.
+   Base typography, buttons, carousel and footer come from the original
+   Finixpa stylesheet loaded in index.html. This file adapts it to real data. */
+
+:root {
+  --finix-orange: #f55b14;
+  --finix-navy: #0f1934;
+  --finix-ink: #131e3c;
+}
+
+body { font-family: 'Poppins', sans-serif; color: var(--finix-ink); }
+
+/* ---------- Header ---------- */
+.finix-header-wrap { position: relative; z-index: 9999; }
+.finix-header-wrap .logo img { max-height: 58px; width: auto; }
+.finix-nav-list { margin: 0; padding: 0; list-style: none; }
+.finix-nav-list > li { display: inline-block; position: relative; }
+.finix-nav-list > li > a { font-size: 14px; font-weight: 600; text-transform: capitalize; color: var(--finix-navy) !important; }
+.finix-nav-list > li > a:hover, .finix-nav-list > li.current-menu-item > a { color: var(--finix-orange) !important; }
+.finix-header-wrap .apply-button { background: var(--finix-orange); color: #fff !important; padding: 10px 18px; display: inline-block; font-weight: 600; text-transform: capitalize; }
+.finix-header-wrap .apply-button:hover { background: var(--finix-navy); color: #fff !important; }
+.finix-header-wrap .apply-button i { margin-right: 8px; }
+.finix-nav-list ul { list-style: none; }
+.finix-menu-toggle { display: none; background: var(--finix-orange); color: #fff; border: 0; width: 40px; height: 40px; font-size: 18px; }
+.finix-mobile-nav { display: none; }
+
+/* ---------- Hero ---------- */
+.finix-hero { position: relative; overflow: hidden; }
+.finix-hero-swiper, .finix-hero-swiper .swiper-wrapper, .finix-hero-swiper .swiper-slide { width: 100%; height: 100%; }
+.finix-hero-swiper { position: absolute; inset: 0; }
+.finix-hero-swiper .swiper-slide { background-size: cover; background-position: center center; }
+.finix-hero .slider-wrapper {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  height: 100%; width: 100%; max-width: 1370px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: center; z-index: 2;
+}
+.finix-hero .slider-caption { width: 100%; max-width: 850px; padding: 0; z-index: 2; }
+.finix-hero .slider-text { position: static; transform: none; top: auto; width: 100%; text-align: center; }
+.finix-hero .slider-text li:last-child a { background: var(--finix-orange); border-color: var(--finix-orange); color: #fff; }
+.finix-hero .slider-text li:last-child a:hover { background: var(--finix-navy); border-color: var(--finix-navy); }
+.finix-hero .slider-text .subtitle { display: block; color: #fff; font-size: 24px; margin-bottom: 8px; text-transform: capitalize; }
+.finix-hero .slider-text h1 { max-width: 900px; margin: 0 auto 20px; line-height: 1.2; }
+.finix-hero-text { color: #fff; max-width: 760px; margin: 0 auto 28px; font-size: 18px; }
+.finix-hero-text p { margin-bottom: 0; }
+.finix-hero .slider-text ul li a { padding: 12px 28px; }
+
+/* ---------- Inner page heading ---------- */
+.finix-page-heading { min-height: 320px; }
+.finix-page-heading .page-heading h1 { color: #fff; }
+
+/* ---------- Sections ---------- */
+.finix-section { padding: 90px 0; }
+.finix-section.bg-color { background: #fbfbfb; }
+.finix-column > * + * { margin-top: 24px; }
+.finix-nested { margin-top: 20px; }
+
+/* ---------- Widgets ---------- */
+.finix-eyebrow { display: block; color: var(--finix-orange); font-size: 16px; font-weight: 600; margin-bottom: 10px; text-transform: capitalize; }
+.finix-h2 { font-size: 34px; font-weight: 700; color: var(--finix-navy); margin-bottom: 30px; position: relative; }
+.finix-h2::after { content: ''; position: absolute; bottom: -12px; left: 0; width: 80px; height: 2px; background: var(--finix-orange); }
+.finix-text { color: #5d6474; font-size: 15px; }
+.finix-text p:last-child { margin-bottom: 0; }
+
+.finix-image { margin: 0 0 20px; overflow: hidden; }
+.finix-image img { width: 100%; display: block; transition: transform .5s ease-out; }
+.finix-image:hover img { transform: scale(1.05); }
+.finix-image figcaption { font-size: 13px; color: #777; padding-top: 8px; }
+
+.finix-btn {
+  display: inline-block;
+  background: var(--finix-orange);
+  color: #fff !important;
+  border: 1px solid var(--finix-orange);
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: all .4s ease;
+}
+.finix-btn:hover { background: var(--finix-navy); border-color: var(--finix-navy); color: #fff; }
+.finix-btn i { margin-left: 8px; }
+
+.finix-iconbox {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  padding: 30px;
+  height: 100%;
+  transition: all .4s ease;
+}
+.finix-iconbox > i { display: inline-block; width: 60px; height: 60px; line-height: 58px; text-align: center; border-radius: 50%; border: 1px solid var(--finix-orange); color: var(--finix-orange); font-size: 26px; margin-bottom: 20px; }
+.finix-iconbox h3 { font-size: 20px; font-weight: 700; color: var(--finix-navy); text-transform: capitalize; margin-bottom: 12px; }
+.finix-iconbox:hover { box-shadow: 0 8px 30px rgba(15,25,52,.08); transform: translateY(-3px); }
+
+.finix-checklist { list-style: none; margin: 0; padding: 0; }
+.finix-checklist li { position: relative; padding: 8px 0 8px 30px; color: #5d6474; font-size: 15px; border-bottom: 1px solid #eee; }
+.finix-checklist li:last-child { border-bottom: 0; }
+.finix-checklist li > i { position: absolute; left: 0; top: 11px; color: var(--finix-orange); }
+
+.finix-counter { text-align: center; padding: 20px; }
+.finix-counter strong { display: block; font-size: 46px; line-height: 1.1; color: var(--finix-orange); font-weight: 700; }
+.finix-counter span { display: block; font-size: 17px; color: var(--finix-navy); text-transform: capitalize; }
+
+.finix-logo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; align-items: center; }
+.finix-logo-grid img { width: 100%; max-height: 80px; object-fit: contain; filter: grayscale(100%); opacity: .7; transition: all .4s ease; }
+.finix-logo-grid img:hover { filter: grayscale(0); opacity: 1; }
+
+.finix-testimonials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.finix-testimonial { background: #fff; border: 1px solid #e6e6e6; border-left: 3px solid var(--finix-orange); padding: 30px; }
+.finix-testimonial-author { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+.finix-testimonial-author img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.finix-testimonial-author strong { display: block; color: var(--finix-navy); }
+.finix-testimonial-author span { font-size: 13px; color: var(--finix-orange); }
+
+.finix-cta-card { color: #fff; }
+.finix-cta-card h3 { color: #fff; font-size: 24px; }
+.finix-cta-card .finix-text { color: rgba(255,255,255,.85); }
+.finix-single-icon { display: inline-block; font-size: 36px; color: var(--finix-orange); }
+
+.finix-social-icons { display: flex; gap: 10px; }
+.finix-social-icons i { width: 40px; height: 40px; line-height: 40px; text-align: center; background: var(--finix-orange); color: #fff; }
+
+/* ---------- Forms ---------- */
+.finix-form { background: #fff; border: 1px solid #e6e6e6; padding: 30px; box-shadow: 0 0 24px rgba(15,25,52,.06); }
+.finix-field { margin-bottom: 20px; }
+.finix-field label { display: block; font-size: 13px; font-weight: 600; color: var(--finix-navy); margin-bottom: 8px; text-transform: capitalize; }
+.finix-required { color: var(--finix-orange); }
+.finix-field input, .finix-field textarea, .finix-field select {
+  width: 100%;
+  background: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 0;
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--finix-ink);
+}
+.finix-field input:focus, .finix-field textarea:focus, .finix-field select:focus { border-color: var(--finix-orange); outline: none; }
+.finix-field textarea { resize: vertical; }
+.finix-form .finix-btn { border: 0; cursor: pointer; }
+.finix-form .finix-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ---------- Utilities ---------- */
+.finix-scrolltop {
+  position: fixed; right: 20px; bottom: 20px; z-index: 999;
+  width: 44px; height: 44px; border: 0; background: var(--finix-orange); color: #fff; font-size: 22px;
+}
+.finix-scrolltop:hover { background: var(--finix-navy); }
+.finix-loading, .finix-fatal { min-height: 60vh; display: flex; align-items: center; justify-content: center; flex-direction: column; font-family: 'Poppins', sans-serif; }
+.finix-fatal h1 { color: var(--finix-navy); font-size: 32px; }
+
+/* Make the A footer background darker and our logo visible. */
+.footer { background-image: linear-gradient(rgba(15,25,52,.94), rgba(15,25,52,.94)), url('/img/background/footer-bg.jpg'); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .finix-menu-toggle { display: inline-block; }
+  .finix-mobile-nav {
+    display: block;
+    position: fixed; top: 0; right: 0; height: 100vh; width: min(360px, 86vw);
+    background: var(--finix-navy); padding: 70px 20px 30px; overflow-y: auto;
+    transform: translateX(105%); transition: transform .35s ease; z-index: 10001;
+  }
+  .finix-mobile-nav.is-open { transform: translateX(0); }
+  .finix-mobile-nav .finix-nav-list > li { display: block; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .finix-mobile-nav .finix-nav-list a { display: block; padding: 12px 10px; color: #fff; }
+  .finix-mobile-nav .finix-nav-list ul { padding-left: 16px; }
+  .finix-mobile-close { position: absolute; top: 16px; right: 16px; background: var(--finix-orange); color: #fff; border: 0; width: 40px; height: 40px; }
+  .finix-hero .slider-text h1 { font-size: 38px; }
+  .finix-section { padding: 70px 0; }
+}
+
+@media (max-width: 767px) {
+  .finix-logo-grid { grid-template-columns: repeat(3, 1fr); }
+  .finix-testimonials { grid-template-columns: 1fr; }
+  .finix-h2 { font-size: 28px; }
+  .finix-hero .slider-text h1 { font-size: 30px; }
+  .finix-hero-text { font-size: 16px; }
+  .finix-header-wrap .logo img { max-height: 48px; }
+}
+
+@media (max-width: 480px) {
+  .finix-logo-grid { grid-template-columns: repeat(2, 1fr); }
+  .finix-hero .slider-text h1 { font-size: 25px; }
+}

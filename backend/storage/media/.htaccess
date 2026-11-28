@@ -1,0 +1,7 @@
+# Block direct execution of any PHP uploaded into the uploads directory.
+# (Ignored by PHP's built-in server locally, effective on Apache in production.)
+<FilesMatch "\.(?:php[0-9]?|phtml|phar)$">
+	Require all denied
+</FilesMatch>
+
+Options -Indexes

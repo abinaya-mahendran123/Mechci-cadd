@@ -1,0 +1,1 @@
+"""MECHCI FastAPI backend package."""

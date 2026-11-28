@@ -1,0 +1,653 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Swiper, SwiperSlide, useSwiper } from 'swiper/react'
+import { Navigation, Pagination, Autoplay, Keyboard } from 'swiper/modules'
+import CountUp from 'react-countup'
+import { toast } from 'react-hot-toast'
+import { Fade, LoadMore, VideoModal } from './Shared'
+import { SocialLinks } from './Header'
+import * as D from '../data'
+
+/* ---------------- Hero ---------------- */
+function SliderNav() {
+  const swiper = useSwiper()
+  return (
+    <div className="swiper-nav-buttons">
+      <button className="previous" onClick={() => swiper.slidePrev()}>Previous</button>
+      <button className="next" onClick={() => swiper.slideNext()}>Next</button>
+    </div>
+  )
+}
+
+export function Hero() {
+  return (
+    <section className="slider">
+      <div className="all-slide banner-slide">
+        <Swiper
+          modules={[Navigation, Autoplay, Keyboard]}
+          spaceBetween={50}
+          slidesPerView={1}
+          autoplay={{ delay: 2500, disableOnInteraction: false }}
+          loop
+          keyboard={{ enabled: true }}
+        >
+          {D.banners.map((b) => (
+            <SwiperSlide key={b.id}>
+              <div className="single-slide" style={{ backgroundImage: `url(/img/banner/${b.image})` }}>
+                <div className="slider-overlay" />
+                <div className="slider-wrapper">
+                  <div className="slider-text">
+                    <div className="slider-caption">
+                      <Fade bottom><h1>{b.title}</h1></Fade>
+                      <Fade top>
+                        <p>{b.text}</p>
+                        <ul>
+                          <li><Link to="/about#">{b.btn1} <i className="icofont-long-arrow-right" /></Link></li>
+                          <li><Link to="/contact#">{b.btn2} <i className="icofont-long-arrow-right" /></Link></li>
+                        </ul>
+                      </Fade>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+          <SliderNav />
+        </Swiper>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- What we do ---------------- */
+function WhatWeDoItem({ item }) {
+  return (
+    <div className="what-we-do-single-inner">
+      <div className="what-we-do-inner-icon"><i className={item.icon} /></div>
+      <div className="what-we-do-inner-desc">
+        <h2><Link to="/service-details#"><span>{item.title}</span> {item.title2}</Link></h2>
+        <p>{item.text}</p>
+        <Link to="/service-details#" className="what-we-do-button">Learn More <i className="icofont-long-arrow-right" /></Link>
+      </div>
+    </div>
+  )
+}
+
+export function WhatWeDo() {
+  return (
+    <section className="what-we-do-crousel-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row what-we-do-title-inner">
+          <div className="col-md-6">
+            <div className="what-we-do-title">
+              <span className="what-we-do-subtitle">What We Do In here</span>
+              <h1>We provide world best industries &amp; factorial Business Solution</h1>
+            </div>
+          </div>
+          <div className="col-md-6">
+            <div className="what-we-do-short-description">
+              <p>Nibh wisi utamur no vim, ex usu posidonium temporibus. Cu cum fierent vivendum, stet accusam ad qui, mei dicta fuisset salutandi ex. Cetero mandamus eos te. Ad his eripuit ullamcorper, ei fugit mentitum definitiones ius, dolorem dissentiunt sit id. Doctus diceret pro ad, labores adipisci cum ne.</p>
+            </div>
+          </div>
+        </div>
+        <div className="row">
+          {D.whatWeDo.map((item) => (
+            <div className="col-md-4 col-sm-6" key={item.id}><WhatWeDoItem item={item} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- About tabs + consultation ---------------- */
+export function AboutTabs() {
+  return (
+    <>
+      <ul className="nav nav-pills mb-3 about-tab" id="pills-tab" role="tablist">
+        {D.aboutTabs.map((tab, i) => (
+          <li className="nav-item" role="presentation" key={tab.id}>
+            <a
+              className={`nav-link ${i === 0 ? 'active' : ''}`}
+              id={`${tab.id}-tab`}
+              data-bs-toggle="pill"
+              data-bs-target={`#${tab.id}`}
+              type="button"
+              role="tab"
+              aria-controls={tab.id}
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >{tab.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div className="tab-content" id="pills-tabContent">
+        {D.aboutTabs.map((tab, i) => (
+          <div
+            className={`tab-pane fade ${i === 0 ? 'show active' : ''}`}
+            id={tab.id}
+            role="tabpanel"
+            aria-labelledby={`${tab.id}-tab`}
+            tabIndex="0"
+            key={tab.id}
+          >
+            <div className="about-desc">
+              <h1>{tab.title}</h1>
+              {tab.paragraphs.map((p, idx) => <p key={idx}>{p}</p>)}
+              <Link to="#">Read More</Link>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function ConsultationForm() {
+  const submit = (e) => {
+    e.preventDefault()
+    e.target.reset()
+    toast.success('Thanks for Your Message')
+  }
+  return (
+    <div className="about-us-contact">
+      <div className="about-us-contact-title">
+        <h1>Free Consultation</h1>
+        <div className="contact-title-border" />
+      </div>
+      <form onSubmit={submit}>
+        <div className="contact-field">
+          <div className="single-input-field"><input type="text" placeholder="Name" name="name" autoComplete="off" required /></div>
+          <div className="single-input-field"><input type="email" placeholder="Email" name="email" autoComplete="off" required /></div>
+          <div className="single-input-field"><input type="number" placeholder="Phone No" name="phone" autoComplete="off" required /></div>
+          <div className="single-input-field"><input type="text" placeholder="Subject" name="subject" autoComplete="off" required /></div>
+          <div className="single-input-field mt-3"><textarea placeholder="Message" name="message" autoComplete="off" required /></div>
+          <div className="single-input-fields-button"><button type="submit" className="submit-btn">submit now</button></div>
+        </div>
+      </form>
+    </div>
+  )
+}
+
+export function AboutSection() {
+  return (
+    <section className="about-sec pt-100 pb-100">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12 col-lg-8"><div className="about-us-v2"><AboutTabs /></div></div>
+          <div className="col-md-12 col-lg-4"><ConsultationForm /></div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Service card + sections ---------------- */
+export function ServiceCard({ service }) {
+  return (
+    <div className="service-item">
+      <div className="inner">
+        <div className="media">
+          <div className="service-thumb">
+            <Link to="/service-details#"><img src={`/img/service/${service.image}`} alt="service" /></Link>
+          </div>
+          <div className="service-inner-text">
+            <div className="media-wrap d-flex align-items-center">
+              <div className="media-left me-2 mb-2"><div className="service_icon"><i className={service.icon} /></div></div>
+              <div className="media-body"><h2><Link to="/service-details#">{service.title}</Link></h2></div>
+            </div>
+            <p>{service.text}</p>
+            <Link to="/service-details#" className="service-read-more">Read More</Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function ServicesSection() {
+  return (
+    <section className="service-sec pt-100 pb-100">
+      <div className="container">
+        <div className="row latest-project-title-sec">
+          <div className="col-lg-4 col-md-3">
+            <div className="latest-project-title"><span>Get Service</span><h1>Our Service</h1></div>
+          </div>
+          <div className="col-lg-5 col-md-6">
+            <div className="latest-project-subtitle">
+              <p>Lorem ipsum dolor sit amet, usu suscipit sadipscing et, ei sale invidunt deseruisse ius. Vivendum expetendis at has. Dolore suavitate eloquentiam eum id, usu ad oratio ponderum</p>
+            </div>
+          </div>
+          <div className="col-lg-3 col-md-3">
+            <div className="latest-project-button"><Link to="#">View All Service <i className="icofont-long-arrow-right" /></Link></div>
+          </div>
+        </div>
+        <div className="row">
+          {D.services.slice(0, 4).map((s) => (
+            <div className="col-md-6 col-lg-3" key={s.id}><ServiceCard service={s} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ServicePageGrid() {
+  return (
+    <section className="service-page-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="service-item">
+            <div className="row">
+              {D.services.map((s) => (
+                <div className="col-lg-3 col-md-6" key={s.id}><ServiceCard service={s} /></div>
+              ))}
+            </div>
+          </div>
+          <div className="row"><div className="col-md-12"><ul className="pagination custom-pagination">
+            <li className="active"><Link to="#">01</Link></li><li><Link to="#">02</Link></li><li><Link to="#">03</Link></li><li><Link to="#">04</Link></li>
+          </ul></div></div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function WhatWeDoGrid() {
+  return (
+    <section className="what-we-do-crousel-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          {D.whatWeDo.map((item) => (
+            <div className="col-md-4 col-sm-6" key={item.id}><WhatWeDoItem item={item} /></div>
+          ))}
+        </div>
+        <div className="row"><div className="col-md-12"><ul className="pagination custom-pagination">
+          <li className="active"><Link to="#">01</Link></li><li><Link to="#">02</Link></li><li><Link to="#">03</Link></li><li><Link to="#">04</Link></li>
+        </ul></div></div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Why choose us / CTA ---------------- */
+export function WhyChooseUs() {
+  return (
+    <section className="why-choose-us-v1-sec">
+      <div className="container">
+        <div className="row">
+          <div className="col-lg-6 col-md-12">
+            <div className="video-play-button"><VideoModal /></div>
+          </div>
+          <div className="col-lg-6 col-md-12">
+            <div className="why-choose-v1">
+              <div className="why-choose-v1-wrap">
+                <div className="why-choose-v1-title"><span>Why Choose Us</span><h1>Why Trust Our Client</h1></div>
+                {D.whyChoose.map((c) => (
+                  <div className="why-choose-v1-single" key={c.id}>
+                    <div className="media d-flex">
+                      <div className="media-left"><div className="icon"><i className={c.icon} /></div></div>
+                      <div className="media-body"><h2>{c.title}</h2><p>{c.text}</p></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function CallToAction() {
+  return (
+    <section className="call-to-action-sec">
+      <div className="call-to-action-overlay" />
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-sm-8">
+            <div className="call-to-action-text">
+              <h2>contact with us for customer support</h2>
+              <p>We provide 24/7 hours support.</p>
+            </div>
+          </div>
+          <div className="col-sm-4">
+            <div className="call-to-action-text">
+              <Link to="/contact#" className="btn">get support <i className="icofont-thin-double-right" /></Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Projects ---------------- */
+export function LatestProjects() {
+  return (
+    <section className="latest-project-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row latest-project-title-sec">
+          <div className="col-md-4">
+            <div className="latest-project-title"><span>Latest Projects</span><h1>Completed Project</h1></div>
+          </div>
+          <div className="col-md-5">
+            <div className="latest-project-subtitle">
+              <p>Lorem ipsum dolor sit amet, usu suscipit sadipscing et, ei sale invidunt deseruisse ius. Vivendum expetendis at has. Dolore suavitate eloquentiam eum id, usu ad oratio ponderum</p>
+            </div>
+          </div>
+          <div className="col-md-3">
+            <div className="latest-project-button"><Link to="#">View All Project <i className="icofont-long-arrow-right" /></Link></div>
+          </div>
+        </div>
+        <div className="row">
+          {D.projects.map((p) => (
+            <div className="col-lg-3 col-md-6" key={p.id}>
+              <div className="latest-project-inner">
+                <div className="latest-project-inner-img">
+                  <img src={`/img/projects/${p.image}`} alt="project" />
+                  <div className="latest-project-inner-desc">
+                    <div className="latest-project-inner-text"><span>{p.meta}</span><h2><Link to="#">{p.name}</Link></h2></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Gallery() {
+  const [items, setItems] = useState(D.gallery)
+  const [active, setActive] = useState('all')
+  const filter = (cat) => {
+    setItems(D.gallery.filter((g) => g.category === cat))
+    setActive(cat)
+  }
+  return (
+    <section className="gallery-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="sec-title">
+              <span>Company Project</span>
+              <h1>Company Project Gallery</h1>
+              <div className="border-shape" />
+              <p>Lorem ipsum dolor sit amet, lorem nibh lectus urna arcu, lorem erat semper, auctor suspendisse quisque molestie ut. Elit massa dui, leo enim magna. Cursus maecenas cubilia, ac nonummy, egestas mauris .</p>
+            </div>
+          </div>
+        </div>
+        <div className="row">
+          <div className="gallery-area">
+            <ul className="simple-filter">
+              <li className={active === 'all' ? 'active' : ''} onClick={() => { setItems(D.gallery); setActive('all') }}>All</li>
+              <li className={active === 'mechanical' ? 'active' : ''} onClick={() => filter('mechanical')}>Mechanical </li>
+              <li className={active === 'petroleum' ? 'active' : ''} onClick={() => filter('petroleum')}>Petroleum </li>
+              <li className={active === 'technology' ? 'active' : ''} onClick={() => filter('technology')}>Technology </li>
+            </ul>
+            <div className="gallery-container">
+              <div className="row">
+                {items.map((g) => (
+                  <div className="col-md-6 col-lg-3" key={g.id}>
+                    <div className="gallery-item"><img src={`/img/gallery/${g.image}`} alt="galleryImage" /><div className="gallery-overlay" /></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <LoadMore />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Team ---------------- */
+function TeamMemberCard({ member }) {
+  return (
+    <div className="team-member">
+      <div className="team-member-thumb"><img src={`/img/team/${member.image}`} alt="teamMember" /></div>
+      <h2>{member.name}</h2>
+      <h3>{member.title}</h3>
+      <div className="team-social-profile"><SocialLinks /></div>
+    </div>
+  )
+}
+
+export function TeamHeader({ expert = false }) {
+  return (
+    <section className="team-header-sec">
+      <div className="team-sec-image">
+        <div className="container">
+          <div className="row">
+            <div className="col-md-12">
+              <div className="sec-title">
+                {expert && <span>Professional Stuff</span>}
+                <h1>{expert ? 'Our Company Employees' : 'Expert Stuff'}</h1>
+                <div className="border-shape" />
+                <p>Lorem ipsum dolor sit amet, lorem nibh lectus urna arcu, lorem erat semper, auctor suspendisse quisque molestie ut. Elit massa dui, leo enim magna. Cursus maecenas cubilia, ac nonummy, egestas mauris .</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function TeamGrid({ withText = false }) {
+  return (
+    <section className="team-sec pb-70">
+      <div className="container">
+        <div className="row">
+          {withText && (
+            <div className="col-lg-6 col-12">
+              <div className="team-support-inner">
+                <span>Support Stuff</span>
+                <h1>We have Professional Stuff, 24/7 support service</h1>
+                <p>Lorem ipsum dolor sit amet, choro tamquam vim id, aliquip vivendo repudiare vim te, et his case vidisse tractatos. Nec bonorum iudicabit eloquentiam eu, at reque laboramus quo.</p>
+                <p>Cu mei virtute pericula expetendis, pri nihil laboramus constituto an. No labore possim has, maiorum scribentur sed eu. Sit eu prima perpetua, ex pri magna brute novum. Falli appellantur vis te, atqui moderatius efficiantur ius te, quo dicant ignota disputando ex. Quod impetus has ea, vix ea recteque principes dissentias, mucius labore sanctus ne sea.</p>
+                <ul>
+                  <li><a href="mailto:admin@finixpa.com"><i className="icofont-envelope" />Contact Us <i className="icofont-thin-double-right" /></a></li>
+                  <li><a href="tel:+88 00224564"><i className="icofont-live-support" />+88 00224564<i className="icofont-telephone" /></a></li>
+                </ul>
+              </div>
+            </div>
+          )}
+          <div className={withText ? 'col-lg-6 col-12' : 'col-md-12'}>
+            <div className="row">
+              {D.team.map((m) => (
+                <div className={withText ? 'col-md-6 col-sm-12' : 'col-lg-3 col-md-6'} key={m.id}>
+                  <TeamMemberCard member={m} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function TeamSection() {
+  return <><TeamHeader expert /><TeamGrid /></>
+}
+
+/* ---------------- Testimonials, counters, partners ---------------- */
+function TestimonialCard({ item }) {
+  return (
+    <div className="single-testimonial">
+      <div className="testimonial-comment-box"><img src={`/img/testimonial/${item.image}`} alt="person" /></div>
+      <div className="testimonial-comment-desc">
+        <h2>{item.name}</h2>
+        <p>{item.text}</p>
+        <span className="client-rating">
+          {[1, 2, 3, 4, 5].map((n) => <i className="icofont-star" key={n} />)}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+export function TestimonialsSection() {
+  return (
+    <section className="testimonial-v1-sec">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="sec-title"><h1>What Say Our Client</h1><p>Lorem ipsum dolor sit amet, lorem nibh lectus urna arcu, lorem erat semper, auctor suspendisse quisque molestie ut. Elit massa dui, leo enim magna. Cursus maecenas cubilia, ac nonummy, egestas mauris .</p></div>
+          </div>
+        </div>
+        <div className="row">
+          <div className="col-md-12">
+            <div className="testimonial-v1-all">
+              <Swiper
+                modules={[Autoplay, Pagination, Keyboard]}
+                spaceBetween={50}
+                slidesPerView={3}
+                autoplay={{ delay: 2500, disableOnInteraction: false }}
+                pagination={{ clickable: true, dynamicBullets: true }}
+                loop
+                keyboard={{ enabled: true }}
+                breakpoints={{ 220: { slidesPerView: 1, spaceBetween: 20 }, 768: { slidesPerView: 3, spaceBetween: 40 } }}
+              >
+                {D.testimonialsV1.map((t) => <SwiperSlide key={t.id}><TestimonialV1Card item={t} /></SwiperSlide>)}
+              </Swiper>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function TestimonialV1Card({ item }) {
+  return (
+    <div className="single-testimonial-v1">
+      <div className="testimonial-v1-img"><img src={`/img/client/${item.image}`} alt="client" /></div>
+      <div className="details"><h2><Link to="#">{item.name}</Link></h2><span>{item.designation}</span></div>
+      <div className="rating"><p>{item.text}</p>{[1, 2, 3, 4, 5].map((n) => <i className="icofont-star" key={n} />)}</div>
+    </div>
+  )
+}
+
+export function TestimonialCount() {
+  return (
+    <section className="testimonial-count-up-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-lg-6 col-md-12">
+            <div className="all-testimonial">
+              <Swiper
+                modules={[Autoplay, Pagination, Keyboard]}
+                slidesPerView={1}
+                autoplay={{ delay: 2500, disableOnInteraction: false }}
+                pagination={{ clickable: true }}
+                loop
+                keyboard={{ enabled: true }}
+              >
+                {D.testimonials.map((t) => <SwiperSlide key={t.id}><TestimonialCard item={t} /></SwiperSlide>)}
+              </Swiper>
+            </div>
+          </div>
+          <div className="col-lg-6 col-md-12">
+            <div className="row">
+              {D.counters.map((c) => (
+                <div className="col-6" key={c.id}>
+                  <div className="count-up-inner">
+                    <div className="countup-text">
+                      <h2 className="counter"><CountUp start={c.start} end={c.end} delay={c.delay} /></h2>
+                      <h4>{c.text}</h4>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Partners() {
+  return (
+    <div className="all-partner-sec">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="all-partner">
+              <Swiper
+                modules={[Autoplay, Keyboard]}
+                slidesPerView={4}
+                autoplay={{ delay: 2000, disableOnInteraction: false }}
+                loop
+                keyboard={{ enabled: true }}
+                breakpoints={{ 220: { slidesPerView: 1, spaceBetween: 20 }, 480: { slidesPerView: 2, spaceBetween: 20 }, 768: { slidesPerView: 3, spaceBetween: 20 }, 992: { slidesPerView: 4, spaceBetween: 20 }, 1200: { slidesPerView: 5, spaceBetween: 20 } }}
+              >
+                {D.partners.map((p) => (
+                  <SwiperSlide key={p.id}><div className="single-partner"><img src={`/img/partner/${p.image}`} alt="partner" /></div></SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Blog ---------------- */
+export function BlogCard({ blog }) {
+  return (
+    <div className="single-blog">
+      <div className="single-blog-img"><img src={`/img/blog/${blog.image}`} alt="blog" /></div>
+      <div className="single-blog-dsc">
+        <ul>
+          <li><i className="icofont-clock-time" />{blog.date}</li>
+          <li><i className="icofont-ui-user" />{blog.author}</li>
+          <li><i className="icofont-comment" />{blog.comment}</li>
+        </ul>
+        <h2 className="blg-title"><Link to="/blog-details#">{blog.title}</Link></h2>
+        <p>{blog.text}</p>
+        <Link to="/blog-details#" className="read-more-button">Learn More<i className="icofont-long-arrow-right" /></Link>
+      </div>
+    </div>
+  )
+}
+
+export function BlogSection() {
+  return (
+    <section className="blog-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="sec-title"><h1>Our Latest Blog</h1><p>Lorem ipsum dolor sit amet, lorem nibh lectus urna arcu, lorem erat semper, auctor suspendisse quisque molestie ut. Elit massa dui, leo enim magna. Cursus maecenas cubilia, ac nonummy, egestas mauris .</p></div>
+          </div>
+        </div>
+        <div className="row">
+          {D.blogs.slice(0, 3).map((b) => (
+            <div className="col-sm-12 col-lg-4" key={b.id}><BlogCard blog={b} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function BlogPageSection() {
+  return (
+    <section className="blog-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          {D.blogs.map((b) => (
+            <div className="col-sm-12 col-md-6 col-lg-4" key={b.id}><BlogCard blog={b} /></div>
+          ))}
+        </div>
+        <LoadMore />
+      </div>
+    </section>
+  )
+}
