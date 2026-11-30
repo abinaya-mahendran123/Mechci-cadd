@@ -12,6 +12,20 @@ npm run dev
 Open http://localhost:5173. The backend must be running at `VITE_API_URL`
 (default `http://127.0.0.1:8001`).
 
+## Keeping the UI identical across machines
+
+`dist/` is gitignored, so a plain `git pull` leaves a stale build behind and the
+backend (port 8001) will serve the old UI. Always launch the app with `start.cmd`
+from the repository root — it rebuilds `dist/` from the pulled source before
+starting the servers, so port 8001 never serves stale UI.
+
+Use **http://localhost:5173** as the canonical site URL. The Vite dev server
+serves the live source directly, so it is correct even if someone forgets to
+rebuild. Use port 8001 only for the API and `/admin`.
+
+Everyone must use the same `VITE_API_URL`: copy `.env.example` to `.env` and keep
+the value identical on each machine (`.env` itself is gitignored).
+
 ## How it works
 
 - `src/api.js` — calls `/api/site`, `/api/menus/main`, `/api/pages`,
