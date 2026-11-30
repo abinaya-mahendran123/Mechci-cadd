@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
-import { getMenu, getPages, getSite } from './api'
+import { getPages, getSite } from './api'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import DynamicPage from './pages/DynamicPage'
 import HomeTemplate from './pages/HomeTemplate'
 import NotFound from './pages/NotFound'
+import { mainMenu } from './data'
 import {
   AboutUsPage,
   ServicesPage,
@@ -16,16 +17,6 @@ import {
   ResumePage,
   ServiceDetailPage,
 } from './pages/ContentPages'
-
-const FALLBACK_MENU = [
-  { id: 1, label: 'Home', url: '/', children: [] },
-  { id: 2, label: 'About Us', url: '/about-us/', children: [] },
-  { id: 3, label: 'Services', url: '/services/', children: [] },
-  { id: 4, label: 'Our Clients', url: '/our-clients/', children: [] },
-  { id: 5, label: 'Solutions', url: '/staffing/', children: [] },
-  { id: 6, label: 'Careers', url: '/resume/', children: [] },
-  { id: 7, label: 'Contact Us', url: '/contact-us/', children: [] },
-]
 
 const FALLBACK_PAGES = [
   { id: 1, slug: 'about-us', title: 'About Us', path: '/about-us/' },
@@ -102,10 +93,13 @@ export default function App() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    Promise.all([getSite(), getMenu(), getPages()])
-      .then(([s, m, p]) => {
+    // Menu always comes from frontend `mainMenu` in git, so teammates see the
+    // same nav after pull. Local DB menus (old WordPress Industries/Capabilities)
+    // no longer override your code changes.
+    setMenu(mainMenu)
+    Promise.all([getSite(), getPages()])
+      .then(([s, p]) => {
         setSite(s)
-        setMenu(m?.length ? m : FALLBACK_MENU)
         setPages(p?.length ? p : FALLBACK_PAGES)
       })
       .catch((e) => setError(e.message))

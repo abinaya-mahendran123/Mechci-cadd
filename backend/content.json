@@ -10365,131 +10365,88 @@
   ],
   "menu": [
     {
-      "id": 144,
+      "id": 1,
       "label": "Home",
       "url": "/",
-      "parent": 0,
       "children": []
     },
     {
-      "id": 145,
+      "id": 2,
       "label": "About Us",
-      "url": "http://localhost:8000/about-us/",
-      "parent": 0,
+      "url": "/about-us/",
       "children": []
     },
     {
-      "id": 146,
-      "label": "Industries",
-      "url": "http://localhost:8000/#ind",
-      "parent": 0,
-      "children": []
-    },
-    {
-      "id": 454,
-      "label": "Capabilities",
-      "url": "#",
-      "parent": 0,
+      "id": 3,
+      "label": "Services",
+      "url": "/services/",
       "children": [
         {
-          "id": 461,
-          "label": "Focus",
-          "url": "http://localhost:8000/#cap",
-          "parent": 454,
+          "id": 31,
+          "label": "Process Engineering",
+          "url": "/process-engineering/",
           "children": []
         },
         {
-          "id": 450,
-          "label": "Services",
-          "url": "http://localhost:8000/#ser",
-          "parent": 454,
+          "id": 32,
+          "label": "Piping & Pipe Line",
+          "url": "/piping-engineering/",
           "children": []
         },
         {
-          "id": 147,
-          "label": "Expertise",
-          "url": "#",
-          "parent": 454,
-          "children": [
-            {
-              "id": 387,
-              "label": "Process Engineering",
-              "url": "http://localhost:8000/process-engineering/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 386,
-              "label": "Piping & Pipe line",
-              "url": "http://localhost:8000/piping-engineering/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 406,
-              "label": "Mechanical Engineering",
-              "url": "http://localhost:8000/mechanical-engineering/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 411,
-              "label": "Civil & Structural",
-              "url": "http://localhost:8000/civil-structural/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 421,
-              "label": "Process Safety (HSE)",
-              "url": "http://localhost:8000/process-safety-hse/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 426,
-              "label": "Technical Safety Study",
-              "url": "http://localhost:8000/technical-safety-study/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 435,
-              "label": "Electrical",
-              "url": "http://localhost:8000/electrical/",
-              "parent": 147,
-              "children": []
-            },
-            {
-              "id": 445,
-              "label": "Instrumentation & Telecom",
-              "url": "http://localhost:8000/instrumentation-telecom/",
-              "parent": 147,
-              "children": []
-            }
-          ]
+          "id": 33,
+          "label": "Mechanical Engineering",
+          "url": "/mechanical-engineering/",
+          "children": []
+        },
+        {
+          "id": 34,
+          "label": "Civil & Structural",
+          "url": "/civil-structural/",
+          "children": []
+        },
+        {
+          "id": 35,
+          "label": "Process Safety (HSE)",
+          "url": "/process-safety-hse/",
+          "children": []
+        },
+        {
+          "id": 36,
+          "label": "Technical Safety Study",
+          "url": "/technical-safety-study/",
+          "children": []
+        },
+        {
+          "id": 37,
+          "label": "Electrical",
+          "url": "/electrical/",
+          "children": []
+        },
+        {
+          "id": 38,
+          "label": "Instrumentation & Telecom",
+          "url": "/instrumentation-telecom/",
+          "children": []
         }
       ]
     },
     {
-      "id": 463,
-      "label": "Solution",
-      "url": "http://localhost:8000/staffing/",
-      "parent": 0,
-      "children": []
-    },
-    {
-      "id": 462,
+      "id": 4,
       "label": "Our Clients",
-      "url": "http://localhost:8000/our-clients/",
-      "parent": 0,
+      "url": "/our-clients/",
       "children": []
     },
     {
-      "id": 150,
-      "label": "Contact us",
-      "url": "http://localhost:8000/contact-us/",
-      "parent": 0,
+      "id": 5,
+      "label": "Solutions",
+      "url": "/staffing/",
+      "children": []
+    },
+    {
+      "id": 6,
+      "label": "Contact Us",
+      "url": "/contact-us/",
       "children": []
     }
   ],

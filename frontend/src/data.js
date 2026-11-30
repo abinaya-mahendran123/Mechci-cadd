@@ -236,3 +236,14 @@ export const aboutTabs = [
     ],
   },
 ]
+
+/* Top navigation — kept in git so teammates see the same menu after pull.
+   Service children are filled from `services` in Header.jsx. */
+export const mainMenu = [
+  { id: 1, label: 'Home', url: '/', children: [] },
+  { id: 2, label: 'About Us', url: '/about-us/', children: [] },
+  { id: 3, label: 'Services', url: '/services/', children: [] },
+  { id: 4, label: 'Our Clients', url: '/our-clients/', children: [] },
+  { id: 5, label: 'Solutions', url: '/staffing/', children: [] },
+  { id: 6, label: 'Contact Us', url: '/contact-us/', children: [] },
+]
