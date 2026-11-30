@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { services } from '../data'
 
 export function SocialLinks({ social }) {
   const items = [
@@ -17,22 +18,42 @@ export function SocialLinks({ social }) {
   )
 }
 
-function MenuTree({ items, onNavigate }) {
+function MenuTree({ items, onNavigate, nested = false }) {
   return (
-    <ul className="finix-nav-list">
+    <ul className={nested ? 'finix-sub-menu' : 'finix-nav-list'}>
       {items.map((item) => (
         <li key={item.id} className={item.children?.length ? 'menu-item-has-children' : ''}>
           <Link to={item.url} onClick={onNavigate}>{item.label || 'Home'}</Link>
-          {item.children?.length > 0 && <MenuTree items={item.children} onNavigate={onNavigate} />}
+          {item.children?.length > 0 && (
+            <MenuTree items={item.children} onNavigate={onNavigate} nested />
+          )}
         </li>
       ))}
     </ul>
   )
 }
 
+function withServiceChildren(menu) {
+  const serviceChildren = services.map((s, index) => ({
+    id: `svc-${s.id || index}`,
+    label: s.title,
+    url: s.btnLink || '/services/',
+    children: [],
+  }))
+
+  return (menu || []).map((item) => {
+    const label = (item.label || '').toLowerCase()
+    if (label.includes('service')) {
+      return { ...item, children: serviceChildren }
+    }
+    return item
+  })
+}
+
 export default function Header({ site, menu }) {
   const [sticky, setSticky] = useState(false)
   const [open, setOpen] = useState(false)
+  const navMenu = useMemo(() => withServiceChildren(menu), [menu])
 
   useEffect(() => {
     const onScroll = () => setSticky(window.scrollY > 60)
@@ -79,7 +100,7 @@ export default function Header({ site, menu }) {
             <div className="col-lg-7 d-none d-lg-block">
               <div className="nav-menu">
                 <nav className="main-menu">
-                  <MenuTree items={menu} />
+                  <MenuTree items={navMenu} />
                 </nav>
               </div>
             </div>
@@ -96,7 +117,7 @@ export default function Header({ site, menu }) {
 
         <div className={`finix-mobile-nav ${open ? 'is-open' : ''}`}>
           <button className="finix-mobile-close" onClick={close} aria-label="Close menu"><i className="fa-solid fa-xmark" /></button>
-          <MenuTree items={menu} onNavigate={close} />
+          <MenuTree items={navMenu} onNavigate={close} />
         </div>
       </div>
     </header>

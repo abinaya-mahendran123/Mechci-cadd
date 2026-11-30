@@ -20,7 +20,39 @@ body { font-family: 'Poppins', sans-serif; color: var(--finix-ink); }
 .finix-header-wrap .apply-button { background: var(--finix-orange); color: #fff !important; padding: 10px 18px; display: inline-block; font-weight: 600; text-transform: capitalize; }
 .finix-header-wrap .apply-button:hover { background: var(--finix-navy); color: #fff !important; }
 .finix-header-wrap .apply-button i { margin-right: 8px; }
-.finix-nav-list ul { list-style: none; }
+
+/* Services dropdown: full titles visible on dark panel */
+.main-menu .finix-sub-menu {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  min-width: 280px;
+  width: max-content;
+  max-width: 360px;
+  background: #0f1934;
+  z-index: 1000;
+}
+.main-menu .finix-sub-menu li {
+  display: block;
+  float: none;
+  width: 100%;
+}
+.main-menu .finix-sub-menu li a {
+  display: block;
+  padding: 12px 22px;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.main-menu .finix-sub-menu li:last-child a { border-bottom: 0; }
+.main-menu .finix-sub-menu li a:hover {
+  color: #f55b14 !important;
+  background: rgba(255, 255, 255, 0.04);
+}
 .finix-menu-toggle { display: none; background: var(--finix-orange); color: #fff; border: 0; width: 40px; height: 40px; font-size: 18px; }
 .finix-mobile-nav { display: none; }
 
@@ -163,7 +195,23 @@ body { font-family: 'Poppins', sans-serif; color: var(--finix-ink); }
   .finix-mobile-nav.is-open { transform: translateX(0); }
   .finix-mobile-nav .finix-nav-list > li { display: block; border-bottom: 1px solid rgba(255,255,255,.12); }
   .finix-mobile-nav .finix-nav-list a { display: block; padding: 12px 10px; color: #fff; }
-  .finix-mobile-nav .finix-nav-list ul { padding-left: 16px; }
+  .finix-mobile-nav .finix-sub-menu {
+    display: block;
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    background: transparent;
+    padding: 0 0 8px 16px;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .finix-mobile-nav .finix-sub-menu li a {
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding: 8px 10px;
+    border-bottom: 0;
+    white-space: normal;
+  }
   .finix-mobile-close { position: absolute; top: 16px; right: 16px; background: var(--finix-orange); color: #fff; border: 0; width: 40px; height: 40px; }
   .finix-hero .slider-text h1 { font-size: 38px; }
   .finix-section { padding: 70px 0; }
@@ -236,4 +284,38 @@ a, a:hover, a:focus { text-decoration: none; }
   .capabilities-heading h1 { font-size: 30px; }
   .capability-card { min-height: 320px; }
   .capabilities-grid > [class*="col-"] { margin-bottom: 24px; }
+}
+
+/* About / Vision / Mission tab buttons: no underline on hover/active/focus */
+.about-tab li.nav-item a.nav-link,
+.about-tab li.nav-item a.nav-link:hover,
+.about-tab li.nav-item a.nav-link:focus,
+.about-tab li.nav-item a.nav-link.active,
+.about-tab li.nav-item a.nav-link:active {
+  text-decoration: none !important;
+}
+
+/* About tabs: justified body, Vision/Mission as points */
+.about-desc-justify p,
+.about-desc-justify .about-points li { text-align: justify; }
+.about-points {
+  margin: 18px 0 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+.about-desc .about-points li {
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.about-us-v2 .about-desc p,
+.about-us-v2 .about-desc .about-points li {
+  color: var(--finix-ink);
+}
+.about-points li:last-child { margin-bottom: 0; }
+
+/* Footer logo intro copy */
+.footer-widget-one .footer-about-text {
+  text-align: justify;
+  margin-left: -8px;
+  padding-right: 8px;
 }

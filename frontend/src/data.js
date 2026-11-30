@@ -27,18 +27,83 @@ export const whatWeDo = [
   { id: 2, icon: 'icofont-settings', title: 'Basic', title2: 'Engineering', text: 'Preliminary studies and analyses to determine technical and economic feasibility.' },
   { id: 3, icon: 'icofont-drawing', title: 'Conceptual', title2: 'Design', text: 'Generates and evaluates design concepts considering feasibility, cost and environmental impact.' },
   { id: 4, icon: 'icofont-ruler-compass-alt', title: 'Detailed', title2: 'Engineering', text: 'Comprehensive drawings, specifications and technical documentation, compliant with industry standards.' },
-  { id: 5, icon: 'icofont-eye', title: 'Our', title2: 'Vision', text: 'Innovative, sustainable energy solutions across industries, ensuring efficiency and excellence.' },
-  { id: 6, icon: 'icofont-chart-bar-graph', title: 'Our', title2: 'Mission', text: 'Efficient, expert energy solutions by integrating engineering, process, risk and delivery.' },
+  { id: 5, icon: 'icofont-eye', title: 'Our', title2: 'Vision', text: 'A globally recognized engineering leader known for quality, customer satisfaction, continuous improvement, and professional integrity.' },
+  { id: 6, icon: 'icofont-chart-bar-graph', title: 'Our', title2: 'Mission', text: 'Innovative, high-quality engineering design for oil and gas, chemical, and petrochemical clients—delivered with expertise and excellence.' },
 ]
 
-const serviceText = 'Expert engineering solutions integrating process, risk and delivery for diverse industries.'
 export const services = [
-  { id: 1, image: '/media/2024/10/2-1-768x508-1.jpeg', icon: 'icofont-light-bulb', title: 'FEED Engineering', text: 'Front End Engineering Design tailored to your project requirements.', btn: 'Read More', btnLink: '/services/' },
-  { id: 2, image: '/media/2024/10/Proposal-Engineering-Services-460x298-1.jpg', icon: 'icofont-business-man', title: 'Pre-bid Engineering', text: 'Proposal support and technical bids built on sound engineering.', btn: 'Read More', btnLink: '/services/' },
-  { id: 3, image: '/media/2024/10/1520168084758.jpeg', icon: 'icofont-repair', title: 'Basic Engineering', text: 'Core engineering packages and specifications for new projects.', btn: 'Read More', btnLink: '/services/' },
-  { id: 4, image: '/media/2024/10/basic-1.jpg', icon: 'icofont-ruler-compass-alt', title: 'Design & Detailed Engineering', text: 'Detailed drawings and documentation to industry standards.', btn: 'Read More', btnLink: '/services/' },
-  { id: 5, image: '/media/2024/09/engineer-teamwork-meeting-drawing-working-blueprint-meeting-project-working-with-partner-model-building-company-office-asian-industry-professional-teamxa_1090013-1676.jpg', icon: 'icofont-engineer', title: 'Review Engineering', text: 'Independent reviews to keep projects safe, compliant and on track.', btn: 'Read More', btnLink: '/services/' },
-  { id: 6, image: '/media/2024/10/prebid4.jpg', icon: 'icofont-drawing', title: 'As-Built Drawings', text: 'Accurate as-built documentation and drawing updates.', btn: 'Read More', btnLink: '/services/' },
+  {
+    id: 1,
+    image: '/media/2024/11/chemical-factory-plant_63253-7164.jpg',
+    icon: 'icofont-flask',
+    title: 'Process Engineering',
+    text: 'Process design, simulations, PFDs and P&IDs for efficient, safe plant performance.',
+    btn: 'Read More',
+    btnLink: '/process-engineering/',
+  },
+  {
+    id: 2,
+    image: '/media/2024/11/exchanger-afternoon-tank-oil-refinery-pipeline-plant-steam-vessel-column-tank-oil-petrochemistry_478515-10107.jpg',
+    icon: 'icofont-recycle-alt',
+    title: 'Piping & Pipe Line',
+    text: 'Piping layout, stress analysis, materials and pipeline engineering deliverables.',
+    btn: 'Read More',
+    btnLink: '/piping-engineering/',
+  },
+  {
+    id: 3,
+    image: '/media/2024/09/asian-mechanical-workers-working-on-milling-machine-.jpg',
+    icon: 'icofont-settings',
+    title: 'Mechanical Engineering',
+    text: 'Static and rotating equipment design support, datasheets and mechanical packages.',
+    btn: 'Read More',
+    btnLink: '/mechanical-engineering/',
+  },
+  {
+    id: 4,
+    image: '/media/2024/09/engineer-teamwork-meeting-drawing-working-blueprint-meeting-project-working-with-partner-model-building-company-office-asian-industry-professional-teamxa_1090013-1676.jpg',
+    icon: 'icofont-architecture',
+    title: 'Civil & Structural',
+    text: 'Foundations, steel structures and plant buildings designed to industrial standards.',
+    btn: 'Read More',
+    btnLink: '/civil-structural/',
+  },
+  {
+    id: 5,
+    image: '/media/2024/09/people-engineer-are-wearing-protective-helmet-head-using-tablet-analytics-engineering-data_33799-18201.jpg',
+    icon: 'icofont-safety',
+    title: 'Process Safety (HSE)',
+    text: 'HSE studies and process safety support that identify hazards and reduce operational risk.',
+    btn: 'Read More',
+    btnLink: '/process-safety-hse/',
+  },
+  {
+    id: 6,
+    image: '/media/2024/09/engineer-with-blueprint-in-the-plant.jpg',
+    icon: 'icofont-law-document',
+    title: 'Technical Safety Study',
+    text: 'Technical safety assessments and reviews to keep facilities compliant and operable.',
+    btn: 'Read More',
+    btnLink: '/technical-safety-study/',
+  },
+  {
+    id: 7,
+    image: '/media/2024/11/cooling-towers-power-plant_1124848-153543.jpg',
+    icon: 'icofont-flash',
+    title: 'Electrical',
+    text: 'Power distribution, lighting, cabling and electrical equipment specifications.',
+    btn: 'Read More',
+    btnLink: '/electrical/',
+  },
+  {
+    id: 8,
+    image: '/media/2024/09/engineer-working-with-computer-technology-factory_10541-10383.jpg',
+    icon: 'icofont-network-tower',
+    title: 'Instrumentation & Telecom',
+    text: 'Instrumentation, control and telecom systems that keep plants monitored and connected.',
+    btn: 'Read More',
+    btnLink: '/instrumentation-telecom/',
+  },
 ]
 
 export const projects = [
@@ -149,20 +214,25 @@ export const aboutTabs = [
   {
     id: 'pills-home', label: 'About', title: 'Innovative Power Solutions, Proven Efficiency',
     paragraphs: [
-      'MEPL Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants etc.',
-      'With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects.',
+      'MEPL Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants etc. With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects. As an expert energy solution provider for power, oil, gas, chemical, petrochemical and renewables, MECHCI focuses on finding the best outcomes by efficiently integrating engineering, process, risk and delivery—helping clients achieve safer operations, optimized costs and dependable project results across onshore, offshore and industrial facilities.',
     ],
   },
   {
     id: 'pills-profile', label: 'Vision', title: 'Our Vision',
-    paragraphs: [
-      'To deliver innovative, sustainable energy solutions across industries, ensuring efficiency and excellence.',
+    points: [
+      'To be a globally recognized leader in engineering design and consultancy services, known for our dedication to quality, customer satisfaction, and continuous improvement.',
+      'We strive to set new benchmarks in the industry through our innovative solutions and professional integrity.',
+      'Become the preferred engineering partner for complex energy, oil and gas, chemical, and petrochemical projects worldwide—trusted for technical excellence, reliable delivery, and ethical practice.',
+      'Invest in people, process discipline, and modern engineering tools to shape safer, more efficient, and sustainable facilities that create lasting value for clients and communities.',
     ],
   },
   {
     id: 'pills-contact', label: 'Mission', title: 'Our Mission',
-    paragraphs: [
-      'To deliver efficient, expert energy solutions by integrating engineering, process, risk, and delivery.',
+    points: [
+      'Provide innovative and high-quality engineering design solutions that meet the evolving needs of clients in oil and gas, chemical, petrochemical, and related industries.',
+      'Deliver exceptional value through expertise, technology, and a commitment to excellence.',
+      'Integrate multi-disciplinary engineering, process design, risk management, and project delivery from concept and FEED through detailed engineering.',
+      'Help clients achieve safer operations, optimized costs, and dependable project outcomes across onshore, offshore, and industrial facilities.',
     ],
   },
 ]

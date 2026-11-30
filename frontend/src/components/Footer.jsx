@@ -1,8 +1,19 @@
 import { Link } from 'react-router-dom'
+import { services } from '../data'
 
-export default function Footer({ site, pages }) {
-  const services = pages.filter((p) => ['process-engineering', 'piping-engineering', 'mechanical-engineering', 'civil-structural', 'process-safety-hse', 'electrical'].includes(p.slug))
-  const quick = pages.filter((p) => ['about-us', 'contact-us', 'resume'].includes(p.slug))
+const DEFAULT_QUICK = [
+  { id: 'q1', slug: 'about-us', title: 'About Us', path: '/about-us/' },
+  { id: 'q2', slug: 'contact-us', title: 'Contact Us', path: '/contact-us/' },
+]
+
+export default function Footer({ site, pages = [] }) {
+  const quick = pages.filter((p) => ['about-us', 'contact-us'].includes(p.slug))
+  const quickLinks = quick.length ? quick : DEFAULT_QUICK
+  const serviceLinks = services.map((s) => ({
+    id: s.id,
+    title: s.title,
+    path: s.btnLink || '/services/',
+  }))
 
   return (
     <footer className="footer">
@@ -15,7 +26,9 @@ export default function Footer({ site, pages }) {
                 <Link to="/" className="footer-logo">
                   <img src="/media/2024/09/Logo-removebg-preview-6.png" alt="MECHCI" />
                 </Link>
-                <p>We are an expert energy solution provider for Power, oil, gas, Chemical, Petro chemical and renewables, focused at finding the best solutions for our clients by efficiently integrating the specialist areas of engineering, Process, risk, and delivery.</p>
+                <p className="footer-about-text">
+                  We are an expert energy solution provider for Power, oil, gas, Chemical, Petro chemical and renewables, focused at finding the best solutions for our clients by efficiently integrating the specialist areas of engineering, Process, risk, and delivery.
+                </p>
                 <div className="footer-social">
                   <ul>
                     <li><a href={site.social.facebook} target="_blank" rel="noreferrer"><i className="icofont-facebook" /></a></li>
@@ -31,7 +44,7 @@ export default function Footer({ site, pages }) {
                 <h2>Quick Links</h2>
                 <ul>
                   <li><Link to="/">Home</Link></li>
-                  {quick.map((p) => <li key={p.id}><Link to={p.path}>{p.title}</Link></li>)}
+                  {quickLinks.map((p) => <li key={p.id}><Link to={p.path}>{p.title}</Link></li>)}
                 </ul>
               </div>
             </div>
@@ -39,10 +52,9 @@ export default function Footer({ site, pages }) {
               <div className="footer-widget-two footer-widget-menu">
                 <h2>Services</h2>
                 <ul>
-                  <li><Link to="/#ind">Industries</Link></li>
-                  <li><Link to="/staffing/">Solution</Link></li>
-                  <li><Link to="/our-clients/">Our Clients</Link></li>
-                  {services.map((p) => <li key={p.id}><Link to={p.path}>{p.title}</Link></li>)}
+                  <li><Link to="/services/">All Services</Link></li>
+                  <li><Link to="/staffing/">Solutions</Link></li>
+                  {serviceLinks.map((p) => <li key={p.id}><Link to={p.path}>{p.title}</Link></li>)}
                 </ul>
               </div>
             </div>

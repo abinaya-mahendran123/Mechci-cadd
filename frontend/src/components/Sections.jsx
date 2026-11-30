@@ -137,10 +137,16 @@ export function AboutTabs() {
             tabIndex="0"
             key={tab.id}
           >
-            <div className="about-desc">
+            <div className="about-desc about-desc-justify">
               <h1>{tab.title}</h1>
-              {tab.paragraphs.map((p, idx) => <p key={idx}>{p}</p>)}
-              <Link to="#">Read More</Link>
+              {tab.points?.length ? (
+                <ul className="about-points">
+                  {tab.points.map((point) => <li key={point.slice(0, 40)}>{point}</li>)}
+                </ul>
+              ) : (
+                tab.paragraphs?.map((p, idx) => <p key={idx}>{p}</p>)
+              )}
+              {tab.label === 'About' && <Link to="/about-us/">Read More</Link>}
             </div>
           </div>
         ))}
@@ -213,7 +219,7 @@ export function ServiceCard({ service }) {
           <div className="service-inner-text">
             <div className="media-wrap d-flex align-items-center">
               <div className="media-left me-2 mb-2"><div className="service_icon"><i className={service.icon} /></div></div>
-              <div className="media-body"><h2><Link to="/service-details#">{service.title}</Link></h2></div>
+              <div className="media-body"><h2><Link to={service.btnLink || '/services/'}>{service.title}</Link></h2></div>
             </div>
             <p>{service.text}</p>
             <Link to={service.btnLink || '/services/'} className="service-read-more">Read More</Link>
@@ -238,11 +244,11 @@ export function ServicesSection() {
             </div>
           </div>
           <div className="col-lg-3 col-md-3">
-            <div className="latest-project-button"><Link to="#">View All Service <i className="icofont-long-arrow-right" /></Link></div>
+            <div className="latest-project-button"><Link to="/services/">View All Service <i className="icofont-long-arrow-right" /></Link></div>
           </div>
         </div>
         <div className="row">
-          {D.services.slice(0, 4).map((s) => (
+          {D.services.slice(0, 8).map((s) => (
             <div className="col-md-6 col-lg-3" key={s.id}><ServiceCard service={s} /></div>
           ))}
         </div>

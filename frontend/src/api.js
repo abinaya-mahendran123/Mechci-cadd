@@ -1,4 +1,6 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001'
+// Empty in local Vite so /api and /media go through the Vite proxy (avoids CORS/port issues).
+// Set VITE_API_URL only when the API is on a different origin.
+const BASE = import.meta.env.VITE_API_URL ?? ''
 
 async function getJSON(path) {
   const response = await fetch(`${BASE}${path}`)
