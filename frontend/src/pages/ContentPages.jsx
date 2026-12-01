@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
 import { PageHeading } from '../components/Shared'
 import {
-  AboutSection,
+  AboutIntroSection,
+  HowWeWorkSection,
+  AboutWhyChooseUsSection,
+  AboutExpertiseSection,
+  AboutStandardsSection,
+  AboutCertificationSection,
   ServicePageGrid,
   WhatWeDoGrid,
   WhyChooseUs,
@@ -15,58 +20,16 @@ import {
 import { aboutTabs, serviceBodies, serviceDetailsInfo, serviceHighlights, services } from '../data'
 import { postContact, postResume } from '../api'
 
-function JustifiedAboutCopy() {
-  const about = aboutTabs[0]
-  const vision = aboutTabs[1]
-  const mission = aboutTabs[2]
-  return (
-    <section className="about-us-sec pt-100 pb-100">
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-6 col-md-12">
-            <div className="about-desc about-desc-justify">
-              <div className="sec-title"><h1>{about.title}</h1></div>
-              {about.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-            </div>
-          </div>
-          <div className="col-lg-6 col-md-12">
-            <div className="about-us-img">
-              <img src="/media/2024/10/aerial-view-gas-oil-refinery-oil-industry-scaled.jpg" alt="MECHCI engineering" />
-            </div>
-          </div>
-        </div>
-        <div className="row mt-5">
-          <div className="col-md-6">
-            <div className="about-desc about-desc-justify">
-              <h2>{vision.title}</h2>
-              <ul className="about-points">
-                {vision.points.map((point) => <li key={point.slice(0, 40)}>{point}</li>)}
-              </ul>
-            </div>
-          </div>
-          <div className="col-md-6">
-            <div className="about-desc about-desc-justify">
-              <h2>{mission.title}</h2>
-              <ul className="about-points">
-                {mission.points.map((point) => <li key={point.slice(0, 40)}>{point}</li>)}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export function AboutUsPage() {
   return (
     <main id="content">
       <PageHeading pageTitle="About Us" />
-      <JustifiedAboutCopy />
-      <AboutSection />
-      <WhyChooseUs />
-      <TeamSection />
-      <TestimonialsSection />
+      <AboutIntroSection />
+      <HowWeWorkSection />
+      <AboutWhyChooseUsSection />
+      <AboutExpertiseSection />
+      <AboutStandardsSection />
+      <AboutCertificationSection />
     </main>
   )
 }

@@ -1,6 +1,6 @@
 import {
   Hero, AboutSection, SectorSection, ServicesSection, WhyChooseUs, CallToAction,
-  CapabilitiesSection, HowWeWorkSection, TestimonialsSection, BlogSection,
+  CapabilitiesSection, HomeHowWeWorkSection, TestimonialsSection, BlogSection,
   ClientsSection,
 } from '../components/Sections'
 
@@ -23,7 +23,7 @@ export default function HomeTemplate() {
       <SectionGap />
       <WhyChooseUs />
       <SectionGap />
-      <HowWeWorkSection />
+      <HomeHowWeWorkSection />
       <SectionGap />
       <CallToAction />
       <SectionGap />

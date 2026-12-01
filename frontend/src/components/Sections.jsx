@@ -435,7 +435,7 @@ export function CapabilitiesSection() {
 }
 
 /* ---------------- How we work ---------------- */
-export function HowWeWorkSection() {
+export function HomeHowWeWorkSection() {
   const work = D.howWeWork
   return (
     <section className="how-we-work-sec">
@@ -825,6 +825,173 @@ export function BlogPageSection() {
           ))}
         </div>
         <LoadMore />
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- About Us page (content from mechci.com/about-us) ---------------- */
+export function AboutIntroSection() {
+  const c = D.aboutContent
+  return (
+    <section className="about-us-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-lg-6 col-md-12">
+            <div className="about-desc about-desc-justify">
+              <div className="sec-title"><h1>{c.intro.title}</h1></div>
+              {c.intro.paragraphs.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+              <div className="read-more-btn"><Link to="/contact-us/">Contact Us</Link></div>
+            </div>
+          </div>
+          <div className="col-lg-6 col-md-12">
+            <div className="about-us-img"><img src={c.intro.image} alt="MECHCI engineering consultation" /></div>
+          </div>
+        </div>
+        <div className="row mt-5">
+          <div className="col-md-6">
+            <div className="about-desc about-desc-justify">
+              <h2>{c.difference.title}</h2>
+              <p>{c.difference.text}</p>
+            </div>
+          </div>
+          <div className="col-md-6">
+            <div className="about-desc about-desc-justify">
+              <h2>{c.whatWeDo.title}</h2>
+              <p>{c.whatWeDo.text}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function HowWeWorkSection() {
+  const c = D.aboutContent.howWeWork
+  return (
+    <section className="pt-70 pb-70 about-work-sec">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="sec-title">
+              <span>{c.kicker}</span>
+              <h1>{c.title}</h1>
+              <p>{c.intro}</p>
+            </div>
+          </div>
+        </div>
+        <div className="row">
+          {c.steps.map((step) => (
+            <div className="col-md-6 col-lg-3" key={step.id}>
+              <div className="finix-iconbox h-100">
+                <i className={step.icon} />
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function AboutWhyChooseUsSection() {
+  const c = D.aboutContent
+  return (
+    <section className="about-why-choose-sec pt-90 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-lg-12">
+            <div className="sec-title"><h1>Why Choose Us</h1></div>
+            <div className="about-why-groups">
+              <div className="about-why-grid">
+                {c.whyChooseUs.slice(0, 4).map((item, i) => (
+                  <div className="count-up-inner" key={item}>
+                    <div className="countup-text">
+                      <h2 className="counter">{String(i + 1).padStart(2, '0')}</h2>
+                      <h4>{item}</h4>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="about-why-grid">
+                {c.whyChooseUs.slice(4).map((item, i) => (
+                  <div className="count-up-inner" key={item}>
+                    <div className="countup-text">
+                      <h2 className="counter">{String(i + 5).padStart(2, '0')}</h2>
+                      <h4>{item}</h4>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function AboutExpertiseSection() {
+  const icons = ['icofont-industries-2', 'icofont-settings', 'icofont-engineer', 'icofont-ruler-compass-alt', 'icofont-safety', 'icofont-law-document', 'icofont-light-bulb', 'icofont-heart', 'icofont-shield']
+  return (
+    <section className="about-expertise-sec pt-100 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="sec-title"><span>Our Capabilities</span><h1>Our Expertise</h1></div>
+          </div>
+        </div>
+        <div className="row">
+          {D.aboutContent.expertise.map((item, i) => (
+            <div className="col-lg-4 col-md-6" key={item}>
+              <div className="finix-iconbox h-100"><i className={icons[i % icons.length]} /><h3>{item}</h3></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function AboutStandardsSection() {
+  return (
+    <section className="about-standards-sec pt-70 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-12">
+            <div className="sec-title"><span>Our Commitments</span><h1>Standards</h1></div>
+          </div>
+        </div>
+        <div className="row">
+          {D.aboutContent.standards.map((standard) => (
+            <div className="col-md-6 col-lg-4" key={standard.id}>
+              <div className="finix-iconbox h-100">
+                <i className={standard.icon} />
+                <h3>{standard.title}</h3>
+                <p>{standard.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function AboutCertificationSection() {
+  const c = D.aboutContent.certification
+  return (
+    <section className="about-us-sec about-certification-sec pt-70 pb-70">
+      <div className="container">
+        <div className="row">
+          <div className="col-lg-12">
+            <div className="sec-title about-certification-title"><h1>{c.title}</h1></div>
+            <div className="about-us-img"><img className="about-cert-img" src={c.image} alt="MEPL ISO 9001:2015 certificate" /></div>
+          </div>
+        </div>
       </div>
     </section>
   )

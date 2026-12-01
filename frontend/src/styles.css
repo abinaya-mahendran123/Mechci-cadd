@@ -319,6 +319,63 @@ a, a:hover, a:focus { text-decoration: none; }
 }
 .about-points li:last-child { margin-bottom: 0; }
 
+/* ---------- About Us page additions ---------- */
+.about-certification-sec .sec-title { text-align: center; }
+.about-certification-sec .about-us-img { margin-top: 30px; }
+.about-certification-sec .about-cert-img { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
+.about-work-sec .finix-iconbox h3 { text-transform: none; }
+.about-work-sec .finix-iconbox p { margin-bottom: 0; }
+
+/* About page Why Choose Us: orange full-width section with the seven real
+   reasons displayed like the Finixpa stat blocks. */
+.about-why-choose-sec { background: var(--finix-orange); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.about-why-choose-sec .sec-title { text-align: center; }
+.about-why-choose-sec .sec-title h1 { color: #fff; }
+.about-why-choose-sec .about-why-grid .count-up-inner h2.counter { color: var(--finix-orange); }
+.about-why-groups { display: flex; flex-direction: column; gap: 60px; }
+.about-why-grid { display: flex; flex-wrap: wrap; gap: 40px 50px; justify-content: space-evenly; }
+.about-why-choose-sec .about-why-grid .count-up-inner { margin: 0; width: auto; }
+.about-why-grid > .count-up-inner { flex: 1 1 0; min-width: 0; background: var(--finix-navy); border: 1px solid #f2f2f2; border-bottom: 2px solid var(--finix-orange); border-radius: 6px; padding: 30px 20px; text-align: center; }
+.about-why-choose-sec .about-why-grid .countup-text { text-align: center; }
+.about-why-choose-sec .about-why-grid .count-up-inner { text-align: center; }
+@media (max-width: 575px) {
+  .about-why-grid { flex-wrap: wrap; gap: 30px; }
+  .about-why-grid > .count-up-inner { flex: 1 0 100%; }
+}
+
+/* About page cards: Finixpa team-card hover reveal (navy fill, white overlay
+   collapses on hover, orange bottom border, white text/icons). */
+.about-expertise-sec .finix-iconbox,
+.about-standards-sec .finix-iconbox {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--finix-navy);
+  border: 1px solid #f2f2f2;
+  border-bottom: 2px solid var(--finix-orange);
+  transition: all .4s ease-in-out;
+}
+.about-expertise-sec .finix-iconbox::before,
+.about-standards-sec .finix-iconbox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: #fff;
+  transition: all .4s ease-in-out 0s;
+}
+.about-expertise-sec .finix-iconbox:hover::before,
+.about-standards-sec .finix-iconbox:hover::before { height: 0; }
+.about-expertise-sec .finix-iconbox:hover h3,
+.about-standards-sec .finix-iconbox:hover h3,
+.about-expertise-sec .finix-iconbox:hover p,
+.about-standards-sec .finix-iconbox:hover p { color: #fff; }
+.about-expertise-sec .finix-iconbox:hover > i,
+.about-standards-sec .finix-iconbox:hover > i { color: #fff; border-color: var(--finix-orange); }
+
 /* Footer logo intro copy */
 .footer-widget-one .footer-about-text {
   text-align: justify;
