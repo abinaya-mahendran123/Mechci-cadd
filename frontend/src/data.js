@@ -574,20 +574,25 @@ export const aboutTabs = [
   {
     id: 'pills-home', label: 'About', title: 'Innovative Power Solutions, Proven Efficiency',
     paragraphs: [
-      'MECHCI CADD Engineering Private Limited (MEPL) Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants. With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects.',
-      'We are an independent, expert energy solution provider for Power, oil, gas, Chemical, Petro chemical and renewables, focused at finding the best solutions for our clients by efficiently integrating the specialist areas of engineering, Process, risk, and delivery.',
+      'MEPL Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants etc. With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects. As an expert energy solution provider for power, oil, gas, chemical, petrochemical and renewables, MECHCI focuses on finding the best outcomes by efficiently integrating engineering, process, risk and delivery—helping clients achieve safer operations, optimized costs and dependable project results across onshore, offshore and industrial facilities.',
     ],
   },
   {
     id: 'pills-profile', label: 'Vision', title: 'Our Vision',
     points: [
-      'To be a globally recognized leader in engineering design and consultancy services, known for our dedication to quality, customer satisfaction, and continuous improvement. We strive to set new benchmarks in the industry through our innovative solutions and professional integrity.',
+      'To be a globally recognized leader in engineering design and consultancy services, known for our dedication to quality, customer satisfaction, and continuous improvement.',
+      'We strive to set new benchmarks in the industry through our innovative solutions and professional integrity.',
+      'Become the preferred engineering partner for complex energy, oil and gas, chemical, and petrochemical projects worldwide—trusted for technical excellence, reliable delivery, and ethical practice.',
+      'Invest in people, process discipline, and modern engineering tools to shape safer, more efficient, and sustainable facilities that create lasting value for clients and communities.',
     ],
   },
   {
-    id: 'pills-contact', label: 'Mission', title: 'Mission',
+    id: 'pills-contact', label: 'Mission', title: 'Our Mission',
     points: [
-      'To provide innovative and high-quality engineering design solutions that meet the evolving needs of our clients in the oil and gas, chemical, petrochemical, and other industries. We aim to deliver exceptional value through our expertise, technology, and commitment to excellence.',
+      'Provide innovative and high-quality engineering design solutions that meet the evolving needs of clients in oil and gas, chemical, petrochemical, and related industries.',
+      'Deliver exceptional value through expertise, technology, and a commitment to excellence.',
+      'Integrate multi-disciplinary engineering, process design, risk management, and project delivery from concept and FEED through detailed engineering.',
+      'Help clients achieve safer operations, optimized costs, and dependable project outcomes across onshore, offshore, and industrial facilities.',
     ],
   },
 ]

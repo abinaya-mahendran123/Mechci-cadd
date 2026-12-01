@@ -293,11 +293,9 @@ export function ServicesSection() {
     <section id="our-services" className="service-sec pt-100 pb-100">
       <div className="container">
         <div className="row latest-project-title-sec">
-          <div className="col-lg-4 col-md-3">
+          <div className="col-lg-12">
             <div className="latest-project-title"><span>Get Service</span><h1>Our Service</h1></div>
           </div>
-
-
         </div>
         <div className="row">
           {D.services.slice(0, 8).map((s) => (

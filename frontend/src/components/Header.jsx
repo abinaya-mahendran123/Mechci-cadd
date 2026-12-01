@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { services } from '../data'
 
 export function SocialLinks({ social }) {
@@ -18,17 +18,62 @@ export function SocialLinks({ social }) {
   )
 }
 
-function MenuTree({ items, onNavigate, nested = false }) {
+function normalizePath(path = '') {
+  if (!path) return '/'
+  const clean = path.split('#')[0].split('?')[0]
+  if (clean === '/' || clean === '') return '/'
+  return clean.endsWith('/') ? clean.slice(0, -1) : clean
+}
+
+function pathMatches(current, target) {
+  if (!target) return false
+  if (target === '/') return current === '/'
+  return current === target || current.startsWith(`${target}/`)
+}
+
+function isMenuItemActive(item, pathname) {
+  const current = normalizePath(pathname)
+  const target = normalizePath(item.url)
+  const children = item.children || []
+
+  // Exact/self match for this item
+  if (pathMatches(current, target)) return true
+
+  // Parent stays active when a child route is open (e.g. Services)
+  if (children.some((child) => pathMatches(current, normalizePath(child.url)))) return true
+
+  return false
+}
+
+function MenuTree({ items, onNavigate, nested = false, pathname }) {
+  const location = useLocation()
+  const currentPath = pathname || location.pathname
+
   return (
     <ul className={nested ? 'finix-sub-menu' : 'finix-nav-list'}>
-      {items.map((item) => (
-        <li key={item.id} className={item.children?.length ? 'menu-item-has-children' : ''}>
-          <Link to={item.url} onClick={onNavigate}>{item.label || 'Home'}</Link>
-          {item.children?.length > 0 && (
-            <MenuTree items={item.children} onNavigate={onNavigate} nested />
-          )}
-        </li>
-      ))}
+      {items.map((item) => {
+        const active = isMenuItemActive(item, currentPath)
+        const classes = [
+          item.children?.length ? 'menu-item-has-children' : '',
+          active ? 'current-menu-item active' : '',
+        ].filter(Boolean).join(' ')
+
+        return (
+          <li key={item.id} className={classes || undefined}>
+            <Link
+              to={item.url || '/'}
+              className={active ? 'active' : undefined}
+              aria-current={active ? 'page' : undefined}
+              onClick={onNavigate}
+            >
+              {item.label || 'Home'}
+            </Link>
+            {item.children?.length > 0 && (
+              <MenuTree items={item.children} onNavigate={onNavigate} nested pathname={currentPath} />
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }

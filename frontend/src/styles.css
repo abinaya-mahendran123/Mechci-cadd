@@ -16,7 +16,35 @@ body { font-family: 'Poppins', sans-serif; color: var(--finix-ink); }
 .finix-nav-list { margin: 0; padding: 0; list-style: none; }
 .finix-nav-list > li { display: inline-block; position: relative; }
 .finix-nav-list > li > a { font-size: 14px; font-weight: 600; text-transform: capitalize; color: var(--finix-navy) !important; }
-.finix-nav-list > li > a:hover, .finix-nav-list > li.current-menu-item > a { color: var(--finix-orange) !important; }
+.finix-nav-list > li > a:hover,
+.finix-nav-list > li.current-menu-item > a,
+.finix-nav-list > li.active > a,
+.finix-nav-list > li > a.active,
+.main-menu .finix-nav-list > li.current-menu-item > a,
+.main-menu .finix-nav-list > li.active > a,
+.main-menu .finix-nav-list > li > a.active {
+  color: var(--finix-orange) !important;
+}
+.main-menu .finix-sub-menu li.current-menu-item > a,
+.main-menu .finix-sub-menu li.active > a,
+.main-menu .finix-sub-menu li > a.active {
+  color: var(--finix-orange) !important;
+  background: rgba(255, 255, 255, 0.04);
+}
+.finix-mobile-nav .finix-nav-list > li.current-menu-item > a,
+.finix-mobile-nav .finix-nav-list > li.active > a,
+.finix-mobile-nav .finix-nav-list > li > a.active,
+.finix-mobile-nav .finix-sub-menu li.current-menu-item > a,
+.finix-mobile-nav .finix-sub-menu li.active > a,
+.finix-mobile-nav .finix-sub-menu li > a.active {
+  color: var(--finix-orange) !important;
+}
+/* Keep sticky header active title visible against white bar */
+.hd-sec.sticky-menu .finix-nav-list > li.current-menu-item > a,
+.hd-sec.sticky-menu .finix-nav-list > li.active > a,
+.hd-sec.sticky-menu .finix-nav-list > li > a.active {
+  color: var(--finix-orange) !important;
+}
 .finix-header-wrap .apply-button { background: var(--finix-orange); color: #fff !important; padding: 10px 18px; display: inline-block; font-weight: 600; text-transform: capitalize; }
 .finix-header-wrap .apply-button:hover { background: var(--finix-navy); color: #fff !important; }
 .finix-header-wrap .apply-button i { margin-right: 8px; }
@@ -256,6 +284,19 @@ a, a:hover, a:focus { text-decoration: none; }
 .gallery-container .row > [class*="col-"] { display: flex; }
 .gallery-area .gallery-item { width: 100%; height: 100%; }
 .gallery-area .gallery-item img { display: block; width: 100%; height: 220px; object-fit: cover; }
+
+/* Keep latest-blog thumbnails the same size */
+.blog-sec .single-blog-img {
+  overflow: hidden;
+  height: 220px;
+}
+.blog-sec .single-blog-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
 /* ---------- Capabilities section (live MECHCI design) ---------- */
 .capabilities-sec { background: none; padding: 80px 0; color: var(--finix-ink); }
