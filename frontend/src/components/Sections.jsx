@@ -296,14 +296,8 @@ export function ServicesSection() {
           <div className="col-lg-4 col-md-3">
             <div className="latest-project-title"><span>Get Service</span><h1>Our Service</h1></div>
           </div>
-          <div className="col-lg-5 col-md-6">
-            <div className="latest-project-subtitle">
-              <p>Lorem ipsum dolor sit amet, usu suscipit sadipscing et, ei sale invidunt deseruisse ius. Vivendum expetendis at has. Dolore suavitate eloquentiam eum id, usu ad oratio ponderum</p>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-3">
-            <div className="latest-project-button"><Link to="/services/">View All Service <i className="icofont-long-arrow-right" /></Link></div>
-          </div>
+
+
         </div>
         <div className="row">
           {D.services.slice(0, 8).map((s) => (
