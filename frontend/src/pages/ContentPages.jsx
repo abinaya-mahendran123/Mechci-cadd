@@ -15,10 +15,9 @@ import {
   TeamSection,
   TestimonialsSection,
   Partners,
-  CapabilitiesSection,
   CallToAction,
 } from '../components/Sections'
-import { services } from '../data'
+import { aboutTabs, serviceBodies, serviceDetailsInfo, serviceHighlights, services } from '../data'
 import { postContact, postResume } from '../api'
 
 export function AboutUsPage() {
@@ -46,39 +45,168 @@ export function ServicesPage() {
   )
 }
 
-export function ServiceDetailPage({ title, text }) {
+function ServiceSidebarForm() {
+  const empty = { name: '', email: '', message: '' }
+  const [values, setValues] = useState(empty)
+  const [busy, setBusy] = useState(false)
+  const set = (key) => (e) => setValues({ ...values, [key]: e.target.value })
+  const submit = async (e) => {
+    e.preventDefault()
+    setBusy(true)
+    try {
+      await postContact({ ...values, phone: '', subject: 'Service enquiry' })
+      toast.success('Thanks for your message')
+      setValues(empty)
+      e.target.reset()
+    } catch (err) {
+      toast.error(err.message || 'Could not send your message')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="service-sidebar-form">
+      <h2>Get in Touch</h2>
+      <p>Get in touch with Mechci for expert energy solutions tailored to power, oil, oil &amp; gas, renewables.</p>
+      <form onSubmit={submit}>
+        <label htmlFor="sidebar-name">Name</label>
+        <div className="single-input-field"><input id="sidebar-name" type="text" placeholder="Your Name" value={values.name} onChange={set('name')} required /></div>
+        <label htmlFor="sidebar-email">Email</label>
+        <div className="single-input-field"><input id="sidebar-email" type="email" placeholder="Your Email" value={values.email} onChange={set('email')} required /></div>
+        <label htmlFor="sidebar-message">Message</label>
+        <div className="single-input-field"><textarea id="sidebar-message" placeholder="Message" value={values.message} onChange={set('message')} required /></div>
+        <button type="submit" className="submit-btn" disabled={busy}>{busy ? 'Sending…' : 'Submit'}</button>
+      </form>
+    </div>
+  )
+}
+
+function ServiceHelpBox({ site }) {
+  const phones = site?.phone?.length ? site.phone : ['+91 44 4795 4160', '+91 97898 59050']
+  const primary = phones[0] || '+91 44 4795 4160'
+  const secondary = phones[1] || primary
+  return (
+    <div className="service-help-box">
+      <h2>Need more help?</h2>
+      <p>Reach out to Mechci for integrated engineering solutions across power, Oil &amp; Gas, renewables industries.</p>
+      <div className="service-help-item">
+        <span className="service-help-icon"><i className="icofont-telephone" /></span>
+        <div><span>Call Us</span><a href={`tel:${primary.replace(/\s/g, '')}`}>{primary}</a></div>
+      </div>
+      <div className="service-help-item">
+        <span className="service-help-icon"><i className="icofont-telephone" /></span>
+        <div><span>Get in Touch</span><a href={`tel:${secondary.replace(/\s/g, '')}`}>{secondary}</a></div>
+      </div>
+    </div>
+  )
+}
+
+export function ServiceDetailPage({ title, text, site }) {
   const service = services.find((s) => s.title === title) || services[0]
+  const others = services.filter((s) => s.id !== service.id)
+  const body = serviceBodies[title] || serviceBodies[service.title]
+  const points = body?.points || []
+  const sidePoints = points.slice(0, 6)
+  const morePoints = points.slice(6)
+  const imageDominant = points.length > 0 && points.length <= 10
+  const relatedPoints = (title === 'Process Engineering' || service.title === 'Process Engineering')
+    ? serviceDetailsInfo
+    : (serviceHighlights[title] || serviceHighlights[service.title] || serviceDetailsInfo)
+
   return (
     <main id="content">
       <PageHeading pageTitle={title} />
-      <section className="about-us-sec pt-100 pb-100">
+      <section className="service-details-page pt-100 pb-100">
         <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6">
-              <div className="about-us-img">
-                <img src={service.image} alt={title} />
-              </div>
+          <div className="row">
+            <div className="col-lg-4 col-md-12">
+              <aside className="sidebar">
+                <div className="service-cat-widget">
+                  <h2 className="widget-title">Service Category</h2>
+                  <ul>
+                    {others.map((s) => <li key={s.id}><Link to={s.btnLink || '/services/'}>{s.title}</Link></li>)}
+                  </ul>
+                </div>
+                <div className="brochures-widget">
+                  <h2 className="widget-title">Brochure</h2>
+                  <ul>
+                    <li><Link to="#"><i className="icofont-file-pdf me-2" /> Download.Pdf<span><i className="icofont-download-alt" /></span></Link></li>
+                  </ul>
+                </div>
+                <ServiceSidebarForm />
+                <ServiceHelpBox site={site} />
+              </aside>
             </div>
-            <div className="col-lg-6">
-              <div className="about-desc about-desc-justify">
-                <h1>{title}</h1>
-                <p>{text || service.text}</p>
-                <p>
-                  MECHCI delivers multi-disciplinary engineering support across oil and gas, chemical,
-                  petrochemical, fertilizer and power projects. Our teams combine process knowledge,
-                  design standards and project discipline to produce clear, constructible deliverables.
-                </p>
-                <p>
-                  From early scoping and FEED through detailed engineering and as-built documentation,
-                  we help clients reduce risk, control cost and keep delivery on schedule.
-                </p>
-                <div className="read-more-btn"><Link to="/contact-us/">Contact Us</Link></div>
+            <div className="col-lg-8 col-md-12">
+              <div className="service-details service-details-animated about-desc-justify">
+                {body ? (
+                  <>
+                    <h2 className="svc-anim" style={{ '--svc-delay': '0ms' }}>{body.heading || title}</h2>
+                    {body.paragraphs.map((p, idx) => (
+                      <p className="svc-anim" style={{ '--svc-delay': `${(idx + 1) * 120}ms` }} key={p.slice(0, 40)}>{p}</p>
+                    ))}
+                    <div className={`service-feature-layout${imageDominant ? ' service-feature-layout--image-dominant' : ''}`}>
+                      {body.diagram && (
+                        <div className="service-feature-diagram svc-anim" style={{ '--svc-delay': '360ms' }}>
+                          <img src={body.diagram} alt={`${title} process diagram`} />
+                        </div>
+                      )}
+                      <ul className="service-check-list">
+                        {sidePoints.map((point, idx) => (
+                          <li className="svc-anim" style={{ '--svc-delay': `${480 + idx * 90}ms` }} key={point.slice(0, 48)}>
+                            <span className="service-check-icon"><i className="icofont-check-alt" /></span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {morePoints.length > 0 && (
+                      <ul className="service-check-list service-check-list-full">
+                        {morePoints.map((point, idx) => (
+                          <li className="svc-anim" style={{ '--svc-delay': `${1020 + idx * 90}ms` }} key={point.slice(0, 48)}>
+                            <span className="service-check-icon"><i className="icofont-check-alt" /></span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="related-service">
+                      <div className="row">
+                        {relatedPoints.slice(0, 4).map((item, idx) => (
+                          <div
+                            className="col-md-6 col-sm-12 related-service-inner svc-anim"
+                            style={{ '--svc-delay': `${1800 + idx * 100}ms` }}
+                            key={item.id || item.title}
+                          >
+                            <div className="media">
+                              <div className="media-left"><div className="service_icon"><i className={item.icon} /></div></div>
+                              <div className="media-body">
+                                <h2>{item.title}</h2>
+                                <p>{item.text}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="service-details-thumb"><img src={service.image} alt={title} /></div>
+                    <h2>{title}</h2>
+                    <p>{text || service.text}</p>
+                    <p>
+                      MECHCI delivers multi-disciplinary engineering support across oil and gas, chemical,
+                      petrochemical, fertilizer and power projects. Our teams combine process knowledge,
+                      design standards and project discipline to produce clear, constructible deliverables.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>
         </div>
       </section>
-      <CapabilitiesSection />
     </main>
   )
 }

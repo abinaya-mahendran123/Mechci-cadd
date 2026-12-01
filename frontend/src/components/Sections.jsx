@@ -207,6 +207,50 @@ export function AboutSection() {
   )
 }
 
+/* ---------------- Sector we serve ---------------- */
+export function SectorSection() {
+  const sector = D.sectorWeServe
+  return (
+    <section className="sector-sec pt-100 pb-100">
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-md-6">
+            <div className="sector-copy">
+              <h1>{sector.title}</h1>
+              <p className="sector-subtitle">{sector.subtitle}</p>
+              <ul className="sector-list">
+                {sector.items.map((item) => (
+                  <li key={item}><i className="icofont-check" />{item}</li>
+                ))}
+              </ul>
+              <Link to={sector.buttonLink} className="submit-btn sector-button">{sector.button}</Link>
+            </div>
+          </div>
+          <div className="col-md-6">
+            <div className="sector-image-wrap">
+              <img src={imgSrc(sector.image, 'about')} alt="Engineers discussing a project" />
+              <div className="sector-experience">
+                <strong>
+                  <CountUp
+                    start={1}
+                    end={sector.years}
+                    suffix={sector.yearsSuffix}
+                    duration={2.2}
+                    enableScrollSpy
+                    scrollSpyOnce
+                    scrollSpyDelay={100}
+                  />
+                </strong>
+                <span>{sector.yearsLabel}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ---------------- Service card + sections ---------------- */
 export function ServiceCard({ service }) {
   return (
@@ -368,6 +412,35 @@ export function CapabilitiesSection() {
                   <p>{c.description}</p>
                 </div>
               </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- How we work ---------------- */
+export function HomeHowWeWorkSection() {
+  const work = D.howWeWork
+  return (
+    <section className="how-we-work-sec">
+      <div className="container">
+        <div className="how-we-work-heading">
+          <span>{work.eyebrow}</span>
+          <h1>{work.title}</h1>
+          <p>{work.text}</p>
+        </div>
+        <div className="row how-we-work-grid">
+          {work.items.map((item) => (
+            <div className="col-md-6" key={item.id}>
+              <div className="how-we-work-item">
+                <span className="how-we-work-icon"><i className={item.icon} /></span>
+                <div className="how-we-work-text">
+                  <h2>{item.title}</h2>
+                  <p>{item.text}</p>
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -650,6 +723,43 @@ export function Partners() {
         </div>
       </div>
     </div>
+  )
+}
+
+/* ---------------- Clients (home) ---------------- */
+export function ClientsSection() {
+  return (
+    <section className="clients-sec">
+      <div className="container">
+        <div className="clients-heading">
+          <h1>Our Clients</h1>
+          <div className="clients-title-border" />
+        </div>
+        <div className="clients-slider">
+          <Swiper
+            modules={[Autoplay, Keyboard]}
+            spaceBetween={30}
+            slidesPerView={4}
+            autoplay={{ delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+            loop
+            keyboard={{ enabled: true }}
+            breakpoints={{
+              220: { slidesPerView: 2, spaceBetween: 15 },
+              480: { slidesPerView: 2, spaceBetween: 20 },
+              768: { slidesPerView: 3, spaceBetween: 25 },
+              992: { slidesPerView: 4, spaceBetween: 30 },
+              1200: { slidesPerView: 5, spaceBetween: 40 },
+            }}
+          >
+            {D.clientLogos.map((c) => (
+              <SwiperSlide key={c.id}>
+                <div className="single-client"><img src={c.image} alt={`${c.name} client logo`} loading="lazy" /></div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      </div>
+    </section>
   )
 }
 
