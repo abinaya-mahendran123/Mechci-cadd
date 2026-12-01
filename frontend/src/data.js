@@ -25,7 +25,7 @@ export const banners = [
 export const whatWeDo = [
   { id: 1, icon: 'icofont-tasks', title: 'Project', title2: 'Scoping', text: 'We work closely with clients to define requirements, objectives and a clear scope of work.' },
   { id: 2, icon: 'icofont-settings', title: 'Basic', title2: 'Engineering', text: 'Preliminary studies and analyses to determine technical and economic feasibility.' },
-  { id: 3, icon: 'icofont-drawing', title: 'Conceptual', title2: 'Design', text: 'Generates and evaluates design concepts considering feasibility, cost and environmental impact.' },
+  { id: 3, icon: 'icofont-engineer', title: 'Conceptual', title2: 'Design', text: 'Generates and evaluates design concepts considering feasibility, cost and environmental impact.' },
   { id: 4, icon: 'icofont-ruler-compass-alt', title: 'Detailed', title2: 'Engineering', text: 'Comprehensive drawings, specifications and technical documentation, compliant with industry standards.' },
   { id: 5, icon: 'icofont-eye', title: 'Our', title2: 'Vision', text: 'A globally recognized engineering leader known for quality, customer satisfaction, continuous improvement, and professional integrity.' },
   { id: 6, icon: 'icofont-chart-bar-graph', title: 'Our', title2: 'Mission', text: 'Innovative, high-quality engineering design for oil and gas, chemical, and petrochemical clients—delivered with expertise and excellence.' },
@@ -214,28 +214,99 @@ export const aboutTabs = [
   {
     id: 'pills-home', label: 'About', title: 'Innovative Power Solutions, Proven Efficiency',
     paragraphs: [
-      'MEPL Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants etc. With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects. As an expert energy solution provider for power, oil, gas, chemical, petrochemical and renewables, MECHCI focuses on finding the best outcomes by efficiently integrating engineering, process, risk and delivery—helping clients achieve safer operations, optimized costs and dependable project results across onshore, offshore and industrial facilities.',
+      'MECHCI CADD Engineering Private Limited (MEPL) Established in 1995. We specialize in providing innovative solutions for Engineering services to oil and gas, fertilizer, chemical, petrochemical and Power plants. With three decades of collective experience, our team of experts work closely with clients to create customized, efficient, and sustainable designs for their projects.',
+      'We are an independent, expert energy solution provider for Power, oil, gas, Chemical, Petro chemical and renewables, focused at finding the best solutions for our clients by efficiently integrating the specialist areas of engineering, Process, risk, and delivery.',
     ],
   },
   {
     id: 'pills-profile', label: 'Vision', title: 'Our Vision',
     points: [
-      'To be a globally recognized leader in engineering design and consultancy services, known for our dedication to quality, customer satisfaction, and continuous improvement.',
-      'We strive to set new benchmarks in the industry through our innovative solutions and professional integrity.',
-      'Become the preferred engineering partner for complex energy, oil and gas, chemical, and petrochemical projects worldwide—trusted for technical excellence, reliable delivery, and ethical practice.',
-      'Invest in people, process discipline, and modern engineering tools to shape safer, more efficient, and sustainable facilities that create lasting value for clients and communities.',
+      'To be a globally recognized leader in engineering design and consultancy services, known for our dedication to quality, customer satisfaction, and continuous improvement. We strive to set new benchmarks in the industry through our innovative solutions and professional integrity.',
     ],
   },
   {
-    id: 'pills-contact', label: 'Mission', title: 'Our Mission',
+    id: 'pills-contact', label: 'Mission', title: 'Mission',
     points: [
-      'Provide innovative and high-quality engineering design solutions that meet the evolving needs of clients in oil and gas, chemical, petrochemical, and related industries.',
-      'Deliver exceptional value through expertise, technology, and a commitment to excellence.',
-      'Integrate multi-disciplinary engineering, process design, risk management, and project delivery from concept and FEED through detailed engineering.',
-      'Help clients achieve safer operations, optimized costs, and dependable project outcomes across onshore, offshore, and industrial facilities.',
+      'To provide innovative and high-quality engineering design solutions that meet the evolving needs of our clients in the oil and gas, chemical, petrochemical, and other industries. We aim to deliver exceptional value through our expertise, technology, and commitment to excellence.',
     ],
   },
 ]
+
+/* About Us page — verbatim content from mechci.com/about-us/.
+   Images are the same files served by the API at /media/... */
+export const aboutContent = {
+  intro: {
+    title: 'Innovative Power Solutions, Proven Efficiency',
+    paragraphs: aboutTabs[0].paragraphs,
+    image: '/media/2024/09/close-up-business-people-having-consultation-about-wind-energy-company-office-asian-industry-professional-with-virtual-icon-xaxa_1090013-2805.jpg',
+  },
+  difference: {
+    title: 'What makes us Different',
+    text: 'We are an established, successful team of highly experienced and innovative energy engineers and consultants. The integration of human capital with our state-of-the-art numerical and analytical techniques, powerful cost engineering databases and risk and delivery management systems, enables us to deliver advice and reports of consistently high quality on small, medium and large energy projects, on time and on budget. We are known for meeting and exceeding our clients’ expectations. Timelines, quality and deadlines are our guiding principle – that’s how we have built up a solid and growing client base.',
+  },
+  whatWeDo: {
+    title: 'What we do',
+    text: 'We deliver success. We specialise in giving the leading players in oil, gas and renewable energies the intelligence required to stay in the forefront of the marketplace. Clients use our well documented analytical expertise to progress the optimum development concept, to make sure issues don’t turn into crises, to assure their compliance and reputation – and to boost their profitability.',
+    image: '/media/2024/09/close-up-business-people-having-consultation-about-wind-energy-company-office-asian-industry-professional-with-virtual-icon-xaxa_1090013-2805.jpg',
+  },
+  howWeWork: {
+    kicker: 'How We Work',
+    title: 'Engineering Efficient, Tailored Energy Solutions',
+    intro: 'We integrate engineering, process, and risk management to deliver tailored energy solutions efficiently and effectively.',
+    steps: [
+      {
+        id: 1, icon: 'icofont-tasks', title: 'Project Scoping',
+        text: 'Work closely with clients to define project requirements, identify key objectives, and establish a clear scope of work.',
+      },
+      {
+        id: 2, icon: 'icofont-settings', title: 'Basic Engineering',
+        text: 'Conduct preliminary studies and analyses to determine the project’s technical and economic feasibility. Develop initial design concepts and specifications.',
+      },
+      {
+        id: 3, icon: 'icofont-engineer', title: 'Conceptual Design',
+        text: 'Generates and evaluates multiple design concepts, considering factors like feasibility, cost-effectiveness, and environmental impact.',
+      },
+      {
+        id: 4, icon: 'icofont-ruler-compass-alt', title: 'Detailed Engineering',
+        text: 'develop comprehensive engineering plans, including detailed drawings, specifications, and technical documentation.',
+      },
+    ],
+  },
+  whyChooseUs: [
+    'Comprehensive end-to-end engineering Solutions',
+    'Extensive expertise in engineering Technology',
+    'Cutting Edge Technology in CAD/CAE',
+    'Client-Centric Approach',
+    'Cost effective, On-time delivery,',
+    'Exceeding Customer expected Quality,',
+    'Adherence to Global Standards',
+  ],
+  expertise: [
+    'Process',
+    'Piping & Pipeline',
+    'Mechanical',
+    'Civil & Structural',
+    'PEB (Pre-engineered Building)',
+    'BIM (Building Information Modeling)',
+    'Electrical, Instrumentation & Telecom',
+    'Process Safety (HSE)',
+    'Technical Safety Studies',
+  ],
+  vision: aboutTabs[1].points[0],
+  mission: aboutTabs[2].points[0],
+  standards: [
+    { id: 1, icon: 'icofont-law-document', title: 'Quality Assurance', text: 'Adherence to ISO standards and rigorous quality control measures to ensure the highest level of service delivery.' },
+    { id: 2, icon: 'icofont-heart', title: 'Customer Satisfaction', text: 'Commitment to understanding and exceeding client expectations through personalized and responsive service.' },
+    { id: 3, icon: 'icofont-light-bulb', title: 'Innovation', text: 'Continuous investment in the latest technologies and methodologies to provide cutting-edge solutions.' },
+    { id: 4, icon: 'icofont-shield', title: 'Professional Integrity', text: 'Upholding the highest ethical standards in all our business practices.' },
+    { id: 5, icon: 'icofont-safety', title: 'Safety & Environmental Responsibility', text: 'Ensuring all projects comply with safety regulations and environmental standards to promote sustainable development.' },
+    { id: 6, icon: 'icofont-book-alt', title: 'Employee Development', text: 'Fostering a culture of continuous learning and professional growth for our employees.' },
+  ],
+  certification: {
+    title: 'We are ISO 9001:2015 Certified Company',
+    image: '/media/2024/11/MEPL-ISO-9001-2015_pages-to-jpg-0001.jpg',
+  },
+}
 
 /* Top navigation — kept in git so teammates see the same menu after pull.
    Service children are filled from `services` in Header.jsx. */
