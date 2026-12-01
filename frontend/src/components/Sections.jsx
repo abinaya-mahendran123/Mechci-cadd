@@ -397,7 +397,7 @@ export function CallToAction() {
           </div>
           <div className="col-sm-4">
             <div className="call-to-action-text">
-              <Link to="/contact#" className="btn">get support <i className="icofont-thin-double-right" /></Link>
+              <Link to="/contact-us/" className="btn">get support <i className="icofont-thin-double-right" /></Link>
             </div>
           </div>
         </div>

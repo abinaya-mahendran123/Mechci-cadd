@@ -22,12 +22,11 @@ export default function HomeTemplate() {
       <ServicesSection />
       <SectionGap />
       <WhyChooseUs />
-      <SectionGap />
-      <HomeHowWeWorkSection />
-      <SectionGap />
       <CallToAction />
       <SectionGap />
       <CapabilitiesSection />
+      <SectionGap />
+      <HomeHowWeWorkSection />
       <SectionGap />
       <TestimonialsSection />
       <SectionGap />
