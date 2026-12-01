@@ -16,7 +16,7 @@ export const banners = [
     title: 'Integrated Engineering for Energy Efficiency',
     text: 'Our team combines engineering, process, risk management, and delivery to create customized, efficient, and sustainable designs for every project.',
     btn1: 'Our Services',
-    btn1Link: '/services/',
+    btn1Link: '/#our-services',
     btn2: 'Contact Us',
     btn2Link: '/contact-us/',
   },

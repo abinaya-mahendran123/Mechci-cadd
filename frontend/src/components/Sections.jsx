@@ -26,6 +26,20 @@ function SliderNav() {
   )
 }
 
+function HeroButton({ to, children }) {
+  const target = to || '/'
+  const hashMatch = target.match(/#([\w-]+)$/)
+  if (hashMatch) {
+    const scrollToSection = (e) => {
+      e.preventDefault()
+      const el = document.getElementById(hashMatch[1])
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    return <a href={target} onClick={scrollToSection}>{children}</a>
+  }
+  return <Link to={target}>{children}</Link>
+}
+
 export function Hero() {
   return (
     <section className="slider">
@@ -49,8 +63,8 @@ export function Hero() {
                       <Fade top>
                         <p>{b.text}</p>
                         <ul>
-                          <li><Link to={b.btn1Link || '/about-us/'}>{b.btn1} <i className="icofont-long-arrow-right" /></Link></li>
-                          <li><Link to={b.btn2Link || '/contact-us/'}>{b.btn2} <i className="icofont-long-arrow-right" /></Link></li>
+                          <li><HeroButton to={b.btn1Link || '/about-us/'}>{b.btn1} <i className="icofont-long-arrow-right" /></HeroButton></li>
+                          <li><HeroButton to={b.btn2Link || '/contact-us/'}>{b.btn2} <i className="icofont-long-arrow-right" /></HeroButton></li>
                         </ul>
                       </Fade>
                     </div>
@@ -276,7 +290,7 @@ export function ServiceCard({ service }) {
 
 export function ServicesSection() {
   return (
-    <section className="service-sec pt-100 pb-100">
+    <section id="our-services" className="service-sec pt-100 pb-100">
       <div className="container">
         <div className="row latest-project-title-sec">
           <div className="col-lg-4 col-md-3">

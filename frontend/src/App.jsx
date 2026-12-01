@@ -81,8 +81,21 @@ const SERVICE_DETAILS = {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '')
+      const el = document.getElementById(id)
+      if (el) {
+        // Wait a tick so home sections are painted before scrolling
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname, hash])
   return null
 }
 
