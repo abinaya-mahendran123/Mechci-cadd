@@ -29,7 +29,7 @@ const FALLBACK_PAGES = [
   { id: 8, slug: 'piping-engineering', title: 'Piping Engineering', path: '/piping-engineering/' },
   { id: 9, slug: 'mechanical-engineering', title: 'Mechanical Engineering', path: '/mechanical-engineering/' },
   { id: 10, slug: 'civil-structural', title: 'Civil & Structural', path: '/civil-structural/' },
-  { id: 11, slug: 'process-safety-hse', title: 'Process Safety / HSE', path: '/process-safety-hse/' },
+  { id: 11, slug: 'process-safety-hse', title: 'Process Safety (HSE)', path: '/process-safety-hse/' },
   { id: 12, slug: 'electrical', title: 'Electrical', path: '/electrical/' },
 ]
 
@@ -48,35 +48,35 @@ const SERVICE_DETAILS = {
   },
   'process-engineering': {
     title: 'Process Engineering',
-    text: 'Process design, simulations, PFDs/P&IDs and operating philosophies for safe, efficient plant performance.',
+    text: 'Mechci CADD is a company specializing in Process Engineering, offering innovative solutions that enhance efficiency and performance across industries. Their services include process design, optimization, and implementation to streamline operations and ensure cost-effective production.',
   },
   'piping-engineering': {
     title: 'Piping & Pipe Line',
-    text: 'Piping layout, stress analysis, materials and pipeline engineering deliverables aligned with project and code requirements.',
+    text: 'Mechci CADD offers specialized Piping Engineering services, delivering efficient design, analysis, and layout solutions for various industries, ensuring optimized performance, safety, and compliance with industry standards.',
   },
   'instrumentation-telecom': {
     title: 'Instrumentation & Telecom',
-    text: 'Instrumentation, control and telecom systems that keep plants monitored and connected.',
+    text: 'Mechci Cadd specializes in Instrumentation and Telecom services, delivering innovative solutions that enhance efficiency, reliability, and connectivity for various industries, ensuring optimal performance and seamless communication in every project.',
   },
   'technical-safety-study': {
     title: 'Technical Safety Study',
-    text: 'Technical safety assessments and reviews to keep facilities compliant and operable.',
+    text: 'Mechci Cadd specializes in comprehensive Technical Safety Studies, ensuring compliance with industry regulations while identifying potential hazards, enhancing operational safety, and promoting sustainable practices for various sectors.',
   },
   'mechanical-engineering': {
     title: 'Mechanical Engineering',
-    text: 'Equipment design support, datasheets and mechanical packages for rotating and static equipment.',
+    text: 'Mechci CADD specializes in Mechanical Engineering services, offering cutting-edge design, analysis, and consulting solutions. Our expertise ensures optimal performance and efficiency for various engineering projects across multiple industries.',
   },
   'civil-structural': {
     title: 'Civil & Structural',
-    text: 'Civil and structural design for foundations, steel structures and plant buildings across industrial sites.',
+    text: 'Mechci Cadd specializes in Civil and Structural engineering services, delivering innovative design solutions, comprehensive project management, and expert consultancy to ensure high-quality construction and structural integrity for diverse projects.',
   },
   electrical: {
     title: 'Electrical',
-    text: 'Electrical power distribution, lighting, cabling and equipment specifications for industrial facilities.',
+    text: 'Mechci Cadd specializes in innovative electrical solutions, delivering exceptional design and engineering services. Our expertise ensures safety, efficiency, and reliability in every project for residential and commercial clients.',
   },
   'process-safety-hse': {
-    title: 'Process Safety / HSE',
-    text: 'Process safety and HSE studies that identify hazards, reduce risk and support regulatory compliance.',
+    title: 'Process Safety (HSE)',
+    text: 'Mechci Cadd specializes in Process Safety and Health, Safety, and Environment (HSE) services, ensuring compliance, risk management, and sustainable practices to protect people, assets, and the environment.',
   },
 }
 
@@ -144,14 +144,14 @@ export default function App() {
           <Route
             key={slug}
             path={`/${slug}`}
-            element={<ServiceDetailPage title={detail.title} text={detail.text} />}
+            element={<ServiceDetailPage title={detail.title} text={detail.text} site={site} />}
           />
         ))}
         {Object.entries(SERVICE_DETAILS).map(([slug, detail]) => (
           <Route
             key={`${slug}-slash`}
             path={`/${slug}/`}
-            element={<ServiceDetailPage title={detail.title} text={detail.text} />}
+            element={<ServiceDetailPage title={detail.title} text={detail.text} site={site} />}
           />
         ))}
         {pages

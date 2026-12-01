@@ -297,7 +297,13 @@ a, a:hover, a:focus { text-decoration: none; }
 
 /* About tabs: justified body, Vision/Mission as points */
 .about-desc-justify p,
-.about-desc-justify .about-points li { text-align: justify; }
+.about-desc-justify .about-points li,
+.about-desc-justify .service-check-list li,
+.about-desc-justify .related-service-inner .media-body p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
 .about-points {
   margin: 18px 0 0;
   padding-left: 22px;
@@ -318,4 +324,430 @@ a, a:hover, a:focus { text-decoration: none; }
   text-align: justify;
   margin-left: -8px;
   padding-right: 8px;
+}
+
+/* ---------- Sector we serve (home, above services) ---------- */
+.sector-sec { background: #fff; }
+.sector-copy h1 {
+  color: var(--finix-navy);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+.sector-copy .sector-subtitle {
+  color: var(--finix-navy);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+.sector-list { list-style: none; margin: 0 0 28px; padding: 0; }
+.sector-list li {
+  position: relative;
+  padding: 7px 0 7px 30px;
+  color: #2a3f58;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.sector-list li i {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 50%;
+  background: #1b78b8;
+  color: #fff;
+  font-size: 13px;
+}
+.sector-button.submit-btn { display: inline-block; }
+.sector-image-wrap { position: relative; display: inline-block; width: 100%; }
+.sector-image-wrap img { display: block; width: 100%; height: auto; }
+.sector-experience {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  max-width: 200px;
+  min-height: 140px;
+  padding: 18px 16px;
+  background: #0d3f52;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.sector-experience strong {
+  display: block;
+  color: var(--finix-orange);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+.sector-experience strong span { font-size: inherit; }
+.sector-experience > span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+@media (max-width: 767px) {
+  .sector-copy { margin-bottom: 30px; }
+  .sector-copy h1 { font-size: 34px; }
+  .sector-experience {
+    position: absolute;
+    width: 40%;
+    max-width: 170px;
+    min-height: 120px;
+    padding: 14px 12px;
+  }
+  .sector-experience strong { font-size: 42px; }
+  .sector-experience > span { font-size: 13px; }
+}
+
+/* Even spacing between every home-page section */
+.home-content > .home-section-gap {
+  height: 28px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+/* Tighten space after Vision/Mission/form and after 30+ years image evenly */
+.home-content > .about-sec.pt-100 {
+  padding-top: 72px;
+  padding-bottom: 36px;
+}
+.home-content > .sector-sec.pt-100 {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+.home-content > .service-sec.pt-100 {
+  padding-top: 36px;
+}
+
+@media (max-width: 767px) {
+  .home-content > .home-section-gap { height: 20px; }
+  .home-content > .about-sec.pt-100 {
+    padding-top: 50px;
+    padding-bottom: 28px;
+  }
+  .home-content > .sector-sec.pt-100 {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .home-content > .service-sec.pt-100 {
+    padding-top: 28px;
+  }
+}
+
+/* ---------- How we work (home, replacing project gallery) ---------- */
+.how-we-work-sec {
+  position: relative;
+  padding: 100px 0;
+  background: #06202d url('/media/2024/09/robot-manipulator-on-the-factory.jpg') center / cover no-repeat;
+  color: #fff;
+}
+.how-we-work-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 26, 38, .9);
+}
+.how-we-work-sec > .container { position: relative; z-index: 1; }
+.how-we-work-heading { max-width: 780px; margin: 0 auto 60px; text-align: center; }
+.how-we-work-heading span {
+  display: block;
+  color: var(--finix-orange);
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.how-we-work-heading h1 {
+  color: #fff;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 18px;
+}
+.how-we-work-heading p { color: #c7d2da; font-size: 16px; line-height: 1.6; margin: 0; }
+.how-we-work-grid > [class*="col-"] { display: flex; }
+.how-we-work-item { display: flex; align-items: flex-start; gap: 20px; width: 100%; margin-bottom: 40px; }
+.how-we-work-icon {
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--finix-orange);
+  color: var(--finix-orange);
+  font-size: 26px;
+}
+.how-we-work-text h2 { color: #fff; font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+.how-we-work-text p { color: #c7d2da; font-size: 15px; line-height: 1.6; margin: 0; }
+@media (max-width: 991px) {
+  .how-we-work-sec { padding: 70px 0; }
+  .how-we-work-heading { margin-bottom: 40px; }
+  .how-we-work-heading h1 { font-size: 30px; }
+  .how-we-work-item { margin-bottom: 30px; }
+}
+@media (max-width: 480px) {
+  .how-we-work-icon { flex-basis: 52px; width: 52px; height: 52px; font-size: 22px; }
+  .how-we-work-text h2 { font-size: 18px; }
+}
+
+/* ---------- Clients (home, above footer) ---------- */
+.clients-sec {
+  padding: 90px 0 100px;
+  background: #fff;
+}
+.clients-heading { text-align: center; margin-bottom: 50px; }
+.clients-heading h1 {
+  color: var(--finix-navy);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+.clients-title-border {
+  width: 80%;
+  max-width: 900px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--finix-orange);
+}
+.clients-slider .swiper-slide { display: flex; }
+.single-client {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 110px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid #ececec;
+}
+.single-client img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 991px) {
+  .clients-sec { padding: 70px 0; }
+  .clients-heading { margin-bottom: 35px; }
+  .clients-heading h1 { font-size: 30px; }
+  .single-client { height: 90px; padding: 10px 12px; }
+}
+@media (max-width: 480px) {
+  .clients-sec { padding: 55px 0 60px; }
+  .clients-heading h1 { font-size: 26px; }
+  .single-client { height: 74px; padding: 8px 10px; }
+}
+
+/* ---------- Service detail page ---------- */
+.service-details-page .service-details h2 {
+  margin-bottom: 20px;
+  text-transform: none;
+  color: var(--finix-ink);
+}
+.service-details-page .service-details p {
+  color: var(--finix-ink);
+  line-height: 1.7;
+}
+
+/* Process-style feature layout: diagram + checklist */
+.service-feature-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.15fr) minmax(240px, 0.95fr);
+  gap: 28px 28px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+.service-feature-layout--image-dominant {
+  grid-template-columns: minmax(320px, 1.55fr) minmax(220px, 0.75fr);
+}
+.service-feature-diagram {
+  background: #eef3f7;
+  border: 1px solid #d9e2ea;
+  padding: 8px;
+  min-height: 100%;
+  height: 100%;
+}
+.service-feature-diagram img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+  object-position: center;
+}
+.service-feature-layout--image-dominant .service-feature-diagram img {
+  min-height: 480px;
+}
+.service-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.service-check-list-full { margin-top: 22px; }
+.service-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--finix-ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.service-check-list li:last-child { margin-bottom: 0; }
+.service-check-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1px solid var(--finix-orange);
+  color: var(--finix-orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* One-by-one reveal on page open */
+.service-details-animated .svc-anim {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: svcFadeUp 0.55s ease forwards;
+  animation-delay: var(--svc-delay, 0ms);
+}
+@keyframes svcFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 991px) {
+  .service-feature-layout,
+  .service-feature-layout--image-dominant { grid-template-columns: 1fr; gap: 22px; }
+  .service-feature-layout--image-dominant .service-feature-diagram img { min-height: 320px; }
+}
+
+.service-details-page .related-service { margin-top: 55px; }
+.service-details-page .related-service-inner .media {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px;
+  margin-bottom: 30px;
+  background: #fff;
+  box-shadow: 0 0 5px 1px #f2f2f2;
+}
+.service-details-page .related-service-inner .service_icon { border-radius: 0; flex: 0 0 50px; }
+.service-details-page .related-service-inner .media-body h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--finix-ink);
+  text-transform: none;
+}
+.service-details-page .related-service-inner .media-body h2 a { color: var(--finix-ink); }
+.service-details-page .related-service-inner .media-body p {
+  color: var(--finix-ink);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+.service-details-page .related-service-inner .service_icon {
+  background: var(--finix-orange);
+  color: #fff;
+}
+
+/* Sidebar enquiry form */
+.service-details-page .brochures-widget {
+  margin-bottom: 40px;
+}
+.service-sidebar-form {
+  background: #fff;
+  padding: 30px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 0 15px rgba(15, 25, 52, .08);
+}
+.service-sidebar-form h2 {
+  color: var(--finix-navy);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.service-sidebar-form p { color: #555; font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+.service-sidebar-form label {
+  display: block;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 5px;
+}
+.service-sidebar-form input,
+.service-sidebar-form textarea {
+  width: 100%;
+  border: 1px solid #dae2ea;
+  background: #f5f8fb;
+  padding: 11px 12px;
+  color: #333;
+  font-size: 14px;
+  border-radius: 2px;
+}
+.service-sidebar-form textarea { min-height: 100px; resize: vertical; }
+.service-sidebar-form .submit-btn {
+  width: 100%;
+  margin-top: 18px;
+  background: #ff7a66;
+  border-color: #ff7a66;
+}
+.service-sidebar-form .submit-btn:hover { background: var(--finix-navy); border-color: var(--finix-navy); }
+
+/* Sidebar help box */
+.service-help-box {
+  position: relative;
+  overflow: hidden;
+  padding: 35px 30px;
+  color: #fff;
+  background: #06202d url('/media/2024/09/robot-manipulator-on-the-factory.jpg') center / cover no-repeat;
+}
+.service-help-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 26, 38, .9);
+}
+.service-help-box > * { position: relative; z-index: 1; }
+.service-help-box h2 { color: #fff; font-size: 28px; font-weight: 700; margin: 0 0 16px; }
+.service-help-box p { color: #c7d2da; font-size: 15px; line-height: 1.6; margin: 0 0 26px; text-align: justify; }
+.service-help-item { display: flex; align-items: center; gap: 15px; margin-bottom: 18px; }
+.service-help-item:last-child { margin-bottom: 0; }
+.service-help-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--finix-orange);
+}
+.service-help-icon i { color: #fff; font-size: 24px; }
+.service-help-item div span { display: block; color: #c7d2da; font-size: 13px; }
+.service-help-item div a { display: block; color: #fff; font-size: 17px; font-weight: 600; }
+@media (max-width: 991px) {
+  .service-sidebar-form { margin-bottom: 25px; }
+  .service-details-page .related-service { margin-top: 40px; }
 }
