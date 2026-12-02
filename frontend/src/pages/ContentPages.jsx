@@ -8,9 +8,9 @@ import {
   AboutWhyChooseUsSection,
   AboutExpertiseSection,
   AboutStandardsSection,
-  AboutCertificationSection,
   ServicePageGrid,
   WhatWeDoGrid,
+  SolutionsSection,
   WhyChooseUs,
   TeamSection,
   TestimonialsSection,
@@ -23,13 +23,12 @@ import { postContact, postResume } from '../api'
 export function AboutUsPage() {
   return (
     <main id="content">
-      <PageHeading pageTitle="About Us" />
+      <PageHeading pageTitle="About Us" bannerImage="/media/2024/10/oil-refinery-twilight-with-reflection-1-scaled.jpg" />
       <AboutIntroSection />
       <HowWeWorkSection />
       <AboutWhyChooseUsSection />
       <AboutExpertiseSection />
       <AboutStandardsSection />
-      <AboutCertificationSection />
     </main>
   )
 }
@@ -225,26 +224,11 @@ export function ClientsPage() {
 export function StaffingPage() {
   return (
     <main id="content">
-      <PageHeading pageTitle="Solutions" />
-      <section className="about-us-sec pt-100 pb-70">
-        <div className="container">
-          <div className="about-desc about-desc-justify">
-            <h1>Engineering Solutions &amp; Staffing Support</h1>
-            <p>
-              MECHCI provides flexible engineering solutions and specialist staffing support for
-              oil and gas, chemical, petrochemical and energy projects. We help clients fill capability
-              gaps quickly with experienced engineers across process, piping, mechanical, civil,
-              structural, electrical and HSE disciplines.
-            </p>
-            <p>
-              Whether you need short-term project reinforcement or longer-term design office support,
-              our teams integrate with your workflows, standards and delivery milestones.
-            </p>
-          </div>
-        </div>
-      </section>
-      <WhatWeDoGrid />
-      <CallToAction />
+      <PageHeading
+        pageTitle="Solution"
+        bannerImage="/media/2024/09/two-architects-working-discussing-data-with-laptop-blueprint-architectural-proj_35681-230.jpg"
+      />
+      <SolutionsSection />
     </main>
   )
 }

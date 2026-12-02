@@ -673,6 +673,37 @@ export const aboutContent = {
   },
 }
 
+/* Solutions page — content from mechci.com/staffing/ */
+export const solutionsContent = {
+  title: 'Solution',
+  bannerImage: '/media/2024/09/two-architects-working-discussing-data-with-laptop-blueprint-architectural-proj_35681-230.jpg',
+  items: [
+    {
+      id: 1,
+      title: 'STAFFING SOLUTIONS',
+      text: 'We recruit eligible candidates by evaluating their skills, knowledge and then offering them specific employment at national/International organizations/companies accordingly.',
+      image: '/media/2024/09/two-architects-working-discussing-data-with-laptop-blueprint-architectural-proj_35681-230.jpg',
+    },
+    {
+      id: 2,
+      title: 'TRAINING SOLUTIONS',
+      text: 'We understand a company’s workload and carefully selects, trains, and develops the workforce. We provide a comprehensive range of technology training services designed to enhance our client’s project requirements. Our expertise spans from various engineering software training to digital transformation and beyond.',
+      image: '/media/2024/11/Picture2.jpg',
+    },
+    {
+      id: 3,
+      title: 'PARTNERING SOLUTIONS',
+      text: 'provides peer-to-peer consultative technology solutions in organizational associations/Collaborations/Joint venture. We serve highly skilled human capital and integrated managed services to support leading companies in developing, implementing, and operating business and technology solutions.',
+      image: '/media/2024/09/engineer-architect-meeting-working-pointing-drawings-office-discussing-engineering-tools-construction-conceptengineers-architects-brainstorm_1242830-907.jpg',
+    },
+  ],
+  cta: {
+    title: 'Integrated Engineering for Energy Efficiency',
+    text: 'Delivering expert energy solutions for power, oil, gas, chemicals, petrochemicals, and renewables through efficient integration.',
+    image: '/media/2024/09/young-male-engineers-with-experience-are-maintaining-and-testing-the-functionality-of-welding-robots.jpg',
+  },
+}
+
 /* Top navigation — kept in git so teammates see the same menu after pull.
    Service children are filled from `services` in Header.jsx. */
 export const mainMenu = [
@@ -680,6 +711,6 @@ export const mainMenu = [
   { id: 2, label: 'About Us', url: '/about-us/', children: [] },
   { id: 3, label: 'Services', url: '/services/', children: [] },
   { id: 4, label: 'Our Clients', url: '/our-clients/', children: [] },
-  { id: 5, label: 'Solutions', url: '/staffing/', children: [] },
+  { id: 5, label: 'Solutions', url: '/solutions/', children: [] },
   { id: 6, label: 'Contact Us', url: '/contact-us/', children: [] },
 ]

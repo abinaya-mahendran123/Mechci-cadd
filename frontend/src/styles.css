@@ -369,7 +369,7 @@ a, a:hover, a:focus { text-decoration: none; }
 
 /* About page Why Choose Us: orange full-width section with the seven real
    reasons displayed like the Finixpa stat blocks. */
-.about-why-choose-sec { background: var(--finix-orange); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.about-why-choose-sec { background: var(--finix-orange); min-height: 120vh; display: flex; flex-direction: column; justify-content: center;padding-top:40px;padding-bottom:40px;}
 .about-why-choose-sec .sec-title { text-align: center; }
 .about-why-choose-sec .sec-title h1 { color: #fff; }
 .about-why-choose-sec .about-why-grid .count-up-inner h2.counter { color: var(--finix-orange); }
@@ -865,3 +865,374 @@ a, a:hover, a:focus { text-decoration: none; }
   .service-sidebar-form { margin-bottom: 25px; }
   .service-details-page .related-service { margin-top: 40px; }
 }
+
+/* ---------- About Us: reorganized intro / ISO certificate / difference layout ---------- */
+/* Row 1 right: ISO 9001:2015 certificate block */
+.about-cert-block { max-width: 100%; }
+.about-cert-block .about-cert-title { margin-bottom: 20px; text-align: center; }
+.about-cert-block .about-cert-title h1 { margin-bottom: 0; }
+.about-cert-img-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+.about-cert-img-wrap .about-cert-img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* Row 2: engineering image on its own row below the intro */
+.about-engineering-row { margin-top: 50px; }
+.about-engineering-img { margin-top: 0; }
+.about-engineering-img img { display: block; width: 100%; height: auto; }
+
+/* What Makes Us Different / What We Do � stacked on the left, large bold headings */
+.about-diff-row { margin-top: 50px; }
+.about-diff-item { text-align: left; }
+.about-diff-item .about-diff-title {
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  color: var(--finix-ink);
+}
+.about-diff-item p { line-height: 1.8; margin-bottom: 0; }
+.about-diff-item-spaced,
+.about-diff-item + .about-diff-item { margin-top: 45px; }
+
+/* Tablet: keep two-column top row usable */
+@media (max-width: 991px) {
+  .about-engineering-row { margin-top: 35px; }
+  .about-diff-row { margin-top: 35px; }
+  .about-diff-item-spaced,
+  .about-diff-item + .about-diff-item { margin-top: 35px; }
+}
+
+/* Mobile: stack everything vertically, no horizontal overflow */
+@media (max-width: 767px) {
+  .about-cert-block { margin-top: 35px; }
+  .about-cert-block .about-cert-title { text-align: left; }
+  .about-engineering-row { margin-top: 30px; }
+  .about-diff-row { margin-top: 30px; }
+  .about-diff-item-spaced,
+  .about-diff-item + .about-diff-item { margin-top: 30px; }
+}
+
+/* ---------- About Us: refined layout ---------- */
+.about-top-row { align-items: stretch; }
+.about-cert-block { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.about-cert-img-wrap { height: 100%; display: flex; align-items: center; }
+
+.about-combined-row { margin-top: 50px; }
+.about-combined-row .about-engineering-img { height: 100%; }
+.about-combined-row .about-engineering-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.about-diff-item { text-align: left; }
+.about-diff-item .about-diff-title {
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  color: var(--finix-ink);
+}
+.about-diff-item p { line-height: 1.8; margin-bottom: 0; }
+.about-diff-item-spaced,
+.about-diff-item + .about-diff-item { margin-top: 45px; }
+
+@media (max-width: 991px) {
+  .about-combined-row { margin-top: 35px; }
+  .about-diff-item-spaced,
+  .about-diff-item + .about-diff-item { margin-top: 35px; }
+}
+
+@media (max-width: 767px) {
+  .about-cert-block { margin-top: 35px; }
+  .about-cert-block .about-cert-title { text-align: left; }
+  .about-combined-row { margin-top: 30px; }
+  .about-combined-row .about-engineering-img img { height: auto; }
+  .about-diff-item-spaced,
+  .about-diff-item + .about-diff-item { margin-top: 30px; }
+}
+/* ---------- About Us: refined layout overrides ---------- */
+.about-cert-block .about-cert-img-wrap .about-cert-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+/* ---------- About Us: responsive / viewport optimization ---------- */
+/* Fluid heading sizes (clamp) for the About Us page sections */
+.about-top-row .sec-title h1,
+.about-cert-block .sec-title h1 {
+  font-size: clamp(1.5rem, 1.1vw + 1.25rem, 2.2rem);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.about-top-row .about-desc p,
+.about-cert-block .about-desc p {
+  font-size: clamp(0.9rem, 0.5vw + 0.82rem, 1rem);
+  line-height: 1.9;
+}
+.about-work-sec .sec-title h1 { font-size: clamp(1.8rem, 1.25vw + 1.5rem, 2.7rem); line-height: 1.3; font-weight: 700; }
+.about-work-sec .sec-title > p { font-size: clamp(0.95rem, 0.55vw + 0.86rem, 1.08rem); line-height: 1.9; }
+.about-why-choose-sec .sec-title h1 { font-size: clamp(1.8rem, 1.25vw + 1.5rem, 2.7rem); line-height: 1.3; font-weight: 700; }
+.about-expertise-sec .sec-title h1 { font-size: clamp(1.8rem, 1.25vw + 1.5rem, 2.7rem); line-height: 1.3; font-weight: 700; }
+.about-expertise-sec .finix-iconbox h3 { font-size: clamp(1rem, 0.65vw + 0.88rem, 1.25rem); }
+.about-standards-sec .sec-title h1 { font-size: clamp(1.8rem, 1.25vw + 1.5rem, 2.7rem); line-height: 1.3; font-weight: 700; }
+
+/* Vertical rhythm: compact on shorter laptop/desktop viewports */
+@media (max-height: 900px) {
+  .about-intro-sec { padding-top: 70px; padding-bottom: 60px; }
+  .about-work-sec { padding-top: 60px; padding-bottom: 55px; }
+  .about-why-choose-sec { padding-top: 70px; padding-bottom: 60px; }
+  .about-expertise-sec { padding-top: 70px; padding-bottom: 60px; }
+  .about-standards-sec { padding-top: 60px; padding-bottom: 55px; }
+}
+/* ---------- About Us: Why Choose Us — fit into screen, made smaller ---------- */
+.about-why-choose-sec .sec-title h1 { font-size: clamp(1.5rem, 1.05vw + 1.05rem, 2.1rem); }
+.about-why-choose-sec .about-why-grid .count-up-inner { margin: 12px 0; }
+@media (max-height: 900px) {
+  .about-why-choose-sec { padding-top: 45px; padding-bottom: 45px; }
+}
+/* ---------- About Us: Why Choose Us — fit into screen, compact sizing ---------- */
+.about-why-choose-sec { padding-top: 25px; padding-bottom: 25px; }
+.about-why-choose-sec .sec-title { margin-bottom: 15px; }
+.about-why-groups { gap: 12px; }
+.about-why-grid { gap: 10px; }
+.about-why-choose-sec .about-why-grid > .count-up-inner { padding: 12px 10px; }
+.about-why-choose-sec .about-why-grid .countup-text h2.counter { font-size: 28px; line-height: 1.1; margin-bottom: 2px; }
+.about-why-choose-sec .about-why-grid .countup-text h4 { font-size: 14px; line-height: 1.3; }
+/* ---------- About Us: Why Choose Us — compact, fits one screen ---------- */
+.about-why-choose-sec { padding-top: 28px !important; padding-bottom: 28px !important; }
+.about-why-choose-sec .sec-title { margin-bottom: 16px; }
+.about-why-groups { gap: 12px; }
+.about-why-grid { gap: 10px 12px; }
+.about-why-choose-sec .about-why-grid .count-up-inner {
+  margin: 0;
+  padding: 14px 12px;
+  text-align: center;
+}
+.about-why-choose-sec .about-why-grid .countup-text { text-align: center; }
+.about-why-choose-sec .about-why-grid .countup-text h2.counter {
+  font-size: clamp(1.6rem, 2vw, 2.1rem);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.about-why-choose-sec .about-why-grid .countup-text h4 {
+  font-size: clamp(0.82rem, 0.9vw, 1rem);
+  line-height: 1.35;
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .about-why-choose-sec { padding-top: 30px !important; padding-bottom: 30px !important; }
+  .about-why-groups { gap: 10px; }
+  .about-why-grid { gap: 10px; }
+  .about-why-choose-sec .about-why-grid .count-up-inner { padding: 12px 10px; }
+}
+/* ---------- About Us: Why Choose Us — medium boxes, top heading, content-sized background ---------- */
+.about-why-choose-sec {
+  min-height: auto;
+  justify-content: flex-start;
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
+}
+.about-why-choose-sec .sec-title { margin-top: 0; margin-bottom: 20px; }
+.about-why-groups { gap: 18px; }
+.about-why-grid { gap: 14px; }
+.about-why-choose-sec .about-why-grid .count-up-inner {
+  margin: 0;
+  padding: 22px 16px;
+  text-align: center;
+}
+.about-why-choose-sec .about-why-grid .countup-text h2.counter {
+  font-size: clamp(1.9rem, 2.4vw, 2.5rem);
+  line-height: 1.15;
+  margin-bottom: 5px;
+}
+.about-why-choose-sec .about-why-grid .countup-text h4 {
+  font-size: clamp(0.95rem, 1vw, 1.1rem);
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .about-why-choose-sec { padding-top: 30px !important; padding-bottom: 30px !important; }
+  .about-why-grid { gap: 10px; }
+  .about-why-choose-sec .about-why-grid .count-up-inner { padding: 18px 12px; }
+  .about-why-choose-sec .about-why-grid .countup-text h2.counter { font-size: 1.8rem; }
+}
+/* ---------- About Us: Our Capabilities / Expertise — medium boxes, compact spacing ---------- */
+.about-expertise-sec { padding-top: 40px !important; padding-bottom: 40px !important; }
+.about-expertise-sec .sec-title { margin-top: 0; margin-bottom: 20px; }
+.about-expertise-sec .finix-iconbox {
+  padding: 18px 14px;
+  margin-bottom: 14px;
+}
+.about-expertise-sec .finix-iconbox > i {
+  width: 44px;
+  height: 44px;
+  line-height: 42px;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.about-expertise-sec .finix-iconbox h3 {
+  font-size: clamp(0.95rem, 0.9vw, 1.1rem);
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .about-expertise-sec { padding-top: 30px !important; padding-bottom: 30px !important; }
+  .about-expertise-sec .finix-iconbox { padding: 16px 12px; margin-bottom: 10px; }
+  .about-expertise-sec .finix-iconbox > i { width: 40px; height: 40px; line-height: 38px; font-size: 18px; margin-bottom: 8px; }
+}
+/* ---------- About Us: Our Commitments / Standards — medium boxes, compact spacing ---------- */
+.about-standards-sec { padding-top: 40px !important; padding-bottom: 40px !important; }
+.about-standards-sec .sec-title { margin-top: 0; margin-bottom: 20px; }
+.about-standards-sec .finix-iconbox { padding: 18px 14px; margin-bottom: 14px; }
+.about-standards-sec .finix-iconbox > i {
+  width: 44px;
+  height: 44px;
+  line-height: 42px;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.about-standards-sec .finix-iconbox h3 {
+  font-size: clamp(0.95rem, 0.9vw, 1.1rem);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.about-standards-sec .finix-iconbox p {
+  font-size: clamp(0.85rem, 0.9vw, 0.98rem);
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .about-standards-sec { padding-top: 30px !important; padding-bottom: 30px !important; }
+  .about-standards-sec .finix-iconbox { padding: 16px 12px; margin-bottom: 10px; }
+  .about-standards-sec .finix-iconbox > i { width: 40px; height: 40px; line-height: 38px; font-size: 18px; margin-bottom: 8px; }
+}
+/* ---------- Solutions page: live content in Finixpa service-2 card design ---------- */
+.solutions-sec .solution-col { margin-bottom: 30px; }
+.solutions-sec .solution-card { padding: 0; overflow: hidden; }
+.solutions-sec .solution-card-media { width: 100%; }
+.solutions-sec .solution-card-media img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.solutions-sec .solution-card .what-we-do-inner-desc { padding: 22px 20px 24px; }
+.solutions-sec .solution-card h2 { font-size: 1.35rem; line-height: 1.35; margin-bottom: 12px; text-transform: none; }
+.solutions-sec .solution-card p { line-height: 1.75; margin-bottom: 18px; }
+.solutions-sec .what-we-do-button:before { display: none; }
+.solutions-cta-row { margin-top: 10px; }
+.solutions-cta {
+  position: relative;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 60px 30px;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+}
+.solutions-cta .images-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 25, 52, .72);
+  z-index: 0;
+}
+.solutions-cta h2, .solutions-cta p, .solutions-cta a { position: relative; z-index: 1; }
+.solutions-cta h2 { color: #fff; font-size: clamp(1.5rem, 2vw, 2rem); margin-bottom: 12px; text-transform: none; }
+.solutions-cta p { color: #fff; max-width: 720px; margin: 0 auto 20px; line-height: 1.7; }
+.solutions-cta .what-we-do-button { color: #fff; border-bottom: 1px solid #fff; padding-bottom: 6px; }
+@media (max-width: 767px) {
+  .solutions-sec .solution-card-media img { height: 170px; }
+  .solutions-cta { padding: 40px 20px; }
+}
+/* ---------- Solutions CTA: match live parallax banner exactly ---------- */
+.solutions-cta {
+  padding: 7em 2em;
+  text-align: left;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.solutions-cta .images-overlay { background: rgba(15, 25, 52, .66); }
+.solutions-cta-inner { position: relative; z-index: 1; max-width: 50%; }
+.solutions-cta-inner h2 {
+  color: #fff;
+  text-align: left;
+  font-size: clamp(1.6rem, 2.2vw, 2.25rem);
+  line-height: 1.25;
+  margin-bottom: 16px;
+  text-transform: none;
+}
+.solutions-cta-inner p {
+  color: #fff;
+  text-align: left;
+  line-height: 1.8;
+  margin: 0 0 24px;
+  max-width: none;
+}
+.solutions-cta .apply-btn {
+  display: inline-block;
+  background: #FF715D;
+  color: #fff;
+  padding: 12px 26px;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: background .3s ease;
+}
+.solutions-cta .apply-btn i { margin-left: 8px; }
+.solutions-cta .apply-btn:hover { background: var(--finix-orange); color: #fff; }
+@media (min-width: 1025px) {
+  .solutions-cta { background-attachment: fixed; }
+}
+@media (max-width: 991px) {
+  .solutions-cta-inner { max-width: 100%; }
+}
+@media (max-width: 767px) {
+  .solutions-cta { padding: 60px 20px; }
+  .solutions-cta-inner { max-width: 100%; }
+}
+/* ---------- Solutions CTA: full-width, fills side and bottom gaps ---------- */
+.solutions-sec { padding-bottom: 0 !important; }
+.solutions-cta { width: 100%; max-width: none; margin: 0; border-radius: 0; padding: 7em 0; }
+.solutions-cta > .container { position: relative; z-index: 1; }
+.solutions-cta-inner { max-width: 50%; }
+@media (max-width: 991px) {
+  .solutions-cta-inner { max-width: 100%; }
+}
+@media (max-width: 767px) {
+  .solutions-cta { padding: 60px 0; }
+  .solutions-cta > .container { padding-left: 30px; padding-right: 30px; }
+}
+/* ---------- Solutions cards: equal boxes, single title ---------- */
+.solutions-sec .solution-col { display: flex; }
+.solutions-sec .solution-card { height: 100%; display: flex; flex-direction: column; }
+.solutions-sec .solution-card .what-we-do-inner-desc { flex: 1 1 auto; display: flex; flex-direction: column; }
+.solutions-sec .solution-card .what-we-do-button { margin-top: auto; align-self: flex-start; }
+.solutions-sec .solution-card .solution-title {
+  color: var(--finix-orange);
+  position: relative;
+  display: inline-block;
+}
+.solutions-sec .solution-card .solution-title:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--finix-orange);
+}
+/* ---------- Solutions cards: keep text visible on hover reveal ---------- */
+.solutions-sec .solution-card:hover .solution-title,
+.solutions-sec .solution-card:hover p,
+.solutions-sec .solution-card:hover .what-we-do-button { color: #fff !important; }
+.solutions-sec .solution-card:hover .solution-title:after { background: #fff; }

@@ -4,9 +4,12 @@ import Fade from 'react-reveal/Fade'
 
 export { Fade }
 
-export function PageHeading({ pageTitle }) {
+export function PageHeading({ pageTitle, bannerImage }) {
   return (
-    <section className="page-heading-sec">
+    <section
+      className="page-heading-sec"
+      style={bannerImage ? { backgroundImage: `url(${bannerImage})` } : undefined}
+    >
       <div className="images-overlay" />
       <div className="container">
         <div className="row">

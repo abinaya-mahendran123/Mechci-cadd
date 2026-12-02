@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { getPages, getSite } from './api'
 import Header from './components/Header'
@@ -22,7 +22,7 @@ const FALLBACK_PAGES = [
   { id: 2, slug: 'services', title: 'Services', path: '/services/' },
   { id: 3, slug: 'contact-us', title: 'Contact Us', path: '/contact-us/' },
   { id: 4, slug: 'our-clients', title: 'Our Clients', path: '/our-clients/' },
-  { id: 5, slug: 'staffing', title: 'Solutions', path: '/staffing/' },
+  { id: 5, slug: 'solutions', title: 'Solutions', path: '/solutions/' },
   { id: 6, slug: 'resume', title: 'Careers', path: '/resume/' },
   { id: 7, slug: 'process-engineering', title: 'Process Engineering', path: '/process-engineering/' },
   { id: 8, slug: 'piping-engineering', title: 'Piping Engineering', path: '/piping-engineering/' },
@@ -130,7 +130,7 @@ export default function App() {
   if (!site) return <div className="finix-loading">Loading MECHCI…</div>
 
   const knownSlugs = new Set([
-    'home', 'about-us', 'services', 'contact-us', 'our-clients', 'staffing', 'resume',
+    'home', 'about-us', 'services', 'contact-us', 'our-clients', 'solutions', 'resume',
     ...Object.keys(SERVICE_DETAILS),
   ])
 
@@ -146,8 +146,10 @@ export default function App() {
         <Route path="/contact-us/" element={<ContactUsPage site={site} />} />
         <Route path="/our-clients" element={<ClientsPage />} />
         <Route path="/our-clients/" element={<ClientsPage />} />
-        <Route path="/staffing" element={<StaffingPage />} />
-        <Route path="/staffing/" element={<StaffingPage />} />
+        <Route path="/solutions" element={<StaffingPage />} />
+        <Route path="/solutions/" element={<StaffingPage />} />
+        <Route path="/staffing" element={<Navigate to="/solutions" replace />} />
+        <Route path="/staffing/" element={<Navigate to="/solutions" replace />} />
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/resume/" element={<ResumePage />} />
         {Object.entries(SERVICE_DETAILS).map(([slug, detail]) => (

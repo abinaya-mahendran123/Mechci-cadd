@@ -345,6 +345,41 @@ export function WhatWeDoGrid() {
   )
 }
 
+/* ---------------- Solutions page: live MECHCI content in Finixpa service-2 style ---------------- */
+export function SolutionsSection() {
+  const c = D.solutionsContent
+  return (
+    <section className="what-we-do-crousel-sec solutions-sec pt-100">
+      <div className="container">
+        <div className="row">
+          {c.items.map((item) => (
+            <div className="col-lg-4 col-md-6 solution-col" key={item.id}>
+              <div className="what-we-do-single-inner solution-card">
+                <div className="solution-card-media"><img src={item.image} alt={item.title} loading="lazy" /></div>
+                <div className="what-we-do-inner-desc">
+                  <h2 className="solution-title">{item.title}</h2>
+                  <p>{item.text}</p>
+                  <Link to="/resume/" className="what-we-do-button">Apply Now <i className="icofont-long-arrow-right" /></Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="solutions-cta" style={{ backgroundImage: `url(${c.cta.image})` }}>
+        <div className="images-overlay" />
+        <div className="container">
+          <div className="solutions-cta-inner">
+            <h2>{c.cta.title}</h2>
+            <p>{c.cta.text}</p>
+            <Link to="/resume/" className="apply-btn">Apply Now <i className="icofont-long-arrow-right" /></Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ---------------- Why choose us / CTA ---------------- */
 export function WhyChooseUs() {
   return (
@@ -825,10 +860,12 @@ export function BlogPageSection() {
 /* ---------------- About Us page (content from mechci.com/about-us) ---------------- */
 export function AboutIntroSection() {
   const c = D.aboutContent
+  const cert = c.certification
   return (
-    <section className="about-us-sec pt-100 pb-70">
+    <section className="about-us-sec about-intro-sec pt-100 pb-70">
       <div className="container">
-        <div className="row align-items-center">
+        {/* Row 1: about content on the left, small ISO certificate image on the right (same height) */}
+        <div className="row about-top-row">
           <div className="col-lg-6 col-md-12">
             <div className="about-desc about-desc-justify">
               <div className="sec-title"><h1>{c.intro.title}</h1></div>
@@ -837,20 +874,30 @@ export function AboutIntroSection() {
             </div>
           </div>
           <div className="col-lg-6 col-md-12">
-            <div className="about-us-img"><img src={c.intro.image} alt="MECHCI engineering consultation" /></div>
-          </div>
-        </div>
-        <div className="row mt-5">
-          <div className="col-md-6">
-            <div className="about-desc about-desc-justify">
-              <h2>{c.difference.title}</h2>
-              <p>{c.difference.text}</p>
+            <div className="about-cert-block">
+              <div className="sec-title about-cert-title"><h1>{cert.title}</h1></div>
+              <div className="about-us-img about-cert-img-wrap">
+                <img className="about-cert-img" src={cert.image} alt="MEPL ISO 9001:2015 certificate" />
+              </div>
             </div>
           </div>
-          <div className="col-md-6">
-            <div className="about-desc about-desc-justify">
-              <h2>{c.whatWeDo.title}</h2>
+        </div>
+
+        {/* Row 2: "What Makes Us Different" + "What We Do" on the left, engineering image on the right (same height) */}
+        <div className="row about-combined-row mt-40">
+          <div className="col-lg-7 col-md-12">
+            <div className="about-desc about-desc-justify about-diff-item">
+              <h2 className="about-diff-title">{c.difference.title}</h2>
+              <p>{c.difference.text}</p>
+            </div>
+            <div className="about-desc about-desc-justify about-diff-item about-diff-item-spaced">
+              <h2 className="about-diff-title">{c.whatWeDo.title}</h2>
               <p>{c.whatWeDo.text}</p>
+            </div>
+          </div>
+          <div className="col-lg-5 col-md-12">
+            <div className="about-us-img about-engineering-img">
+              <img src={c.intro.image} alt="MECHCI engineering consultation" />
             </div>
           </div>
         </div>
