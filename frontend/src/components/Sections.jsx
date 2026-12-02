@@ -297,8 +297,13 @@ export function ServicesSection() {
             <div className="latest-project-title"><span>Get Service</span><h1>Our Service</h1></div>
           </div>
         </div>
+        <div className="row mb-4 mb-lg-5">
+          {D.services.slice(0, 4).map((s) => (
+            <div className="col-md-6 col-lg-3" key={s.id}><ServiceCard service={s} /></div>
+          ))}
+        </div>
         <div className="row">
-          {D.services.slice(0, 8).map((s) => (
+          {D.services.slice(4, 8).map((s) => (
             <div className="col-md-6 col-lg-3" key={s.id}><ServiceCard service={s} /></div>
           ))}
         </div>
@@ -413,8 +418,8 @@ export function WhyChooseUs() {
 export function CallToAction() {
   return (
     <section className="call-to-action-sec">
-      <div className="call-to-action-overlay" />
-      <div className="container">
+      <div className="call-to-action-overlay" aria-hidden="true" />
+      <div className="container call-to-action-content">
         <div className="row align-items-center">
           <div className="col-sm-8">
             <div className="call-to-action-text">
@@ -424,7 +429,7 @@ export function CallToAction() {
           </div>
           <div className="col-sm-4">
             <div className="call-to-action-text">
-              <Link to="/contact-us/" className="btn">get support <i className="icofont-thin-double-right" /></Link>
+              <Link to="/contact-us/" className="btn call-to-action-btn">get support <i className="icofont-thin-double-right" /></Link>
             </div>
           </div>
         </div>
@@ -618,7 +623,7 @@ export function TeamGrid({ withText = false }) {
                 <p>Lorem ipsum dolor sit amet, choro tamquam vim id, aliquip vivendo repudiare vim te, et his case vidisse tractatos. Nec bonorum iudicabit eloquentiam eu, at reque laboramus quo.</p>
                 <p>Cu mei virtute pericula expetendis, pri nihil laboramus constituto an. No labore possim has, maiorum scribentur sed eu. Sit eu prima perpetua, ex pri magna brute novum. Falli appellantur vis te, atqui moderatius efficiantur ius te, quo dicant ignota disputando ex. Quod impetus has ea, vix ea recteque principes dissentias, mucius labore sanctus ne sea.</p>
                 <ul>
-                  <li><a href="mailto:admin@finixpa.com"><i className="icofont-envelope" />Contact Us <i className="icofont-thin-double-right" /></a></li>
+                  <li><Link to="/contact-us/"><i className="icofont-envelope" />Contact Us <i className="icofont-thin-double-right" /></Link></li>
                   <li><a href="tel:+88 00224564"><i className="icofont-live-support" />+88 00224564<i className="icofont-telephone" /></a></li>
                 </ul>
               </div>
@@ -779,17 +784,17 @@ export function ClientsSection() {
         <div className="clients-slider">
           <Swiper
             modules={[Autoplay, Keyboard]}
-            spaceBetween={30}
-            slidesPerView={4}
+            spaceBetween={8}
+            slidesPerView={8}
             autoplay={{ delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true }}
             loop
             keyboard={{ enabled: true }}
             breakpoints={{
-              220: { slidesPerView: 2, spaceBetween: 15 },
-              480: { slidesPerView: 2, spaceBetween: 20 },
-              768: { slidesPerView: 3, spaceBetween: 25 },
-              992: { slidesPerView: 4, spaceBetween: 30 },
-              1200: { slidesPerView: 5, spaceBetween: 40 },
+              220: { slidesPerView: 3, spaceBetween: 6 },
+              480: { slidesPerView: 4, spaceBetween: 6 },
+              768: { slidesPerView: 6, spaceBetween: 8 },
+              992: { slidesPerView: 8, spaceBetween: 8 },
+              1200: { slidesPerView: 8, spaceBetween: 8 },
             }}
           >
             {D.clientLogos.map((c) => (

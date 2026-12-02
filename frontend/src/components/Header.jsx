@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { services } from '../data'
+import { QuoteModal } from './QuoteForm'
 
 export function SocialLinks({ social }) {
   const items = [
@@ -118,12 +119,40 @@ function withServiceChildren(menu) {
 export default function Header({ site, menu }) {
   const [sticky, setSticky] = useState(false)
   const [open, setOpen] = useState(false)
+  const [quoteOpen, setQuoteOpen] = useState(false)
+  const quoteAutoCloseRef = useRef(null)
   const navMenu = useMemo(() => withServiceChildren(menu), [menu])
+
+  const clearQuoteTimer = () => {
+    if (quoteAutoCloseRef.current) {
+      window.clearTimeout(quoteAutoCloseRef.current)
+      quoteAutoCloseRef.current = null
+    }
+  }
+
+  const closeQuote = () => {
+    clearQuoteTimer()
+    setQuoteOpen(false)
+  }
+
+  const openQuote = () => {
+    clearQuoteTimer()
+    setQuoteOpen(true)
+  }
 
   useEffect(() => {
     const onScroll = () => setSticky(window.scrollY > 60)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Open Contact Us form popup 5s after site load; stays until user closes it
+  useEffect(() => {
+    quoteAutoCloseRef.current = window.setTimeout(() => {
+      setQuoteOpen(true)
+      quoteAutoCloseRef.current = null
+    }, 5000)
+    return clearQuoteTimer
   }, [])
 
   const close = () => setOpen(false)
@@ -171,7 +200,16 @@ export default function Header({ site, menu }) {
             </div>
             <div className="col-lg-2 col-md-8 col-4 text-end">
               <div className="apply-button-area">
-                <Link className="apply-button" to="/contact-us/"><i className="icofont-paper-plane" />Get a Quote</Link>
+                <button
+                  type="button"
+                  className="apply-button"
+                  onClick={() => {
+                    openQuote()
+                    close()
+                  }}
+                >
+                  <i className="icofont-paper-plane" />Get a Quote
+                </button>
               </div>
               <button className="finix-menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
                 <i className={open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'} />
@@ -185,6 +223,7 @@ export default function Header({ site, menu }) {
           <MenuTree items={navMenu} onNavigate={close} />
         </div>
       </div>
+      <QuoteModal open={quoteOpen} onClose={closeQuote} />
     </header>
   )
 }

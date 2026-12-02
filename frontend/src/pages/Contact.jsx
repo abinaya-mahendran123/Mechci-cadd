@@ -18,7 +18,22 @@ function ContactForm() {
           <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="text" placeholder="Your Name*" name="name" autoComplete="off" required /></div></div>
           <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="email" placeholder="E-mail*" name="email" autoComplete="off" required /></div></div>
           <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="number" placeholder="Phone Number*" name="phone" autoComplete="off" required /></div></div>
-          <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="text" placeholder="Subject*" name="subject" autoComplete="off" required /></div></div>
+          <div className="col-md-6 col-sm-12">
+            <div className="single-input-field">
+              <select name="service" defaultValue="" required>
+                <option value="" disabled>Select a Service*</option>
+                <option value="Process Engineering">Process Engineering</option>
+                <option value="Piping & Pipe Line">Piping & Pipe Line</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil & Structural">Civil & Structural</option>
+                <option value="Process Safety (HSE)">Process Safety (HSE)</option>
+                <option value="Technical Safety Study">Technical Safety Study</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Instrumentation & Telecom">Instrumentation & Telecom</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+          </div>
           <div className="col-sm-12 message-input"><div className="single-input-field"><textarea placeholder="Write Your Message*" name="message" autoComplete="off" required /></div></div>
           <button type="submit" className="submit-btn">Send Now</button>
         </div>

@@ -14,7 +14,7 @@ function AboutUs() {
               <div className="sec-title"><h1>About Our Company</h1></div>
               <p>Vel id noluisse delicatissimi, aeque reformidans per ea, sed utamur quaestio eu. Vim quem platonem an, quis alia cotidieque te pri, te legendos gubergren contentiones mea. Sumo tempor eam et.</p>
               <p>Malis aliquam inermis eu est. Sea ei noster option, nec possit evertitur instructior no.</p>
-              <div className="read-more-btn"><Link to="/contact#">Contact Us</Link></div>
+              <div className="read-more-btn"><Link to="/contact-us/">Contact Us</Link></div>
             </div>
           </div>
           <div className="col-lg-6 col-md-12">

@@ -18,6 +18,7 @@ import {
   CallToAction,
 } from '../components/Sections'
 import { aboutTabs, serviceBodies, serviceDetailsInfo, serviceHighlights, services } from '../data'
+import { ContactFillForm } from '../components/QuoteForm'
 import { postContact, postResume } from '../api'
 
 export function AboutUsPage() {
@@ -83,7 +84,6 @@ function ServiceSidebarForm() {
 function ServiceHelpBox({ site }) {
   const phones = site?.phone?.length ? site.phone : ['+91 44 4795 4160', '+91 97898 59050']
   const primary = phones[0] || '+91 44 4795 4160'
-  const secondary = phones[1] || primary
   return (
     <div className="service-help-box">
       <h2>Need more help?</h2>
@@ -94,7 +94,7 @@ function ServiceHelpBox({ site }) {
       </div>
       <div className="service-help-item">
         <span className="service-help-icon"><i className="icofont-telephone" /></span>
-        <div><span>Get in Touch</span><a href={`tel:${secondary.replace(/\s/g, '')}`}>{secondary}</a></div>
+        <div><span>Get in Touch</span><Link to="/contact-us/">Go to Contact Us</Link></div>
       </div>
     </div>
   )
@@ -173,7 +173,7 @@ export function ServiceDetailPage({ title, text, site }) {
                       <div className="row">
                         {relatedPoints.slice(0, 4).map((item, idx) => (
                           <div
-                            className="col-md-6 col-sm-12 related-service-inner svc-anim"
+                            className="col-6 related-service-inner svc-anim"
                             style={{ '--svc-delay': `${1800 + idx * 100}ms` }}
                             key={item.id || item.title}
                           >
@@ -233,76 +233,97 @@ export function StaffingPage() {
   )
 }
 
-function ContactForm({ site }) {
-  const empty = { name: '', email: '', phone: '', subject: '', message: '' }
-  const [values, setValues] = useState(empty)
-  const [busy, setBusy] = useState(false)
-  const set = (key) => (e) => setValues({ ...values, [key]: e.target.value })
+const contactBoxes = [
+  {
+    id: 'registered',
+    icon: 'icofont-google-map',
+    title: 'Registered Office:',
+    lines: [
+      "#26/2, Taylor's Estate, second Street, Kodambakkam,",
+      'Chennai-600 024 Tamilnadu, India.',
+    ],
+  },
+  {
+    id: 'engineering',
+    icon: 'icofont-google-map',
+    title: 'Engineering Office:',
+    lines: [
+      'Orchid Center, Second Floor, #71 Kannappan Street, Nelson Manickam Road, Aminjikarai,',
+      'Chennai-600 029. Tamilnadu, India.',
+    ],
+  },
+  {
+    id: 'phone',
+    icon: 'icofont-phone',
+    title: "Let's Talk",
+    lines: ['+91 44 4795 4160', '+91 97898 59050'],
+    links: [
+      { href: 'tel:+914447954160', label: '+91 44 4795 4160' },
+      { href: 'tel:+919789859050', label: '+91 97898 59050' },
+    ],
+  },
+  {
+    id: 'email',
+    icon: 'icofont-envelope',
+    title: 'Email us',
+    lines: ['info@mechci.com', 'Ravichandran@mechci.com'],
+    links: [
+      { href: 'mailto:info@mechci.com', label: 'info@mechci.com' },
+      { href: 'mailto:Ravichandran@mechci.com', label: 'Ravichandran@mechci.com' },
+    ],
+  },
+]
 
-  const submit = async (e) => {
-    e.preventDefault()
-    setBusy(true)
-    try {
-      await postContact(values)
-      toast.success('Thanks for your message')
-      setValues(empty)
-    } catch (err) {
-      toast.error(err.message || 'Could not send your message')
-    } finally {
-      setBusy(false)
-    }
-  }
-
+function ContactInfoBoxes() {
   return (
-    <div className="contact-page-form">
-      <h2>Get in Touch</h2>
-      <form onSubmit={submit}>
-        <div className="row">
-          <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="text" placeholder="Your Name*" value={values.name} onChange={set('name')} required /></div></div>
-          <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="email" placeholder="E-mail*" value={values.email} onChange={set('email')} required /></div></div>
-          <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="text" placeholder="Phone Number*" value={values.phone} onChange={set('phone')} required /></div></div>
-          <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="text" placeholder="Subject*" value={values.subject} onChange={set('subject')} required /></div></div>
-          <div className="col-sm-12 message-input"><div className="single-input-field"><textarea placeholder="Write Your Message*" value={values.message} onChange={set('message')} required /></div></div>
-          <button type="submit" className="submit-btn" disabled={busy}>{busy ? 'Sending…' : 'Send Now'}</button>
+    <div className="row contact-info-boxes">
+      {contactBoxes.map((box) => (
+        <div className="col-6" key={box.id}>
+          <div className="contact-info-box">
+            <div className="contact-info-box-icon"><i className={box.icon} /></div>
+            <h3>{box.title}</h3>
+            {(box.links || box.lines.map((line) => ({ label: line }))).map((item) => (
+              item.href
+                ? <p key={item.label}><a href={item.href}>{item.label}</a></p>
+                : <p key={item.label}>{item.label}</p>
+            ))}
+          </div>
         </div>
-      </form>
+      ))}
     </div>
   )
 }
 
-function ContactInfo({ site }) {
-  const phone = site?.phone || []
-  const email = site?.email || []
-  const addresses = site?.addresses || []
+function ContactSocialFollow({ site }) {
+  const social = site?.social || {}
+  const items = [
+    { href: social.facebook || '#', label: 'Facebook', icon: <i className="icofont-facebook" /> },
+    {
+      href: social.twitter || '#',
+      label: 'X',
+      icon: (
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="contact-social-x">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.851L1.5 2.25h7.08l4.261 5.691L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
+        </svg>
+      ),
+    },
+    { href: social.linkedin || '#', label: 'LinkedIn', icon: <i className="icofont-linkedin" /> },
+    { href: social.instagram || '#', label: 'Instagram', icon: <i className="icofont-instagram" /> },
+  ]
+
   return (
-    <>
-      {addresses.map((a) => (
-        <div className="contact-info" key={a.label}>
-          <div className="contact-info-item">
-            <div className="contact-info-icon"><i className="icofont-map-pins" /></div>
-            <div className="contact-info-text"><h2>{a.label}</h2><span>{a.text}</span></div>
-          </div>
-        </div>
-      ))}
-      <div className="contact-info">
-        <div className="contact-info-item">
-          <div className="contact-info-icon"><i className="icofont-email" /></div>
-          <div className="contact-info-text">
-            <h2>e-mail</h2>
-            {email.map((e) => <span key={e}><a href={`mailto:${e}`}>{e}</a></span>)}
-          </div>
-        </div>
-      </div>
-      <div className="contact-info">
-        <div className="contact-info-item">
-          <div className="contact-info-icon"><i className="icofont-telephone" /></div>
-          <div className="contact-info-text">
-            <h2>phone</h2>
-            {phone.map((p) => <span key={p}><a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></span>)}
-          </div>
-        </div>
-      </div>
-    </>
+    <div className="contact-social-follow">
+      <h3>Follow Our Social Media</h3>
+      <ul className="contact-social-list">
+        {items.map((item) => (
+          <li key={item.label}>
+            <a href={item.href} target="_blank" rel="noreferrer" aria-label={item.label}>
+              {item.icon}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -312,9 +333,23 @@ export function ContactUsPage({ site }) {
       <PageHeading pageTitle="Contact Us" />
       <section className="contact-page-sec pt-100 pb-100">
         <div className="container">
-          <div className="row">
-            <div className="col-lg-8 col-md-12"><ContactForm site={site} /></div>
-            <div className="col-lg-4 col-md-12"><ContactInfo site={site} /></div>
+          <div className="row contact-page-layout align-items-stretch">
+            <div className="col-lg-6 col-md-12 contact-col-info">
+              <div className="contact-left-col">
+                <ContactInfoBoxes />
+                <ContactSocialFollow site={site} />
+              </div>
+            </div>
+            <div className="col-lg-6 col-md-12 contact-col-form">
+              <div className="contact-right-col">
+                <div className="contact-intro">
+                  <span className="contact-fill-kicker">Get in Touch</span>
+                  <h2>Connect Today for Energy Expertise</h2>
+                  <p>Connect with us for tailored energy solutions and expert guidance in your projects today!</p>
+                </div>
+                <ContactFillForm />
+              </div>
+            </div>
           </div>
         </div>
       </section>
