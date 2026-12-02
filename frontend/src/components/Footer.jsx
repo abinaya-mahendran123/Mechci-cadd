@@ -52,7 +52,6 @@ export default function Footer({ site, pages = [] }) {
               <div className="footer-widget-two footer-widget-menu">
                 <h2>Services</h2>
                 <ul>
-                  <li><Link to="/services/">All Services</Link></li>
                   <li><Link to="/staffing/">Solutions</Link></li>
                   {serviceLinks.map((p) => <li key={p.id}><Link to={p.path}>{p.title}</Link></li>)}
                 </ul>

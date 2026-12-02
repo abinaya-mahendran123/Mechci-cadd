@@ -10,7 +10,6 @@ import NotFound from './pages/NotFound'
 import { mainMenu } from './data'
 import {
   AboutUsPage,
-  ServicesPage,
   ContactUsPage,
   ClientsPage,
   StaffingPage,
@@ -143,8 +142,6 @@ export default function App() {
         <Route path="/" element={<HomeTemplate />} />
         <Route path="/about-us" element={<AboutUsPage />} />
         <Route path="/about-us/" element={<AboutUsPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/services/" element={<ServicesPage />} />
         <Route path="/contact-us" element={<ContactUsPage site={site} />} />
         <Route path="/contact-us/" element={<ContactUsPage site={site} />} />
         <Route path="/our-clients" element={<ClientsPage />} />

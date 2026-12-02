@@ -45,6 +45,21 @@ function isMenuItemActive(item, pathname) {
   return false
 }
 
+/* The "Services" nav item should not open its own page. Instead it scrolls
+   to the services section on the current page. */
+const SERVICES_SECTION_ID = 'our-services'
+
+function isServicesItem(item) {
+  return (item.label || '').toLowerCase().includes('service')
+}
+
+function scrollToServicesSection(event) {
+  // Never navigate to a separate page for "Services" — scroll in place.
+  event.preventDefault()
+  event.stopPropagation()
+  document.getElementById(SERVICES_SECTION_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 function MenuTree({ items, onNavigate, nested = false, pathname }) {
   const location = useLocation()
   const currentPath = pathname || location.pathname
@@ -64,7 +79,12 @@ function MenuTree({ items, onNavigate, nested = false, pathname }) {
               to={item.url || '/'}
               className={active ? 'active' : undefined}
               aria-current={active ? 'page' : undefined}
-              onClick={onNavigate}
+              onClick={(event) => {
+                // Only top-level "Services" scrolls in place; dropdown children
+                // and all other items keep their normal router navigation.
+                if (!nested && isServicesItem(item)) scrollToServicesSection(event)
+                onNavigate?.()
+              }}
             >
               {item.label || 'Home'}
             </Link>
