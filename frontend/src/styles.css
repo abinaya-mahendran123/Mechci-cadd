@@ -373,16 +373,27 @@ a, a:hover, a:focus { text-decoration: none; }
   position: relative; flex: 1; min-height: 400px; overflow: hidden;
   background-size: cover; background-position: center center;
   display: flex; align-items: flex-end;
+  transition: transform .4s ease, box-shadow .4s ease;
 }
+.capability-card:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(15, 25, 52, .28); }
 .capability-card::before { content: ''; position: absolute; inset: 0; background: rgba(2, 20, 30, .45); transition: background .4s ease; }
 .capability-card:hover::before { background: rgba(2, 44, 65, .62); }
+.capability-card::after {
+  content: ''; position: absolute; inset: 0;
+  border: 2px solid var(--finix-orange);
+  opacity: 0; transition: opacity .4s ease; pointer-events: none;
+}
+.capability-card:hover::after { opacity: 1; }
 .capability-icon {
   position: absolute; top: 0; left: 0; z-index: 2;
   width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
   background: #0d3b4c; color: var(--finix-orange); font-size: 26px;
+  transition: background .4s ease, color .4s ease;
 }
+.capability-card:hover .capability-icon { background: var(--finix-orange); color: #fff; }
 .capability-content { position: relative; z-index: 2; width: 100%; padding: 30px; text-align: center; }
-.capability-content h2 { color: #fff; font-size: 22px; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+.capability-content h2 { color: #fff; font-size: 22px; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; transition: color .4s ease; }
+.capability-card:hover .capability-content h2 { color: var(--finix-orange); }
 .capability-content p { color: #fff; font-size: 14px; line-height: 1.55; margin: 0; }
 @media (max-width: 991px) {
   .capabilities-sec { padding: 60px 0; }
