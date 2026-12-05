@@ -781,28 +781,14 @@ export function ClientsSection() {
           <h1>Our Clients</h1>
           <div className="clients-title-border" />
         </div>
-        <div className="clients-slider">
-          <Swiper
-            modules={[Autoplay, Keyboard]}
-            spaceBetween={8}
-            slidesPerView={8}
-            autoplay={{ delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            loop
-            keyboard={{ enabled: true }}
-            breakpoints={{
-              220: { slidesPerView: 3, spaceBetween: 6 },
-              480: { slidesPerView: 4, spaceBetween: 6 },
-              768: { slidesPerView: 6, spaceBetween: 8 },
-              992: { slidesPerView: 8, spaceBetween: 8 },
-              1200: { slidesPerView: 8, spaceBetween: 8 },
-            }}
-          >
-            {D.clientLogos.map((c) => (
-              <SwiperSlide key={c.id}>
-                <div className="single-client"><img src={c.image} alt={`${c.name} client logo`} loading="lazy" /></div>
-              </SwiperSlide>
+        <div className="clients-marquee">
+          <div className="clients-track">
+            {[...D.clientLogos, ...D.clientLogos].map((c, i) => (
+              <div className="single-client" key={`${c.id}-${i}`}>
+                <img src={c.image} alt={`${c.name} client logo`} loading="lazy" />
+              </div>
             ))}
-          </Swiper>
+          </div>
         </div>
       </div>
     </section>

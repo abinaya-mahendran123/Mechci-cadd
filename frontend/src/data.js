@@ -163,7 +163,6 @@ export const partners = [1, 2, 3, 4, 5, 6].map((id) => ({ id, image: `partner_${
 
 /* Client logos shown in the home-page autoplay slider (from the original site). */
 export const clientLogos = [
-  { id: 1, image: '/media/2024/10/img421.jpg', name: 'Emerson' },
   { id: 2, image: '/media/2024/10/img423.jpg', name: 'cpp' },
   { id: 3, image: '/media/2024/10/img504.jpg', name: 'SAIPEM' },
   { id: 4, image: '/media/2024/10/img506.jpg', name: 'Swotech' },
@@ -179,7 +178,6 @@ export const clientLogos = [
   { id: 14, image: '/media/2024/10/img769.jpg', name: 'Aquatherm Engineering Consultants' },
   { id: 15, image: '/media/2024/10/img777.jpg', name: 'Triveni Engineering & Industries' },
   { id: 16, image: '/media/2024/10/img918.jpg', name: 'Technip' },
-  { id: 17, image: '/media/2024/10/img928.jpg', name: 'Emerson' },
   { id: 18, image: '/media/2024/10/img930.jpg', name: 'Prestige' },
   { id: 19, image: '/media/2024/10/img934.jpg', name: 'KBR' },
   { id: 20, image: '/media/2024/10/img938.jpg', name: 'ETS' },

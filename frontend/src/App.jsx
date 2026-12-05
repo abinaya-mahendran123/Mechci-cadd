@@ -6,7 +6,6 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import DynamicPage from './pages/DynamicPage'
 import HomeTemplate from './pages/HomeTemplate'
-import NotFound from './pages/NotFound'
 import { mainMenu } from './data'
 import {
   AboutUsPage,
@@ -171,7 +170,7 @@ export default function App() {
           .map((p) => (
             <Route key={p.id} path={p.path} element={<DynamicPage slug={p.slug} />} />
           ))}
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer site={site} pages={pages} />
       <button className="finix-scrolltop" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top">
