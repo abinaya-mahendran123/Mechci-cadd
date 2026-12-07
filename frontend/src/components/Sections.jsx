@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Swiper, SwiperSlide, useSwiper } from 'swiper/react'
+import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, Autoplay, Keyboard } from 'swiper/modules'
 import CountUp from 'react-countup'
-import { toast } from 'react-hot-toast'
 import { Fade, LoadMore, VideoModal } from './Shared'
 import { SocialLinks } from './Header'
-import { postContact } from '../api'
+import { ContactFillForm } from './QuoteForm'
 import * as D from '../data'
 
 /* Accepts both original template filenames and full /media or http URLs. */
@@ -16,15 +15,6 @@ const imgSrc = (image, folder) => {
 }
 
 /* ---------------- Hero ---------------- */
-function SliderNav() {
-  const swiper = useSwiper()
-  return (
-    <div className="swiper-nav-buttons">
-      <button className="previous" onClick={() => swiper.slidePrev()}>Previous</button>
-      <button className="next" onClick={() => swiper.slideNext()}>Next</button>
-    </div>
-  )
-}
 
 function HeroButton({ to, children }) {
   const target = to || '/'
@@ -73,7 +63,6 @@ export function Hero() {
               </div>
             </SwiperSlide>
           ))}
-          <SliderNav />
         </Swiper>
       </div>
     </section>
@@ -169,52 +158,23 @@ export function AboutTabs() {
   )
 }
 
-function ConsultationForm() {
-  const empty = { name: '', email: '', phone: '', subject: '', message: '' }
-  const [values, setValues] = useState(empty)
-  const [busy, setBusy] = useState(false)
-  const set = (key) => (e) => setValues({ ...values, [key]: e.target.value })
-  const submit = async (e) => {
-    e.preventDefault()
-    setBusy(true)
-    try {
-      await postContact(values)
-      toast.success('Thanks for Your Message')
-      setValues(empty)
-      e.target.reset()
-    } catch (error) {
-      toast.error(error.message)
-    } finally {
-      setBusy(false)
-    }
-  }
-  return (
-    <div className="about-us-contact">
-      <div className="about-us-contact-title">
-        <h1>Free Consultation</h1>
-        <div className="contact-title-border" />
-      </div>
-      <form onSubmit={submit}>
-        <div className="contact-field">
-          <div className="single-input-field"><input type="text" placeholder="Name" name="name" autoComplete="off" value={values.name} onChange={set('name')} required /></div>
-          <div className="single-input-field"><input type="email" placeholder="Email" name="email" autoComplete="off" value={values.email} onChange={set('email')} required /></div>
-          <div className="single-input-field"><input type="tel" placeholder="Phone No" name="phone" autoComplete="off" value={values.phone} onChange={set('phone')} required /></div>
-          <div className="single-input-field"><input type="text" placeholder="Subject" name="subject" autoComplete="off" value={values.subject} onChange={set('subject')} required /></div>
-          <div className="single-input-field mt-3"><textarea placeholder="Message" name="message" autoComplete="off" value={values.message} onChange={set('message')} required /></div>
-          <div className="single-input-fields-button"><button type="submit" className="submit-btn" disabled={busy}>{busy ? 'Sending…' : 'submit now'}</button></div>
-        </div>
-      </form>
-    </div>
-  )
-}
 
 export function AboutSection() {
   return (
     <section className="about-sec pt-100 pb-100">
       <div className="container">
         <div className="row">
-          <div className="col-md-12 col-lg-8"><div className="about-us-v2"><AboutTabs /></div></div>
-          <div className="col-md-12 col-lg-4"><ConsultationForm /></div>
+          <div className="col-md-12 col-lg-7"><div className="about-us-v2"><AboutTabs /></div></div>
+          <div className="col-md-12 col-lg-5">
+            <div className="home-consultation-wrap about-us-contact">
+              <ContactFillForm
+                idPrefix="home-consultation"
+                title="Free Consultation"
+                description=""
+                titleVariant="tag"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

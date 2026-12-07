@@ -19,7 +19,8 @@ import {
 } from '../components/Sections'
 import { aboutTabs, serviceBodies, serviceDetailsInfo, serviceHighlights, services } from '../data'
 import { ContactFillForm } from '../components/QuoteForm'
-import { postContact, postResume } from '../api'
+import PhoneInput, { DEFAULT_COUNTRY_CODE, combinePhone } from '../components/PhoneInput'
+import { postResume } from '../api'
 
 export function AboutUsPage() {
   return (
@@ -45,60 +46,6 @@ export function ServicesPage() {
   )
 }
 
-function ServiceSidebarForm() {
-  const empty = { name: '', email: '', message: '' }
-  const [values, setValues] = useState(empty)
-  const [busy, setBusy] = useState(false)
-  const set = (key) => (e) => setValues({ ...values, [key]: e.target.value })
-  const submit = async (e) => {
-    e.preventDefault()
-    setBusy(true)
-    try {
-      await postContact({ ...values, phone: '', subject: 'Service enquiry' })
-      toast.success('Thanks for your message')
-      setValues(empty)
-      e.target.reset()
-    } catch (err) {
-      toast.error(err.message || 'Could not send your message')
-    } finally {
-      setBusy(false)
-    }
-  }
-  return (
-    <div className="service-sidebar-form">
-      <h2>Get in Touch</h2>
-      <p>Get in touch with Mechci for expert energy solutions tailored to power, oil, oil &amp; gas, renewables.</p>
-      <form onSubmit={submit}>
-        <label htmlFor="sidebar-name">Name</label>
-        <div className="single-input-field"><input id="sidebar-name" type="text" placeholder="Your Name" value={values.name} onChange={set('name')} required /></div>
-        <label htmlFor="sidebar-email">Email</label>
-        <div className="single-input-field"><input id="sidebar-email" type="email" placeholder="Your Email" value={values.email} onChange={set('email')} required /></div>
-        <label htmlFor="sidebar-message">Message</label>
-        <div className="single-input-field"><textarea id="sidebar-message" placeholder="Message" value={values.message} onChange={set('message')} required /></div>
-        <button type="submit" className="submit-btn" disabled={busy}>{busy ? 'Sending…' : 'Submit'}</button>
-      </form>
-    </div>
-  )
-}
-
-function ServiceHelpBox({ site }) {
-  const phones = site?.phone?.length ? site.phone : ['+91 44 4795 4160', '+91 97898 59050']
-  const primary = phones[0] || '+91 44 4795 4160'
-  return (
-    <div className="service-help-box">
-      <h2>Need more help?</h2>
-      <p>Reach out to Mechci for integrated engineering solutions across power, Oil &amp; Gas, renewables industries.</p>
-      <div className="service-help-item">
-        <span className="service-help-icon"><i className="icofont-telephone" /></span>
-        <div><span>Call Us</span><a href={`tel:${primary.replace(/\s/g, '')}`}>{primary}</a></div>
-      </div>
-      <div className="service-help-item">
-        <span className="service-help-icon"><i className="icofont-telephone" /></span>
-        <div><span>Get in Touch</span><Link to="/contact-us/">Go to Contact Us</Link></div>
-      </div>
-    </div>
-  )
-}
 
 export function ServiceDetailPage({ title, text, site }) {
   const service = services.find((s) => s.title === title) || services[0]
@@ -132,8 +79,10 @@ export function ServiceDetailPage({ title, text, site }) {
                     <li><Link to="#"><i className="icofont-file-pdf me-2" /> Download.Pdf<span><i className="icofont-download-alt" /></span></Link></li>
                   </ul>
                 </div>
-                <ServiceSidebarForm />
-                <ServiceHelpBox site={site} />
+                <ContactFillForm idPrefix="service-sidebar" title="Get in Touch" description="" />
+                <div className="service-sidebar-contact read-more-btn text-center">
+                  <Link to="/contact-us/">Contact Us</Link>
+                </div>
               </aside>
             </div>
             <div className="col-lg-8 col-md-12">
@@ -274,10 +223,10 @@ const contactBoxes = [
   },
 ]
 
-function ContactInfoBoxes() {
+function ContactInfoBoxes({ boxes = contactBoxes }) {
   return (
     <div className="row contact-info-boxes">
-      {contactBoxes.map((box) => (
+      {boxes.map((box) => (
         <div className="col-6" key={box.id}>
           <div className="contact-info-box">
             <div className="contact-info-box-icon"><i className={box.icon} /></div>
@@ -333,20 +282,20 @@ export function ContactUsPage({ site }) {
       <PageHeading pageTitle="Contact Us" />
       <section className="contact-page-sec pt-100 pb-100">
         <div className="container">
-          <div className="row contact-page-layout align-items-stretch">
+          <div className="contact-intro contact-intro-top">
+            <span className="contact-fill-kicker">Get in Touch</span>
+            <h2>Connect Today for Energy Expertise</h2>
+          </div>
+          <div className="row contact-page-layout align-items-start">
             <div className="col-lg-6 col-md-12 contact-col-info">
               <div className="contact-left-col">
-                <ContactInfoBoxes />
+                <ContactInfoBoxes boxes={contactBoxes.slice(0, 2)} />
+                <ContactInfoBoxes boxes={contactBoxes.slice(2)} />
                 <ContactSocialFollow site={site} />
               </div>
             </div>
             <div className="col-lg-6 col-md-12 contact-col-form">
               <div className="contact-right-col">
-                <div className="contact-intro">
-                  <span className="contact-fill-kicker">Get in Touch</span>
-                  <h2>Connect Today for Energy Expertise</h2>
-                  <p>Connect with us for tailored energy solutions and expert guidance in your projects today!</p>
-                </div>
                 <ContactFillForm />
               </div>
             </div>
@@ -359,15 +308,20 @@ export function ContactUsPage({ site }) {
 
 export function ResumePage() {
   const [busy, setBusy] = useState(false)
+  const [phoneCode, setPhoneCode] = useState(DEFAULT_COUNTRY_CODE)
+  const [phoneNumber, setPhoneNumber] = useState('')
   const submit = async (e) => {
     e.preventDefault()
     const form = e.target
     const data = new FormData(form)
+    data.set('phone', combinePhone(phoneCode, phoneNumber))
     setBusy(true)
     try {
       await postResume(data)
       toast.success('Resume submitted successfully')
       form.reset()
+      setPhoneCode(DEFAULT_COUNTRY_CODE)
+      setPhoneNumber('')
     } catch (err) {
       toast.error(err.message || 'Could not send your resume')
     } finally {
@@ -388,7 +342,21 @@ export function ResumePage() {
                   <div className="row">
                     <div className="col-md-6"><div className="single-input-field"><input name="name" type="text" placeholder="Full Name*" required /></div></div>
                     <div className="col-md-6"><div className="single-input-field"><input name="email" type="email" placeholder="Email*" required /></div></div>
-                    <div className="col-md-6"><div className="single-input-field"><input name="phone" type="text" placeholder="Phone*" required /></div></div>
+                    <div className="col-md-6">
+                      <div className="single-input-field single-input-field--phone">
+                        <PhoneInput
+                          id="resume-phone"
+                          name="phone_number"
+                          code={phoneCode}
+                          number={phoneNumber}
+                          onCodeChange={setPhoneCode}
+                          onNumberChange={setPhoneNumber}
+                          required
+                          placeholder="Phone*"
+                        />
+                        <input type="hidden" name="phone" value={combinePhone(phoneCode, phoneNumber)} />
+                      </div>
+                    </div>
                     <div className="col-md-6"><div className="single-input-field"><input name="job" type="text" placeholder="Position Applied For*" required /></div></div>
                     <div className="col-md-12"><div className="single-input-field"><input name="cv" type="file" accept=".pdf,.doc,.docx" required /></div></div>
                     <div className="col-md-12 message-input"><div className="single-input-field"><textarea name="message" placeholder="Cover note" /></div></div>

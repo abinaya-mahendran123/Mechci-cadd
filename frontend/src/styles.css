@@ -594,8 +594,13 @@ a, a:hover, a:focus { text-decoration: none; }
 
 /* Tighten space after Vision/Mission/form and after 30+ years image evenly */
 .home-content > .about-sec.pt-100 {
-  padding-top: 72px;
+  padding-top: 80px;
   padding-bottom: 36px;
+}
+.home-content > .slider {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
 }
 .home-content > .sector-sec.pt-100 {
   padding-top: 36px;
@@ -1473,6 +1478,12 @@ a, a:hover, a:focus { text-decoration: none; }
   padding: 0 8px;
   text-align: center;
 }
+.contact-intro-top {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 40px;
+  max-width: 780px;
+}
 .contact-fill-kicker {
   display: block;
   color: var(--finix-orange);
@@ -1481,12 +1492,23 @@ a, a:hover, a:focus { text-decoration: none; }
   margin-bottom: 10px;
   letter-spacing: 0.3px;
 }
+.contact-intro-top .contact-fill-kicker {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 0.4px;
+}
 .contact-intro h2 {
   color: var(--finix-navy);
   font-size: 30px;
   font-weight: 700;
   line-height: 1.25;
   margin: 0 0 12px;
+}
+.contact-intro-top h2 {
+  font-size: 28px;
+  margin: 0 0 12px;
+  text-align: center;
 }
 .contact-intro p {
   color: var(--finix-ink);
@@ -1495,12 +1517,133 @@ a, a:hover, a:focus { text-decoration: none; }
   margin: 0 auto;
   max-width: 480px;
 }
+.contact-intro-top p {
+  max-width: 620px;
+  text-align: center;
+}
+.contact-left-col .contact-info-boxes + .contact-info-boxes {
+  margin-top: 8px;
+}
+.contact-info-boxes-row {
+  margin-bottom: 36px;
+}
+.contact-form-wrap {
+  max-width: 860px;
+  margin: 0 auto 30px;
+}
+.contact-form-wrap .contact-fill-form {
+  max-width: none;
+}
 .contact-fill-form h2 {
   color: #fff;
   font-size: 24px;
   font-weight: 700;
   line-height: 1.25;
   margin: 0 0 8px;
+}
+/* Home Free Consultation: float up over hero (above the about section) */
+.about-sec {
+  overflow: visible;
+  position: relative;
+  z-index: 5;
+}
+/* Orange tag overlaps hero; navy form body starts at hero/about boundary */
+.about-sec .home-consultation-wrap.about-us-contact,
+.about-sec .home-consultation-wrap {
+  position: relative;
+  margin-top: -80px; /* cancel about-sec padding-top so blue starts at hero end */
+  z-index: 999;
+  width: 100%;
+  overflow: visible;
+  background: transparent;
+  padding: 0;
+}
+.home-consultation-wrap .contact-fill-form.contact-fill-form--tag {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  position: relative;
+}
+.home-consultation-wrap .contact-fill-form--tag .contact-fill-form-body {
+  background: #0f1934;
+  padding: 50px 36px 36px;
+  box-shadow: none;
+  margin: 0;
+}
+.home-consultation-wrap .contact-form-tag.about-us-contact-title,
+.home-consultation-wrap .contact-form-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+.contact-form-tag h2 {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 42px 16px;
+  background: #f55b14;
+  color: #fff !important;
+  text-align: center;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3;
+  text-transform: capitalize;
+  position: relative;
+}
+.contact-form-tag .contact-title-border {
+  width: 40px;
+  height: 40px;
+  display: block;
+  background: #f55b14;
+  margin: 0 auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  transform: rotate(42deg);
+  z-index: 1;
+}
+.contact-fill-form--tag form {
+  padding-top: 8px;
+}
+@media (max-width: 991px) {
+  .home-consultation-wrap .contact-form-tag h2 { padding: 32px 14px; font-size: 22px; }
+  .home-consultation-wrap .contact-fill-form--tag .contact-fill-form-body { padding: 36px 24px 28px; }
+}
+@media (max-width: 767px) {
+  /* Stacked layout: keep tag in flow flush above the navy body */
+  .about-sec .home-consultation-wrap.about-us-contact,
+  .about-sec .home-consultation-wrap {
+    margin-top: 28px;
+  }
+  .home-consultation-wrap .contact-form-tag.about-us-contact-title,
+  .home-consultation-wrap .contact-form-tag {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
+}
+@media (max-width: 575px) {
+  .home-consultation-wrap .contact-form-tag h2 { padding: 28px 12px; font-size: 20px; }
+  .home-consultation-wrap .contact-form-tag .contact-title-border {
+    width: 32px;
+    height: 32px;
+    bottom: -10px;
+  }
+  .home-consultation-wrap .contact-fill-form--tag .contact-fill-form-body { padding: 28px 18px 22px; }
 }
 .contact-fill-form > p {
   color: #d7dde5;
@@ -1554,6 +1697,64 @@ a, a:hover, a:focus { text-decoration: none; }
 .contact-fill-form textarea {
   min-height: 84px;
   resize: vertical;
+}
+
+/* Phone number field: country code + number */
+.phone-input-group {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.phone-input-group .phone-code-select {
+  width: 132px;
+  min-width: 132px;
+  flex: 0 0 132px;
+}
+.phone-input-group .phone-number-input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+.contact-fill-form .phone-input-group .phone-code-select {
+  padding-left: 10px;
+  padding-right: 28px;
+  background-position: right 8px center;
+}
+.single-input-field .phone-input-group .phone-code-select,
+.single-input-field .phone-input-group .phone-number-input {
+  width: 100%;
+}
+.single-input-field .phone-input-group .phone-code-select {
+  width: 132px;
+  min-width: 132px;
+  flex: 0 0 132px;
+}
+.single-input-field .phone-input-group .phone-number-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.finix-field .phone-input-group .phone-code-select {
+  width: 132px;
+  min-width: 132px;
+  flex: 0 0 132px;
+}
+.finix-field .phone-input-group .phone-number-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .phone-input-group { gap: 8px; }
+  .phone-input-group .phone-code-select,
+  .contact-fill-form .phone-input-group .phone-code-select,
+  .single-input-field .phone-input-group .phone-code-select,
+  .finix-field .phone-input-group .phone-code-select {
+    width: 110px;
+    min-width: 110px;
+    flex-basis: 110px;
+    padding-left: 8px;
+    padding-right: 24px;
+    font-size: 13px;
+  }
 }
 .contact-fill-submit {
   width: 100%;
@@ -1635,8 +1836,11 @@ a, a:hover, a:focus { text-decoration: none; }
   .contact-info-box h3 { font-size: 20px; }
   .contact-info-box p { font-size: 14px; }
   .contact-fill-kicker { font-size: 20px; }
+  .contact-intro-top .contact-fill-kicker { font-size: 30px; }
   .contact-intro h2 { font-size: 26px; }
+  .contact-intro-top h2 { font-size: 24px; }
   .contact-intro p { font-size: 15px; }
+  .contact-intro-top { margin-bottom: 28px; }
   .contact-fill-form { padding: 22px 18px; }
   .contact-fill-form h2 { font-size: 22px; }
 }
@@ -1683,6 +1887,8 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
   .slider-caption ul li { flex: 1 1 calc(50% - 12px); max-width: 220px; }
 
   .about-sec .about-us-contact { margin-top: 30px; }
+  .about-sec .home-consultation-wrap.about-us-contact,
+  .about-sec .home-consultation-wrap { margin-top: -80px; }
   .about-tab { flex-wrap: wrap; gap: 8px; }
   .about-tab li.nav-item a.nav-link { margin-bottom: 0; }
 
@@ -1752,6 +1958,8 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
   .contact-intro h2 { font-size: 26px !important; }
   .capabilities-heading span,
   .how-we-work-heading span { font-size: 22px !important; }
+  .contact-intro-top .contact-fill-kicker { font-size: 28px; }
+  .contact-intro-top h2 { font-size: 22px !important; }
 
   .about-us-contact { padding: 24px 18px; }
   .sector-list li { font-size: 15px; }
@@ -1800,12 +2008,15 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
   .service-feature-diagram img { min-height: 240px !important; }
   .service-check-list li { font-size: 14px; }
   .service-sidebar-form,
-  .service-help-box { margin-top: 20px; }
+  .service-help-box,
+  .sidebar .contact-fill-form { margin-top: 20px; }
 
   .footer { padding-top: 50px; }
   .footer-about-text,
   .footer-widget-one p { font-size: 14px; }
 }
+
+.service-sidebar-contact { margin-top: 30px; }
 
 @media (max-width: 575px) {
   .container { padding-left: 15px; padding-right: 15px; }

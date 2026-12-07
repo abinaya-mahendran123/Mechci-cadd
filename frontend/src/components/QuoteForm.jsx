@@ -2,9 +2,17 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-hot-toast'
 import { postContact } from '../api'
 import { services } from '../data'
+import PhoneInput, { DEFAULT_COUNTRY_CODE, combinePhone } from './PhoneInput'
 
-export function ContactFillForm({ idPrefix = 'contact', onSuccess }) {
-  const empty = { name: '', company: '', phone: '', email: '', service: '', message: '' }
+export function ContactFillForm({
+  idPrefix = 'contact',
+  onSuccess,
+  title = 'Fill this form',
+  description = 'Reach out to explore innovative energy solutions that fit your specific industry needs!',
+  showHeader = true,
+  titleVariant = 'default',
+}) {
+  const empty = { name: '', company: '', phoneCode: DEFAULT_COUNTRY_CODE, phoneNumber: '', email: '', service: '', message: '' }
   const [values, setValues] = useState(empty)
   const [busy, setBusy] = useState(false)
   const set = (key) => (e) => setValues({ ...values, [key]: e.target.value })
@@ -18,7 +26,7 @@ export function ContactFillForm({ idPrefix = 'contact', onSuccess }) {
       await postContact({
         name: values.name,
         email: values.email,
-        phone: values.phone,
+        phone: combinePhone(values.phoneCode, values.phoneNumber),
         subject: values.service || values.company || 'Contact form',
         message: [
           values.company ? `Company: ${values.company}` : '',
@@ -36,11 +44,25 @@ export function ContactFillForm({ idPrefix = 'contact', onSuccess }) {
     }
   }
 
+  const isTagHeader = titleVariant === 'tag'
+
   return (
-    <div className="contact-fill-form">
-      <h2>Fill this form</h2>
-      <p>Reach out to explore innovative energy solutions that fit your specific industry needs!</p>
-      <div className="contact-fill-form-line" />
+    <div className={`contact-fill-form${isTagHeader ? ' contact-fill-form--tag' : ''}`}>
+      {showHeader && isTagHeader ? (
+        <div className="about-us-contact-title contact-form-tag">
+          <h2>{title}</h2>
+          <span className="contact-title-border" aria-hidden="true" />
+        </div>
+      ) : null}
+      <div className="contact-fill-form-body">
+        {showHeader && !isTagHeader ? (
+          <>
+            <h2>{title}</h2>
+            {description ? <p>{description}</p> : null}
+            <div className="contact-fill-form-line" />
+          </>
+        ) : null}
+        {showHeader && isTagHeader && description ? <p>{description}</p> : null}
       <form onSubmit={submit}>
         <div className="row">
           <div className="col-md-6">
@@ -53,7 +75,16 @@ export function ContactFillForm({ idPrefix = 'contact', onSuccess }) {
           </div>
           <div className="col-md-6">
             <label htmlFor={fieldId('phone')}>Phone</label>
-            <input id={fieldId('phone')} type="tel" placeholder="Phone" value={values.phone} onChange={set('phone')} required />
+            <PhoneInput
+              id={fieldId('phone')}
+              name="phone"
+              code={values.phoneCode}
+              number={values.phoneNumber}
+              onCodeChange={(phoneCode) => setValues((v) => ({ ...v, phoneCode }))}
+              onNumberChange={(phoneNumber) => setValues((v) => ({ ...v, phoneNumber }))}
+              required
+              placeholder="Phone number"
+            />
           </div>
           <div className="col-md-6">
             <label htmlFor={fieldId('email')}>Email</label>
@@ -82,6 +113,7 @@ export function ContactFillForm({ idPrefix = 'contact', onSuccess }) {
           </div>
         </div>
       </form>
+      </div>
     </div>
   )
 }

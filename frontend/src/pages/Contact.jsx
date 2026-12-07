@@ -1,13 +1,18 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { toast } from 'react-hot-toast'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { PageHeading } from '../components/Shared'
+import PhoneInput, { DEFAULT_COUNTRY_CODE, combinePhone } from '../components/PhoneInput'
 
 function ContactForm() {
+  const [phoneCode, setPhoneCode] = useState(DEFAULT_COUNTRY_CODE)
+  const [phoneNumber, setPhoneNumber] = useState('')
   const submit = (e) => {
     e.preventDefault()
     e.target.reset()
+    setPhoneCode(DEFAULT_COUNTRY_CODE)
+    setPhoneNumber('')
     toast.success('Thanks for Your Message')
   }
   return (
@@ -17,7 +22,21 @@ function ContactForm() {
         <div className="row">
           <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="text" placeholder="Your Name*" name="name" autoComplete="off" required /></div></div>
           <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="email" placeholder="E-mail*" name="email" autoComplete="off" required /></div></div>
-          <div className="col-md-6 col-sm-12"><div className="single-input-field"><input type="number" placeholder="Phone Number*" name="phone" autoComplete="off" required /></div></div>
+          <div className="col-md-6 col-sm-12">
+            <div className="single-input-field single-input-field--phone">
+              <PhoneInput
+                id="contact-page-phone"
+                name="phone_number"
+                code={phoneCode}
+                number={phoneNumber}
+                onCodeChange={setPhoneCode}
+                onNumberChange={setPhoneNumber}
+                required
+                placeholder="Phone Number*"
+              />
+              <input type="hidden" name="phone" value={combinePhone(phoneCode, phoneNumber)} />
+            </div>
+          </div>
           <div className="col-md-6 col-sm-12">
             <div className="single-input-field">
               <select name="service" defaultValue="" required>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { toast } from 'react-hot-toast'
 import { Link } from 'react-router-dom'
 import { postContact, postResume } from '../api'
+import PhoneInput, { DEFAULT_COUNTRY_CODE, combinePhone, splitPhone } from './PhoneInput'
 
 function safeHTML(value) {
   return String(value || '').replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -42,14 +43,17 @@ function DynamicForm({ form }) {
     event.preventDefault()
     setBusy(true)
     try {
+      const payload = Object.fromEntries(
+        Object.entries(values).filter(([k]) => !k.endsWith('__code') && !k.endsWith('__num'))
+      )
       if (isResume) {
         const data = new FormData()
-        Object.entries(values).forEach(([k, v]) => data.append(k, v || ''))
+        Object.entries(payload).forEach(([k, v]) => data.append(k, v || ''))
         if (file) data.append('cv', file)
         else throw new Error('Please choose your CV')
         await postResume(data)
       } else {
-        await postContact(values)
+        await postContact(payload)
       }
       toast.success(settings.success_message || 'Your submission was successful.')
       setValues({})
@@ -90,8 +94,25 @@ function DynamicForm({ form }) {
               ) : type === 'upload' ? (
                 <input id={inputId} type="file" accept=".pdf,.doc,.docx" required
                   onChange={(e) => setFile(e.target.files?.[0] || null)} />
+              ) : type === 'tel' ? (
+                <PhoneInput
+                  id={inputId}
+                  name={name}
+                  code={values[`${name}__code`] || DEFAULT_COUNTRY_CODE}
+                  number={values[`${name}__num`] || ''}
+                  onCodeChange={(code) => {
+                    const num = values[`${name}__num`] || ''
+                    setValues({ ...values, [`${name}__code`]: code, [name]: combinePhone(code, num) })
+                  }}
+                  onNumberChange={(num) => {
+                    const code = values[`${name}__code`] || DEFAULT_COUNTRY_CODE
+                    setValues({ ...values, [`${name}__num`]: num, [name]: combinePhone(code, num) })
+                  }}
+                  required={field.required === 'true'}
+                  placeholder={field.placeholder || label}
+                />
               ) : (
-                <input id={inputId} type={type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'text'}
+                <input id={inputId} type={type === 'email' ? 'email' : 'text'}
                   name={name} placeholder={field.placeholder || label}
                   value={values[name] || ''} required={field.required === 'true'}
                   onChange={(e) => setValues({ ...values, [name]: e.target.value })} />

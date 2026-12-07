@@ -14,7 +14,6 @@ export default function HomeTemplate() {
   return (
     <main id="content" className="home-content">
       <Hero />
-      <SectionGap />
       <AboutSection />
       <SectionGap />
       <SectorSection />
